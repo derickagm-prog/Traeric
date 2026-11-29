@@ -183,6 +183,8 @@ def _link_replication(test_rec: dict, base: dict) -> None:
                             "confirmed": confirmed, "test_status": test_rec["status"]}
         if d["status"] in ("supported", "preliminary"):
             d["status"] = "validated" if confirmed else "not replicated"
+            d["summary"] = d["summary"].rsplit("Status:", 1)[0] + f"Status: {d['status']} (held-out test: {test_rec['id']})."
+
         p.write_text(json.dumps(d, indent=1, default=float))
         p.with_suffix(".md").write_text(_md(d))
         test_rec["replicates"] = d["id"]

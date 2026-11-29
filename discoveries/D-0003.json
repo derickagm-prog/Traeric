@@ -380,7 +380,7 @@
  "transferable": "Unknown \u2014 only one corridor tested. Requires replication on other networks (Level 3).",
  "human_translation": "\u201cMerging traffic ahead \u2014 if the left lane is clear, you may move left.\u201d (soft vibration)",
  "ablation": null,
- "summary": "Merge Cooperation (P3): best +0.79% reduction of mean system time at 10% adoption (95% CI +0.17 \u2026 +1.41). Status: supported.",
+ "summary": "Merge Cooperation (P3): best +0.79% reduction of mean system time at 10% adoption (95% CI +0.17 \u2026 +1.41). Status: not replicated (held-out test: D-0011).",
  "provenance": "computed from stored SUMO runs; demand and behaviour synthetic",
  "noise_floor": {
   "placebo_rel_change": -0.013383021233438508,

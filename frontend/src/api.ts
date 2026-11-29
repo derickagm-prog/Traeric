@@ -343,6 +343,12 @@ export interface Comparison {
   n_seeds: number;
   seeds?: number[];
   effects: Record<string, Effect>;
+  /** effects vs mean of two conventional realisations (P0 + placebo) when the benchmark has a placebo arm */
+  effects_robust?: Record<string, Effect> | null;
+  /** the single-baseline effects, kept for reference after normalisation */
+  effects_naive?: Record<string, Effect>;
+  /** what `effects` is measured against */
+  basis?: string;
   equity?: { by_profile?: EquityRow[]; by_direction?: EquityRow[]; worst_od_group?: EquityRow[] };
   sentinel?: {
     statuses?: string[];
@@ -484,7 +490,16 @@ export const api = {
 
   results: () => req<ResultGroup[]>("GET", "/api/results"),
   resultGroup: (g: string) => req<Record<string, unknown>[]>("GET", `/api/results/${enc(g)}`),
-  report: (g: string) => req<Report>("GET", `/api/reports/${enc(g)}`),
+  // Prefer robust effects (vs P0 + placebo) wherever the backend provides them, so every view shows them.
+  report: (g: string) =>
+    req<Report>("GET", `/api/reports/${enc(g)}`).then((r) => ({
+      ...r,
+      comparisons: r.comparisons.map((c) =>
+        c.effects_robust
+          ? { ...c, effects_naive: c.effects, effects: c.effects_robust, basis: "vs mean(P0, P0-placebo)" }
+          : { ...c, basis: c.policy === "P0-placebo" ? "placebo vs P0 (noise floor)" : "vs P0 (single realisation)" },
+      ),
+    })),
   reportMarkdown: (g: string) => reqText(`/api/reports/${enc(g)}/markdown`),
   discoveries: () => req<Discovery[]>("GET", "/api/discoveries"),
   generateDiscoveries: (g: string) => req<unknown>("POST", `/api/discoveries/generate/${enc(g)}`),

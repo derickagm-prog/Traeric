@@ -259,6 +259,9 @@ function GroupResult({ group }: { group: string }) {
               ))}
             </tbody>
           </table>
+          <div className="mt-1 text-[11px] text-slate-500">
+            Effects measured {(r.comparisons.find((c) => c.policy !== "P0-placebo") ?? r.comparisons[0])?.basis ?? "vs P0"}.
+          </div>
         </>
       )}
       <div className="mt-2 text-[10px] text-amber-300/70">{r.provenance}</div>

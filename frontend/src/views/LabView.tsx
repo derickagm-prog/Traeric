@@ -301,6 +301,7 @@ function ComparisonBlock({ c }: { c: Comparison }) {
         </span>
         <span className="font-mono text-xs text-slate-300">@ {fmtPct(c.adoption, 0)} adoption · {fmtPct(c.acceptance, 0)} acceptance</span>
         <span className="text-[11px] text-slate-500">n = {c.n_seeds} paired seeds {c.seeds ? `(${c.seeds.join(", ")})` : ""}</span>
+        {c.basis && <span className="text-[11px] text-slate-500">· effects {c.basis}</span>}
         {/placebo/i.test(c.policy) && <Badge tone="slate">placebo · noise floor, not a strategy</Badge>}
         <span className="ml-auto flex items-center gap-1">
           <span className="text-[10px] uppercase tracking-wider text-slate-500">SENTINEL</span>
@@ -311,7 +312,7 @@ function ComparisonBlock({ c }: { c: Comparison }) {
         <thead className="text-[10px] uppercase tracking-wider text-slate-500">
           <tr>
             <th className="px-3 py-1 text-left font-medium">metric</th>
-            <th className="text-right font-medium">A (P0)</th>
+            <th className="text-right font-medium">{c.effects_naive ? "A (mean P0, placebo)" : "A (P0)"}</th>
             <th className="text-right font-medium">B</th>
             <th className="text-right font-medium">mean rel. change</th>
             <th className="text-right font-medium">95% CI</th>
