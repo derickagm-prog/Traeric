@@ -1,0 +1,85 @@
+{
+ "experiment": "bench_l1_r4_P1",
+ "label": "P1",
+ "policy": "P1",
+ "seed": 2002,
+ "sumo_seed": null,
+ "network": "heft_l1",
+ "adoption": 0.5,
+ "acceptance": 1.0,
+ "engine_version": 2,
+ "demand_hash": "3da15ff8114a",
+ "config_hash": "d8fab50a32b6",
+ "end_t": 2100.0,
+ "provenance": {
+  "geometry": "real (OSM)",
+  "demand": "synthetic",
+  "behaviour": "synthetic",
+  "metrics": "simulated (SUMO)"
+ },
+ "trips": {
+  "requested": 4893,
+  "arrived": 4040,
+  "en_route": 789,
+  "not_inserted": 64,
+  "completion_rate": 0.8256693235234007
+ },
+ "total_system_time_h": 933.7163527777778,
+ "total_person_hours": 1226.5463047222224,
+ "mean_system_time_s": 686.9770835888004,
+ "mean_travel_time_arrived_s": 527.3589108910891,
+ "p95_system_time_s": 1293.6319999999998,
+ "mean_insertion_wait_s": 95.25063764561618,
+ "mean_time_loss_arrived_s": 127.37391584158416,
+ "co2_kg": 15295.910723809999,
+ "fuel_kg": 4938.3173548800005,
+ "lane_changes": 32360,
+ "hard_brakes": 33760,
+ "emergency_brakes": 994,
+ "collisions": 1,
+ "teleports": 1,
+ "max_pending": 410,
+ "mean_pending": 221.35690476190476,
+ "max_active": 2135,
+ "congested_km_h": 1.2966666666666666,
+ "mean_speed_mps": -185144.99877163037,
+ "speed_std_mean": 5885239.986059946,
+ "by_profile": {
+  "aggressive": 657.57,
+  "commercial": 710.77,
+  "distracted": 687.78,
+  "impatient": 670.29,
+  "normal": 694.56,
+  "prudent": 681.58
+ },
+ "by_direction": {
+  "NB": 635.46,
+  "SB": 760.99
+ },
+ "connected_mean_system_time_s": 695.8601747088186,
+ "unconnected_mean_system_time_s": 678.3973523503415,
+ "audit": {
+  "filter_rejections": {},
+  "counters": {
+   "recs_issued": 2825,
+   "recs_accepted": 2212,
+   "recs_rejected_safety": 0,
+   "recs_proposed": 2825,
+   "recs_executed": 2206,
+   "recs_ignored": 613,
+   "recs_maintained": 13635,
+   "recs_cancelled": 6,
+   "recs_cancelled_above_limit_of_current_edge": 6
+  }
+ },
+ "wall_time_s": 137.11,
+ "run_id": "P1_a050_c100_s2002_d8fab50a32b6",
+ "group": "bench_l1_r4",
+ "sentinel": {
+  "status": "flagged",
+  "issues": [
+   "H-2(info) collisions=1",
+   "H-3 teleports=1"
+  ]
+ }
+}

@@ -1,0 +1,396 @@
+{
+ "id": "D-0006",
+ "group": "bench_l1_r4",
+ "policy": "P2",
+ "status": "null",
+ "title": "Cooperative Exit Preparation",
+ "problem": "Late lane changes close to diverges disrupt the flow of the lanes they cross.",
+ "where": "network None (HEFT SR 821), all monitored segments",
+ "conditions": "synthetic demand 2.0 veh/s, None s + None s cooldown, split ?",
+ "hypothesis": "Asking connected drivers to move toward their exit lane 2.5\u20130.35 km before the diverge spreads manoeuvres along the corridor.",
+ "variables_modified": [
+  "moment of preparation for an exit",
+  "recommended lane"
+ ],
+ "why": "Mechanism stated as a hypothesis; supported only to the extent of the effects below. Causality is assessed with ablations (P1/P2/P3 isolate components of P4).",
+ "evidence": [
+  {
+   "adoption": 0.1,
+   "n_seeds": 5,
+   "system_time": {
+    "label": "Mean system time per requested trip [s]",
+    "n": 5,
+    "mean_a": 648.7276771381537,
+    "mean_b": 655.6142831640394,
+    "mean_rel_change": 0.010759586286451179,
+    "ci95_rel": [
+     -0.0047957473136863975,
+     0.024594379653067516
+    ],
+    "wilcoxon_p": 0.3125,
+    "direction": "worsened",
+    "ci_excludes_zero": false
+   },
+   "person_hours": {
+    "label": "Total person-hours in system",
+    "n": 5,
+    "mean_a": 1131.462818888889,
+    "mean_b": 1143.8141494444444,
+    "mean_rel_change": 0.010869882159480919,
+    "ci95_rel": [
+     -0.004576713128142982,
+     0.024736876365206904
+    ],
+    "wilcoxon_p": 0.3125,
+    "direction": "worsened",
+    "ci_excludes_zero": false
+   },
+   "completed": {
+    "label": "Trips completed",
+    "n": 5,
+    "mean_a": 4113.8,
+    "mean_b": 4089.0,
+    "mean_rel_change": -0.005803089068499928,
+    "ci95_rel": [
+     -0.02584004458150078,
+     0.008633061683028197
+    ],
+    "wilcoxon_p": 0.875,
+    "direction": "worsened",
+    "ci_excludes_zero": false
+   },
+   "entry_wait": {
+    "label": "Mean wait to enter [s]",
+    "n": 5,
+    "mean_a": 84.10950453193311,
+    "mean_b": 83.85940377570414,
+    "mean_rel_change": -0.003229800388764841,
+    "ci95_rel": [
+     -0.00986295338875485,
+     0.0034033526112251682
+    ],
+    "wilcoxon_p": 0.625,
+    "direction": "improved",
+    "ci_excludes_zero": false
+   },
+   "hard_brakes": {
+    "label": "Hard braking events (\u2264 -3 m/s\u00b2)",
+    "n": 5,
+    "mean_a": 30817.5,
+    "mean_b": 31446.4,
+    "mean_rel_change": 0.02047488326180885,
+    "ci95_rel": [
+     0.01030374728711744,
+     0.0350505681384755
+    ],
+    "wilcoxon_p": 0.0625,
+    "direction": "worsened",
+    "ci_excludes_zero": true
+   },
+   "emergency_brakes": {
+    "label": "Emergency-level braking (\u2264 -4.5 m/s\u00b2)",
+    "n": 5,
+    "mean_a": 500.2,
+    "mean_b": 671.0,
+    "mean_rel_change": 0.431006791379961,
+    "ci95_rel": [
+     -0.30829732568909307,
+     1.4939916174585417
+    ],
+    "wilcoxon_p": 0.625,
+    "direction": "worsened",
+    "ci_excludes_zero": false
+   },
+   "lane_changes": {
+    "label": "Lane changes",
+    "n": 5,
+    "mean_a": 31432.8,
+    "mean_b": 31644.2,
+    "mean_rel_change": 0.007278103864950111,
+    "ci95_rel": [
+     -0.008998833117894194,
+     0.027531907340812494
+    ],
+    "wilcoxon_p": 1.0,
+    "direction": "worsened",
+    "ci_excludes_zero": false
+   },
+   "sentinel": [
+    "flagged",
+    "flagged",
+    "ok",
+    "flagged",
+    "flagged"
+   ],
+   "worst_group": [
+    {
+     "od": "in_107384203\u2192out_982035489",
+     "n": 399.0,
+     "delta_s": 77.8157894736842,
+     "share_worse_60s": 0.3308270676691729
+    }
+   ]
+  },
+  {
+   "adoption": 0.25,
+   "n_seeds": 5,
+   "system_time": {
+    "label": "Mean system time per requested trip [s]",
+    "n": 5,
+    "mean_a": 648.7276771381537,
+    "mean_b": 645.2525597983695,
+    "mean_rel_change": -0.004812633743112787,
+    "ci95_rel": [
+     -0.026331579644667823,
+     0.009015739779411076
+    ],
+    "wilcoxon_p": 0.8125,
+    "direction": "improved",
+    "ci_excludes_zero": false
+   },
+   "person_hours": {
+    "label": "Total person-hours in system",
+    "n": 5,
+    "mean_a": 1131.462818888889,
+    "mean_b": 1125.817257777778,
+    "mean_rel_change": -0.004511124223023154,
+    "ci95_rel": [
+     -0.02590998540641068,
+     0.009289341937181282
+    ],
+    "wilcoxon_p": 0.8125,
+    "direction": "improved",
+    "ci_excludes_zero": false
+   },
+   "completed": {
+    "label": "Trips completed",
+    "n": 5,
+    "mean_a": 4113.8,
+    "mean_b": 4097.6,
+    "mean_rel_change": -0.0031487236774238717,
+    "ci95_rel": [
+     -0.022099194013734978,
+     0.024695058851923763
+    ],
+    "wilcoxon_p": 0.8125,
+    "direction": "worsened",
+    "ci_excludes_zero": false
+   },
+   "entry_wait": {
+    "label": "Mean wait to enter [s]",
+    "n": 5,
+    "mean_a": 84.10950453193311,
+    "mean_b": 83.84736471205358,
+    "mean_rel_change": -0.002972533303858404,
+    "ci95_rel": [
+     -0.009824797630771247,
+     0.0034905354627179767
+    ],
+    "wilcoxon_p": 0.625,
+    "direction": "improved",
+    "ci_excludes_zero": false
+   },
+   "hard_brakes": {
+    "label": "Hard braking events (\u2264 -3 m/s\u00b2)",
+    "n": 5,
+    "mean_a": 30817.5,
+    "mean_b": 30751.4,
+    "mean_rel_change": -0.0017546881949896706,
+    "ci95_rel": [
+     -0.0250366392941489,
+     0.019981321114721708
+    ],
+    "wilcoxon_p": 1.0,
+    "direction": "improved",
+    "ci_excludes_zero": false
+   },
+   "emergency_brakes": {
+    "label": "Emergency-level braking (\u2264 -4.5 m/s\u00b2)",
+    "n": 5,
+    "mean_a": 500.2,
+    "mean_b": 225.0,
+    "mean_rel_change": -0.11927408432998154,
+    "ci95_rel": [
+     -0.6181271807839296,
+     0.3794758685355965
+    ],
+    "wilcoxon_p": 0.8125,
+    "direction": "improved",
+    "ci_excludes_zero": false
+   },
+   "lane_changes": {
+    "label": "Lane changes",
+    "n": 5,
+    "mean_a": 31432.8,
+    "mean_b": 31130.4,
+    "mean_rel_change": -0.008965773121288868,
+    "ci95_rel": [
+     -0.029747566179719843,
+     0.015658243882689788
+    ],
+    "wilcoxon_p": 0.625,
+    "direction": "improved",
+    "ci_excludes_zero": false
+   },
+   "sentinel": [
+    "flagged",
+    "flagged",
+    "flagged",
+    "flagged",
+    "flagged"
+   ],
+   "worst_group": [
+    {
+     "od": "in_107384203\u2192out_982035489",
+     "n": 399.0,
+     "delta_s": 37.34962406015038,
+     "share_worse_60s": 0.15037593984962405
+    }
+   ]
+  },
+  {
+   "adoption": 0.5,
+   "n_seeds": 5,
+   "system_time": {
+    "label": "Mean system time per requested trip [s]",
+    "n": 5,
+    "mean_a": 648.7276771381537,
+    "mean_b": 649.552833076951,
+    "mean_rel_change": 0.0014848038050570347,
+    "ci95_rel": [
+     -0.014501588037358671,
+     0.018552525328641073
+    ],
+    "wilcoxon_p": 0.8125,
+    "direction": "worsened",
+    "ci_excludes_zero": false
+   },
+   "person_hours": {
+    "label": "Total person-hours in system",
+    "n": 5,
+    "mean_a": 1131.462818888889,
+    "mean_b": 1133.3941494444443,
+    "mean_rel_change": 0.0017158181543969482,
+    "ci95_rel": [
+     -0.01414828117802982,
+     0.0186340204976526
+    ],
+    "wilcoxon_p": 0.8125,
+    "direction": "worsened",
+    "ci_excludes_zero": false
+   },
+   "completed": {
+    "label": "Trips completed",
+    "n": 5,
+    "mean_a": 4113.8,
+    "mean_b": 4120.2,
+    "mean_rel_change": 0.0021381971432258813,
+    "ci95_rel": [
+     -0.01787792253458143,
+     0.025735579624347842
+    ],
+    "wilcoxon_p": 1.0,
+    "direction": "improved",
+    "ci_excludes_zero": false
+   },
+   "entry_wait": {
+    "label": "Mean wait to enter [s]",
+    "n": 5,
+    "mean_a": 84.10950453193311,
+    "mean_b": 83.82332279986835,
+    "mean_rel_change": -0.002867645977103526,
+    "ci95_rel": [
+     -0.00715780676220742,
+     0.003230132922442169
+    ],
+    "wilcoxon_p": 0.4375,
+    "direction": "improved",
+    "ci_excludes_zero": false
+   },
+   "hard_brakes": {
+    "label": "Hard braking events (\u2264 -3 m/s\u00b2)",
+    "n": 5,
+    "mean_a": 30817.5,
+    "mean_b": 31810.2,
+    "mean_rel_change": 0.032843939730900086,
+    "ci95_rel": [
+     -0.007658347458343845,
+     0.07233747833907053
+    ],
+    "wilcoxon_p": 0.3125,
+    "direction": "worsened",
+    "ci_excludes_zero": false
+   },
+   "emergency_brakes": {
+    "label": "Emergency-level braking (\u2264 -4.5 m/s\u00b2)",
+    "n": 5,
+    "mean_a": 500.2,
+    "mean_b": 197.0,
+    "mean_rel_change": -0.24553802988011003,
+    "ci95_rel": [
+     -0.64459052255913,
+     0.15351446279890985
+    ],
+    "wilcoxon_p": 0.8125,
+    "direction": "improved",
+    "ci_excludes_zero": false
+   },
+   "lane_changes": {
+    "label": "Lane changes",
+    "n": 5,
+    "mean_a": 31432.8,
+    "mean_b": 31861.4,
+    "mean_rel_change": 0.01418986700990891,
+    "ci95_rel": [
+     -0.0019106115615083127,
+     0.03164934728152588
+    ],
+    "wilcoxon_p": 0.3125,
+    "direction": "worsened",
+    "ci_excludes_zero": false
+   },
+   "sentinel": [
+    "flagged",
+    "ok",
+    "flagged",
+    "flagged",
+    "flagged"
+   ],
+   "worst_group": [
+    {
+     "od": "in_912711061\u2192out_982035489",
+     "n": 1102.0,
+     "delta_s": 42.16515426497278,
+     "share_worse_60s": 0.29764065335753176
+    }
+   ]
+  }
+ ],
+ "experiments": 20,
+ "best_improvement_pct": 0.481,
+ "best_improvement_ci_pct": [
+  -0.902,
+  2.633
+ ],
+ "best_at_adoption": 0.25,
+ "min_adoption": null,
+ "stops_working": [
+  "10% adoption (\u0394 +1.08%, CI includes 0)",
+  "25% adoption (\u0394 -0.48%, CI includes 0)",
+  "50% adoption (\u0394 +0.15%, CI includes 0)"
+ ],
+ "transferable": "Unknown \u2014 only one corridor tested. Requires replication on other networks (Level 3).",
+ "human_translation": "\u201cYour exit is in 1.2 mi. When safe, move one lane toward it.\u201d (short vibration, blue LED)",
+ "ablation": null,
+ "summary": "Cooperative Exit Preparation (P2): best +0.48% reduction of mean system time at 25% adoption (95% CI -0.90 \u2026 +2.63). Status: null.",
+ "provenance": "computed from stored SUMO runs; demand and behaviour synthetic",
+ "noise_floor": {
+  "placebo_rel_change": 0.03449228349521246,
+  "ci": [
+   0.008554342767583198,
+   0.06043022422284171
+  ],
+  "note": "placebo = identical conventional traffic, different SUMO seed"
+ },
+ "effect_basis": "vs mean(P0, P0-placebo)"
+}

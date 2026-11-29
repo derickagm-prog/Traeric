@@ -1,0 +1,89 @@
+{
+ "experiment": "bench_l1_r4_P4",
+ "label": "P4",
+ "policy": "P4",
+ "seed": 2001,
+ "sumo_seed": null,
+ "network": "heft_l1",
+ "adoption": 0.5,
+ "acceptance": 1.0,
+ "engine_version": 2,
+ "demand_hash": "c194e3a91bcf",
+ "config_hash": "4ceecde6f4ee",
+ "end_t": 2100.0,
+ "provenance": {
+  "geometry": "real (OSM)",
+  "demand": "synthetic",
+  "behaviour": "synthetic",
+  "metrics": "simulated (SUMO)"
+ },
+ "trips": {
+  "requested": 4747,
+  "arrived": 4101,
+  "en_route": 646,
+  "not_inserted": 0,
+  "completion_rate": 0.8639140509795661
+ },
+ "total_system_time_h": 851.9734888888889,
+ "total_person_hours": 1113.5518083333334,
+ "mean_system_time_s": 646.1142953444281,
+ "mean_travel_time_arrived_s": 527.0983906364302,
+ "p95_system_time_s": 1230.5279999999998,
+ "mean_insertion_wait_s": 73.1101874868338,
+ "mean_time_loss_arrived_s": 126.57595464520848,
+ "co2_kg": 15279.436115210001,
+ "fuel_kg": 4932.11237917,
+ "lane_changes": 31685,
+ "hard_brakes": 30892,
+ "emergency_brakes": 227,
+ "collisions": 0,
+ "teleports": 0,
+ "max_pending": 334,
+ "mean_pending": 164.71309523809524,
+ "max_active": 2067,
+ "congested_km_h": 1.2977777777777777,
+ "mean_speed_mps": 17.86112068226322,
+ "speed_std_mean": 8.3258174681131,
+ "by_profile": {
+  "aggressive": 634.04,
+  "commercial": 670.38,
+  "distracted": 680.46,
+  "impatient": 630.94,
+  "normal": 643.74,
+  "prudent": 632.57
+ },
+ "by_direction": {
+  "NB": 611.52,
+  "SB": 697.09
+ },
+ "connected_mean_system_time_s": 640.280552438498,
+ "unconnected_mean_system_time_s": 651.6767572016461,
+ "audit": {
+  "filter_rejections": {
+   "rate_limited": 411,
+   "lane_change_too_frequent": 335,
+   "below_minimum_speed": 49,
+   "too_close_to_junction": 676
+  },
+  "counters": {
+   "recs_issued": 7719,
+   "recs_accepted": 6107,
+   "recs_rejected_safety": 1471,
+   "recs_proposed": 9190,
+   "recs_maintained": 51347,
+   "recs_executed": 5848,
+   "recs_ignored": 1612,
+   "recs_cancelled": 259,
+   "recs_cancelled_context_changed": 186,
+   "recs_cancelled_too_close_to_junction": 72,
+   "recs_cancelled_above_limit_of_current_edge": 1
+  }
+ },
+ "wall_time_s": 145.24,
+ "run_id": "P4_a050_c100_s2001_4ceecde6f4ee",
+ "group": "bench_l1_r4",
+ "sentinel": {
+  "status": "ok",
+  "issues": []
+ }
+}

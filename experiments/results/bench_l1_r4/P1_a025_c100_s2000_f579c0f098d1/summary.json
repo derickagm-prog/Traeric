@@ -1,0 +1,84 @@
+{
+ "experiment": "bench_l1_r4_P1",
+ "label": "P1",
+ "policy": "P1",
+ "seed": 2000,
+ "sumo_seed": null,
+ "network": "heft_l1",
+ "adoption": 0.25,
+ "acceptance": 1.0,
+ "engine_version": 2,
+ "demand_hash": "da47fe976ee1",
+ "config_hash": "f579c0f098d1",
+ "end_t": 2100.0,
+ "provenance": {
+  "geometry": "real (OSM)",
+  "demand": "synthetic",
+  "behaviour": "synthetic",
+  "metrics": "simulated (SUMO)"
+ },
+ "trips": {
+  "requested": 4831,
+  "arrived": 4106,
+  "en_route": 691,
+  "not_inserted": 34,
+  "completion_rate": 0.8499275512316291
+ },
+ "total_system_time_h": 879.0483305555555,
+ "total_person_hours": 1154.2566977777778,
+ "mean_system_time_s": 655.0556799834402,
+ "mean_travel_time_arrived_s": 521.6274963468095,
+ "p95_system_time_s": 1247.06,
+ "mean_insertion_wait_s": 84.58900641689091,
+ "mean_time_loss_arrived_s": 119.35459327812957,
+ "co2_kg": 15213.114267050001,
+ "fuel_kg": 4911.40901093,
+ "lane_changes": 31796,
+ "hard_brakes": 30569,
+ "emergency_brakes": 191,
+ "collisions": 0,
+ "teleports": 7,
+ "max_pending": 375,
+ "mean_pending": 194.03738095238094,
+ "max_active": 2078,
+ "congested_km_h": 1.103611111111111,
+ "mean_speed_mps": 17.796183364575114,
+ "speed_std_mean": 8.417890447626197,
+ "by_profile": {
+  "aggressive": 619.83,
+  "commercial": 682.06,
+  "distracted": 656.02,
+  "impatient": 631.55,
+  "normal": 656.34,
+  "prudent": 666.27
+ },
+ "by_direction": {
+  "NB": 613.63,
+  "SB": 713.94
+ },
+ "connected_mean_system_time_s": 632.4010915197313,
+ "unconnected_mean_system_time_s": 662.4682115384616,
+ "audit": {
+  "filter_rejections": {},
+  "counters": {
+   "recs_issued": 1534,
+   "recs_accepted": 1198,
+   "recs_rejected_safety": 0,
+   "recs_proposed": 1534,
+   "recs_executed": 1193,
+   "recs_ignored": 336,
+   "recs_maintained": 7009,
+   "recs_cancelled": 5,
+   "recs_cancelled_above_limit_of_current_edge": 5
+  }
+ },
+ "wall_time_s": 122.6,
+ "run_id": "P1_a025_c100_s2000_f579c0f098d1",
+ "group": "bench_l1_r4",
+ "sentinel": {
+  "status": "flagged",
+  "issues": [
+   "H-3 teleports=7"
+  ]
+ }
+}

@@ -20,3 +20,15 @@ Reports: `reports/<group>.md`.
 2. With n < 3 seeds no CI is reported (a 1-seed validation had produced false certainty).
 3. Intervention intensity has a cost: each recommendation is a perturbation. Light demand leaves little
    congestion to remove, so costs (lane changes, braking) can dominate. Test at congested demand next.
+
+### Engine v2 re-runs (D-018) — supersede the v1 P1–P4 rows above
+| date | group | config | outcome | report |
+|---|---|---|---|---|
+| 2026-11-29 | **bench_l1_r2** (v2) | as above; P1–P4 re-run with actuation-time cancellation; P0 & placebo unchanged | Noise floor −1.34 % [−2.75, +0.07]. Robust: **P3 merge cooperation** −0.79 % [−1.41, −0.17] @10 % and −0.78 % [−1.42, −0.14] @50 % (≈ −3.6 s per trip), no significant safety regression, but lane changes +1.5…+2.6 % ✱ → D-0003 **supported** (validation split; test-split confirmation queued). P1 @10 % −0.79 % ✱ but emergency braking +30 % ✱ @25 % → D-0001 **vetoed**. P2 → D-0002 **null**. P4 emergency braking +79 % ✱ @50 %, +21 % ✱ @25 % → D-0004 **vetoed**. Entry wait +2…+7 % for P1/P2/P4 (≈ +0.1 s absolute). | `reports/bench_l1_r2.md` |
+| 2026-11-29 | **bench_l1_r4** (v2) | L1, 4 veh/s (≈ half of the FDOT-calibrated peak), 1200 + 900 s, P1–P4 × {10, 25, 50 %}, 5 validation seeds, placebo | Real congestion: baseline entry wait 84 s, ≈ 350 vehicles queued, 0.96 km·h congestion. **All strategies null** (D-0005…D-0008). Noise floor itself +3.45 % [+0.86, +6.04] ✱ — two conventional realisations of the same traffic differ significantly with n = 5, i.e. chaotic variability under congestion dominates any ≤ 1–2 % effect and 5-seed bootstrap CIs are anti-conservative. Only robust side effect: lane changes +2.5…+4.7 % ✱ at 50 % adoption (P1, P3, P4). | `reports/bench_l1_r4.md` |
+
+### Lessons (METRICS, continued)
+4. Under congestion the run-to-run variance of SUMO is large (placebo ≈ ±3.5 %). Detecting ~1 % effects needs
+   ≥ 3 conventional realisations per scenario and ≥ 15–20 scenarios (to be sized by a power analysis on stored data).
+5. Every heuristic tested raises lane changes at high adoption: advice itself is a disturbance. The design target
+   for P5 is therefore *fewer, better-timed* instructions, not more coverage.

@@ -1,0 +1,82 @@
+{
+ "experiment": "bench_l1_r4_P1",
+ "label": "P1",
+ "policy": "P1",
+ "seed": 2004,
+ "sumo_seed": null,
+ "network": "heft_l1",
+ "adoption": 0.5,
+ "acceptance": 1.0,
+ "engine_version": 2,
+ "demand_hash": "46d619fadfff",
+ "config_hash": "5eb63a73d325",
+ "end_t": 2100.0,
+ "provenance": {
+  "geometry": "real (OSM)",
+  "demand": "synthetic",
+  "behaviour": "synthetic",
+  "metrics": "simulated (SUMO)"
+ },
+ "trips": {
+  "requested": 4746,
+  "arrived": 4191,
+  "en_route": 500,
+  "not_inserted": 55,
+  "completion_rate": 0.8830594184576486
+ },
+ "total_system_time_h": 843.0659027777778,
+ "total_person_hours": 1103.3348141666668,
+ "mean_system_time_s": 639.4937315634219,
+ "mean_travel_time_arrived_s": 517.5252922930089,
+ "p95_system_time_s": 1244.6475,
+ "mean_insertion_wait_s": 95.17767593763169,
+ "mean_time_loss_arrived_s": 111.45227153424004,
+ "co2_kg": 14883.00781058,
+ "fuel_kg": 4804.53327119,
+ "lane_changes": 31662,
+ "hard_brakes": 31609,
+ "emergency_brakes": 252,
+ "collisions": 0,
+ "teleports": 0,
+ "max_pending": 391,
+ "mean_pending": 214.54904761904763,
+ "max_active": 2007,
+ "congested_km_h": 0.8719444444444444,
+ "mean_speed_mps": 18.78772802727665,
+ "speed_std_mean": 8.179312667937094,
+ "by_profile": {
+  "aggressive": 600.38,
+  "commercial": 663.58,
+  "distracted": 669.33,
+  "impatient": 618.6,
+  "normal": 627.5,
+  "prudent": 664.2
+ },
+ "by_direction": {
+  "NB": 610.76,
+  "SB": 680.99
+ },
+ "connected_mean_system_time_s": 637.2524529109589,
+ "unconnected_mean_system_time_s": 641.6661908713693,
+ "audit": {
+  "filter_rejections": {},
+  "counters": {
+   "recs_issued": 2414,
+   "recs_accepted": 1901,
+   "recs_rejected_safety": 0,
+   "recs_proposed": 2414,
+   "recs_ignored": 513,
+   "recs_maintained": 9105,
+   "recs_executed": 1899,
+   "recs_cancelled": 2,
+   "recs_cancelled_above_limit_of_current_edge": 2
+  }
+ },
+ "wall_time_s": 136.48,
+ "run_id": "P1_a050_c100_s2004_5eb63a73d325",
+ "group": "bench_l1_r4",
+ "sentinel": {
+  "status": "ok",
+  "issues": []
+ }
+}

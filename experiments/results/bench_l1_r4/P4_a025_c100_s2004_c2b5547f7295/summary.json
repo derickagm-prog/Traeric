@@ -1,0 +1,90 @@
+{
+ "experiment": "bench_l1_r4_P4",
+ "label": "P4",
+ "policy": "P4",
+ "seed": 2004,
+ "sumo_seed": null,
+ "network": "heft_l1",
+ "adoption": 0.25,
+ "acceptance": 1.0,
+ "engine_version": 2,
+ "demand_hash": "46d619fadfff",
+ "config_hash": "c2b5547f7295",
+ "end_t": 2100.0,
+ "provenance": {
+  "geometry": "real (OSM)",
+  "demand": "synthetic",
+  "behaviour": "synthetic",
+  "metrics": "simulated (SUMO)"
+ },
+ "trips": {
+  "requested": 4746,
+  "arrived": 4038,
+  "en_route": 653,
+  "not_inserted": 55,
+  "completion_rate": 0.8508217446270544
+ },
+ "total_system_time_h": 883.844375,
+ "total_person_hours": 1155.9611058333335,
+ "mean_system_time_s": 670.4255689001264,
+ "mean_travel_time_arrived_s": 528.8566121842497,
+ "p95_system_time_s": 1303.1325,
+ "mean_insertion_wait_s": 95.44463758954909,
+ "mean_time_loss_arrived_s": 128.68151064883605,
+ "co2_kg": 15079.296898800001,
+ "fuel_kg": 4867.980181669999,
+ "lane_changes": 32105,
+ "hard_brakes": 32814,
+ "emergency_brakes": 249,
+ "collisions": 0,
+ "teleports": 8,
+ "max_pending": 393,
+ "mean_pending": 215.15238095238095,
+ "max_active": 2032,
+ "congested_km_h": 1.3077777777777777,
+ "mean_speed_mps": 17.842511637548792,
+ "speed_std_mean": 8.44727100614632,
+ "by_profile": {
+  "aggressive": 621.01,
+  "commercial": 704.47,
+  "distracted": 686.99,
+  "impatient": 648.52,
+  "normal": 659.15,
+  "prudent": 700.23
+ },
+ "by_direction": {
+  "NB": 627.24,
+  "SB": 732.78
+ },
+ "connected_mean_system_time_s": 675.0808595744681,
+ "unconnected_mean_system_time_s": 668.8937944553347,
+ "audit": {
+  "filter_rejections": {
+   "below_minimum_speed": 17,
+   "too_close_to_junction": 366,
+   "rate_limited": 258,
+   "lane_change_too_frequent": 191
+  },
+  "counters": {
+   "recs_issued": 5760,
+   "recs_accepted": 4523,
+   "recs_rejected_safety": 832,
+   "recs_proposed": 6592,
+   "recs_maintained": 48693,
+   "recs_executed": 4387,
+   "recs_ignored": 1237,
+   "recs_cancelled": 132,
+   "recs_cancelled_context_changed": 96,
+   "recs_cancelled_too_close_to_junction": 36
+  }
+ },
+ "wall_time_s": 136.96,
+ "run_id": "P4_a025_c100_s2004_c2b5547f7295",
+ "group": "bench_l1_r4",
+ "sentinel": {
+  "status": "flagged",
+  "issues": [
+   "H-3 teleports=8"
+  ]
+ }
+}
