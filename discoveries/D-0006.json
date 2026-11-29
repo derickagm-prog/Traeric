@@ -5,8 +5,8 @@
  "status": "null",
  "title": "Cooperative Exit Preparation",
  "problem": "Late lane changes close to diverges disrupt the flow of the lanes they cross.",
- "where": "network None (HEFT SR 821), all monitored segments",
- "conditions": "synthetic demand 2.0 veh/s, None s + None s cooldown, split ?",
+ "where": "network heft_l1 (HEFT SR 821), all monitored segments",
+ "conditions": "synthetic demand 4.0 veh/s, 1200 s + 900 s cooldown, split validation",
  "hypothesis": "Asking connected drivers to move toward their exit lane 2.5\u20130.35 km before the diverge spreads manoeuvres along the corridor.",
  "variables_modified": [
   "moment of preparation for an exit",

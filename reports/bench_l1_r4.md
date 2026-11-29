@@ -1,11 +1,15 @@
 # Benchmark report — `bench_l1_r4`
 
-Generated 2026-11-29T11:13:25+00:00 from 70 stored SUMO runs.
+Generated 2026-11-29T16:29:09+00:00 from 70 stored SUMO runs.
 
 > **Provenance:** road geometry is real (OpenStreetMap). Demand and driver behaviour are **synthetic**. All numbers below are **simulation outputs**, not measurements of real traffic.
 
 Effects are paired by scenario seed (B − A) / A; brackets are bootstrap 95% CIs over seeds; ✱ = CI excludes zero. With few seeds, treat results as preliminary.
 `P0-placebo` (when present) re-runs conventional traffic with only SUMO's random seed changed: its spread is the **noise floor** — effects of similar size are indistinguishable from chaotic run-to-run variation.
+
+Network `heft_l1`, demand 4.0 veh/s, duration 1200 s + cooldown 900 s, split `validation`, seeds [2000, 2001, 2002, 2003, 2004].
+
+Demand provenance: **synthetic**.
 
 ## Baseline (P0, conventional) means
 

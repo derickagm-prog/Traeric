@@ -5,8 +5,8 @@
  "status": "null",
  "title": "Cooperative Speed Harmonisation",
  "problem": "Braking waves propagate upstream from bottlenecks and merges.",
- "where": "network None (HEFT SR 821), all monitored segments",
- "conditions": "synthetic demand 2.0 veh/s, None s + None s cooldown, split ?",
+ "where": "network heft_l1 (HEFT SR 821), all monitored segments",
+ "conditions": "synthetic demand 4.0 veh/s, 1200 s + 900 s cooldown, split validation",
  "hypothesis": "Asking connected drivers upstream of a forming slowdown to ease speed gradually (\u22641 m/s\u00b2, never below traffic ahead, never above the limit) dampens the wave.",
  "variables_modified": [
   "recommended speed (within legal limit)",

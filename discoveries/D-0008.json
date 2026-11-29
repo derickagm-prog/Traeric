@@ -5,8 +5,8 @@
  "status": "null",
  "title": "Combined Cooperative Strategy",
  "problem": "Multiple interacting disturbances (merges, diverges, braking waves).",
- "where": "network None (HEFT SR 821), all monitored segments",
- "conditions": "synthetic demand 2.0 veh/s, None s + None s cooldown, split ?",
+ "where": "network heft_l1 (HEFT SR 821), all monitored segments",
+ "conditions": "synthetic demand 4.0 veh/s, 1200 s + 900 s cooldown, split validation",
  "hypothesis": "Combining exit preparation, merge cooperation, speed harmonisation and gap advice with a single-instruction priority yields additive benefits.",
  "variables_modified": [
   "speed",

@@ -5,8 +5,8 @@
  "status": "null",
  "title": "Merge Cooperation",
  "problem": "On-ramp vehicles cannot find gaps; queues form on ramps and merges brake the mainline.",
- "where": "network None (HEFT SR 821), all monitored segments",
- "conditions": "synthetic demand 2.0 veh/s, None s + None s cooldown, split ?",
+ "where": "network heft_l1 (HEFT SR 821), all monitored segments",
+ "conditions": "synthetic demand 4.0 veh/s, 1200 s + 900 s cooldown, split validation",
  "hypothesis": "Connected drivers in the right lane upstream of a busy merge move left (or ease speed on single-lane roads) to create gaps.",
  "variables_modified": [
   "coordination of merges",

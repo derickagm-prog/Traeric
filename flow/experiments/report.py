@@ -40,6 +40,10 @@ def _get(s: dict, key: str):
 
 
 def build_report(group: str, payload: dict | None = None) -> dict:
+    if payload is None:   # recover the benchmark definition so provenance/split are never lost
+        from flow.paths import BENCHMARKS
+        pp = BENCHMARKS / f"{group}.json"
+        payload = json.loads(pp.read_text()) if pp.exists() else None
     runs = [r for r in load_group(group) if "error" not in r]
     base = {r["seed"]: r for r in runs if r["policy"] == "P0" and r.get("sumo_seed") is None}
     arms = defaultdict(list)
