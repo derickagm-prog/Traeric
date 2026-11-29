@@ -3,6 +3,8 @@
 Base URL: `http://127.0.0.1:8000`. Vite dev server proxies `/api` and `/ws` to it.
 All vehicle positions come from SUMO via the backend. The frontend never invents motion.
 
+Undefined statistics (e.g. CIs with n < 3, empty bins) are sent as `null` (never NaN).
+
 ## Meta
 | Method | Path | Returns |
 |---|---|---|
@@ -38,7 +40,7 @@ Networks: `heft_l1` (Level 1, Kendall slice, 16.8 km) and `heft_l2` (Level 2, wh
 | POST | `/api/live/speed?speed=20` | status (`0` = as fast as possible) |
 | GET | `/api/live/status` | `{state:"idle"|"running"|"paused"|"finished"|"error", speed, error, realities:{A:{t,policy,adoption,acceptance,network,seed,demand_hash}, B:{…}}, wall_elapsed_s}` |
 | GET | `/api/live/vehicle/{A|B}/{vid}` | `{id, origin, destination, origin_id, destination_id, edge, lane, n_lanes, speed_mps, limit_mps, accel, lon, lat, dir, km, requested_depart, elapsed_s, distance_to_exit_m, est_remaining_s, vclass, profile, connected, accept_prob, stats:{lane_changes,hard_brakes,recs,recs_accepted,recs_ignored}, recommendation: null | {id,text,voice,haptic,led,reason,explanation,context,confidence,valid_s,est_benefit,safety_constraints,cancel_if,status}}` (404 if not in network) |
-| GET | `/api/live/segments/{A|B}` | `{t, NB:[[km0, mean_speed, n, limit],…], SB:[…]}` current per-500 m segment state |
+| GET | `/api/live/segments/{A|B}` | `{t, NB:[[km0, mean_speed, n, limit],…], SB:[…]}` current per-500 m segment state. Bins are in **travel order** (SB = descending km). When `n == 0` the bin has no vehicles and `mean_speed` is set to the limit (no data, NOT a measured free-flow speed) |
 | GET | `/api/live/heatmap/{A|B}` | list of rows (every 10 sim-s) of the same shape → time × space speed heatmap |
 | GET | `/api/live/series/{A|B}?every=4` | list of step-metric dicts (see frame.metrics) |
 | GET | `/api/live/device/{A|B}/{vid}?gps_error_m=&latency_s=&camera_blocked=&connection_lost=` | FLOW Drive emulator view (see below) |

@@ -6,13 +6,14 @@ from __future__ import annotations
 
 import asyncio
 import json
+import math
 import time
 from pathlib import Path
 
 import psutil
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, PlainTextResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -21,7 +22,23 @@ from backend.flow_api.live import LiveSession
 from flow.config import POLICIES, TIME_PROFILES, ExperimentConfig
 from flow.paths import CONFIGS, DISCOVERIES, NETWORKS, REPORTS, RESULTS, ROOT
 
-app = FastAPI(title="FLOW Traffic Intelligence API", version="0.1.0")
+def clean(o):
+    """NaN/Inf -> null: undefined statistics (e.g. n<3 CIs, empty segments) must stay valid JSON."""
+    if isinstance(o, float):
+        return o if math.isfinite(o) else None
+    if isinstance(o, dict):
+        return {k: clean(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [clean(v) for v in o]
+    return o
+
+
+class SafeJSONResponse(JSONResponse):
+    def render(self, content) -> bytes:
+        return json.dumps(clean(content), default=float, allow_nan=False).encode()
+
+
+app = FastAPI(title="FLOW Traffic Intelligence API", version="0.1.0", default_response_class=SafeJSONResponse)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 live = LiveSession()
 jobs = JobManager()
@@ -72,6 +89,8 @@ def network_geojson(name: str):
 
 @app.get("/api/network/{name}/interfaces")
 def network_interfaces(name: str):
+    if not (NETWORKS / name / "interfaces.json").exists():
+        raise HTTPException(404, "network not built")
     t = json.loads((NETWORKS / name / "interfaces.json").read_text())
     return {k: t[k] for k in ("network", "reference_line_km", "entries", "exits", "provenance")} | {
         "od_pairs": len(t["od_pairs"])}
@@ -177,7 +196,7 @@ async def ws_live(ws: WebSocket):
             if f is None:
                 await ws.send_text(json.dumps({"type": "status", **live.status()}))
             else:
-                await ws.send_text(json.dumps(f, default=float))
+                await ws.send_text(json.dumps(clean(f), default=float, allow_nan=False))
     except WebSocketDisconnect:
         return
 
