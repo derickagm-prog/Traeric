@@ -14,7 +14,6 @@ const EVIDENCE: Record<string, (t: Totals) => number> = {
   replication: (t) => t.births,
   mutation: (t) => t.mutations,
   cooperation: (t) => t.acts[ACT.SHARE],
-  predation: (t) => t.acts[ACT.ATTACK],
   kill: (t) => t.killed,
   signal: (t) => t.acts[ACT.EMIT],
 };
@@ -29,8 +28,8 @@ function audit(u: Universe, cycles: number): Discovery[] {
   for (let i = 0; i < cycles; i++) {
     const before: Totals = JSON.parse(JSON.stringify(u.totals));
     const nextIdBefore = u.nextId;
-    const died = new Map<number, { signalsHeard: number; mem: number[]; energyGiven: number; generation: number; length: number }>();
-    u.onDeath = (o) => died.set(o.id, { signalsHeard: o.signalsHeard, mem: o.mem.slice(), energyGiven: o.energyGiven, generation: o.generation, length: o.genome.length });
+    const died = new Map<number, { signalsHeard: number; mem: number[]; energyGiven: number; energyStolen: number; generation: number; length: number }>();
+    u.onDeath = (o) => died.set(o.id, { signalsHeard: o.signalsHeard, mem: o.mem.slice(), energyGiven: o.energyGiven, energyStolen: o.energyStolen, generation: o.generation, length: o.genome.length });
     u.step();
     const after = u.totals;
 
@@ -55,7 +54,7 @@ function audit(u: Universe, cycles: number): Discovery[] {
         expect(evidence(before), where).toBe(0);
         expect(evidence(after), where).toBeGreaterThan(0);
       }
-      const info = alive ? { signalsHeard: alive.signalsHeard, mem: alive.mem, energyGiven: alive.energyGiven, generation: alive.generation, length: alive.genome.length } : died.get(d.organismId)!;
+      const info = alive ? { signalsHeard: alive.signalsHeard, mem: alive.mem, energyGiven: alive.energyGiven, energyStolen: alive.energyStolen, generation: alive.generation, length: alive.genome.length } : died.get(d.organismId)!;
       switch (d.key) {
         case 'communication':
           expect(info.signalsHeard, where).toBeGreaterThan(0);
@@ -69,6 +68,11 @@ function audit(u: Universe, cycles: number): Discovery[] {
         case 'altruism':
           expect(info.energyGiven, where).toBeGreaterThan(0);
           expect(after.acts[ACT.SHARE], where).toBeGreaterThan(0);
+          break;
+        case 'predation':
+          // The discoverer itself holds energy it took, and an attack was counted this cycle.
+          expect(info.energyStolen, where).toBeGreaterThan(0);
+          expect(after.acts[ACT.ATTACK], where).toBeGreaterThan(before.acts[ACT.ATTACK]);
           break;
         case 'kill':
           expect(after.acts[ACT.ATTACK], where).toBeGreaterThan(0);
@@ -100,6 +104,8 @@ function audit(u: Universe, cycles: number): Discovery[] {
     seen = u.discoveries.length;
     if (u.orgs.some((o) => o.signalsHeard > 0)) everHeard = true;
     if (everHeard) expect(u.discoveries.map((d) => d.key)).toContain('communication');
+    // Completeness for predation: once any living organism holds stolen energy, it has been recorded.
+    if (u.orgs.some((o) => o.energyStolen > 0)) expect(u.discoveries.map((d) => d.key)).toContain('predation');
   }
   u.onDeath = null;
   const keys = u.discoveries.map((d) => d.key);

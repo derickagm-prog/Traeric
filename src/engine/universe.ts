@@ -313,7 +313,7 @@ export class Universe {
       }
       this.popPeak = pop;
     }
-    if (pop === 0 && !this.silent) {
+    if (pop === 0 && !this.silent && this.totals.founders + this.totals.spawned + this.totals.births > 0) {
       this.silent = true;
       this.event('collapse', 'universe', 'The universe fell silent', 'The last organism ceased to exist. Energy keeps circulating with nothing to use it.');
     }

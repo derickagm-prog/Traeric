@@ -403,7 +403,7 @@ describe('the instruction set is what it says it is', () => {
   });
 
   it('EMIT then SENSE_SIGNAL: a second organism reads what the first one wrote, and r0 values stay distinguishable', () => {
-    // What is read back is r0 + 1, not r0 (see defects.test.ts); distinct values stay distinct.
+    // What is read back is (r0 mod 255) + 1, as OP_INFO says (see defects.test.ts D3).
     const read = (value: number): { r0: number; reader: Organism; u: Universe } => {
       const u = lab();
       const writer = put(u, 2, 2, [OP.LIT, value, OP.EMIT, OP.MOVE], 500, E);

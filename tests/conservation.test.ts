@@ -70,8 +70,8 @@ describe('conservation and bookkeeping, checked after every cycle', () => {
         const { u, led } = resume();
         expect(u.setLaw(key, v).ok).toBe(true);
         try {
-          // Genome bounds are not applied retroactively when the law itself moves (see defects.test.ts).
-          stepChecked(u, 80, led, { skipGenomeBounds: key === 'minGenome' || key === 'maxGenome', capLowered: key === 'energyCap' });
+          // Genome bounds apply to new copies only when the law itself moves (documented; see defects.test.ts D10).
+          stepChecked(u, 80, led, { skipGenomeBounds: key === 'minGenome' || key === 'maxGenome' });
         } catch (e) {
           throw new Error(`${key}=${v}: ${(e as Error).message}`);
         }
@@ -99,7 +99,7 @@ describe('conservation and bookkeeping, checked after every cycle', () => {
         changes.push(`-${op}`);
       }
       try {
-        stepChecked(u, 60, led, { skipGenomeBounds: true, capLowered: true });
+        stepChecked(u, 60, led, { skipGenomeBounds: true });
       } catch (e) {
         throw new Error(`${changes.join(' ')}: ${(e as Error).message}`);
       }

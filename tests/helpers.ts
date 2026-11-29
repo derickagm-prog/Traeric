@@ -10,8 +10,9 @@ export function json(u: Universe): string {
 }
 
 /**
- * Bookkeeping the tests keep on the side, because the engine does not record
- * how many organisms it was born with or how many the creator placed.
+ * An independent count, kept by the tests, of the organisms a universe began
+ * with and of those the creator placed; checked against totals.founders and
+ * totals.spawned.
  */
 export interface Ledger {
   founders: number;
@@ -25,8 +26,6 @@ export function ledger(u: Universe): Ledger {
 export interface InvariantOptions {
   /** Skip the genome-length bounds (they are not enforced retroactively when the law changes). */
   skipGenomeBounds?: boolean;
-  /** Tolerate the negative `energyStolen` an attacker gets when energyCap was lowered beneath it (see defects.test.ts). */
-  capLowered?: boolean;
 }
 
 /**
@@ -79,7 +78,6 @@ export function violations(u: Universe, led?: Ledger, opt: InvariantOptions = {}
     if (!Number.isInteger(o.r0) || !Number.isInteger(o.r1)) say(`organism #${o.id} registers ${o.r0}, ${o.r1}`);
     for (const m of o.mem) if (!Number.isInteger(m)) say(`organism #${o.id} memory ${o.mem}`);
     for (const k of ['energyEaten', 'energyGiven', 'energyReceived', 'energyStolen', 'energyLost', 'kills', 'offspring', 'age'] as const) {
-      if (k === 'energyStolen' && opt.capLowered) continue;
       if (!(o[k] >= 0)) say(`organism #${o.id} ${k} = ${o[k]}`);
     }
     perSpecies.set(o.speciesId, (perSpecies.get(o.speciesId) ?? 0) + 1);
@@ -123,8 +121,13 @@ export function violations(u: Universe, led?: Ledger, opt: InvariantOptions = {}
   // Births and deaths.
   const t = u.totals;
   if (t.starved + t.killed + t.smitten !== t.deaths) say(`death causes ${t.starved}+${t.killed}+${t.smitten} != deaths ${t.deaths}`);
-  if (led && led.founders + led.spawns + t.births - t.deaths !== u.orgs.length) {
-    say(`founders ${led.founders} + spawns ${led.spawns} + births ${t.births} - deaths ${t.deaths} != population ${u.orgs.length}`);
+  // The universe's own record of where its organisms came from...
+  if (t.founders + t.spawned + t.births - t.deaths !== u.orgs.length) {
+    say(`founders ${t.founders} + spawned ${t.spawned} + births ${t.births} - deaths ${t.deaths} != population ${u.orgs.length}`);
+  }
+  // ...and, where the test counted them itself, agreement with that independent count.
+  if (led && (led.founders !== t.founders || led.spawns !== t.spawned)) {
+    say(`test counted ${led.founders} founders and ${led.spawns} spawns, universe recorded ${t.founders} and ${t.spawned}`);
   }
   if (t.acts[4] !== t.births) say(`replicate actions ${t.acts[4]} != births ${t.births}`);
   for (const [k, v] of Object.entries(t)) {

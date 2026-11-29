@@ -1,20 +1,18 @@
 /**
- * Engine defects found by validation, each pinned by a minimal reproduction.
+ * Defects found by validation, and the guarantees that replaced them.
  *
- * Every `it.fails` below states the behaviour the universe CLAIMS; it is
- * expected to fail against the current engine. When the engine is fixed the
- * test will start passing, vitest will report the `it.fails` as an error, and
- * the `.fails` should then be removed so that it guards the fix.
- *
- * Plain `it` tests in this file characterise the faulty behaviour precisely.
+ * D1-D9 and D11 were engine bugs; each was first pinned here as a failing
+ * reproduction, the engine was then fixed, and the same reproductions now run
+ * as ordinary regression tests of the corrected behaviour. D10 and the notes
+ * at the end are documented behaviour, pinned so that it cannot change
+ * silently. An `it.fails` in this file marks a defect that is still open: it
+ * states the behaviour claimed and is expected to fail until the engine is fixed.
  */
 import { describe, expect, it } from 'vitest';
-import { OP, PRIMORDIAL_GENOME, Universe, type Snapshot } from '../src/engine';
-import { E, N, cfg, expectSound, json, lab, put, violations } from './helpers';
+import { ACT, NUM_OPS, OP, OP_INFO, PRIMORDIAL_GENOME, Universe, type Snapshot } from '../src/engine';
+import { E, N, cfg, expectSound, json, lab, put, stepChecked, violations } from './helpers';
 
-describe('D1 persistence: the "universe fell silent" flag is not part of the snapshot', () => {
-  // universe.ts:305-309 keeps 'silence' in the private `discovered` set; snapshot() does not
-  // save it and restore() (universe.ts:1226) rebuilds the set from `discoveries` only.
+describe('D1 (fixed) the "universe fell silent" state is part of the snapshot', () => {
   const silent = (): Universe => {
     const u = Universe.create(cfg({ seed: 'silence', mutationRate: 0 }));
     u.setLaw('fluxFraction', 0);
@@ -22,45 +20,70 @@ describe('D1 persistence: the "universe fell silent" flag is not part of the sna
     u.step();
     return u;
   };
+  const count = (u: Universe) => u.events.filter((e) => e.title === 'The universe fell silent').length;
 
-  it.fails('a dead universe saved and resumed continues exactly like the uninterrupted one', () => {
+  it('a dead universe saved and resumed continues exactly like the uninterrupted one', () => {
     const straight = silent();
+    expect(straight.snapshot().silent).toBe(true);
     const resumed = Universe.restore(JSON.parse(json(straight)) as Snapshot);
-    straight.step();
-    resumed.step();
+    for (let i = 0; i < 30; i++) {
+      straight.step();
+      resumed.step();
+    }
     expect(json(resumed)).toBe(json(straight));
+    expect(count(resumed)).toBe(1);
   });
 
-  it('what actually happens: the collapse is announced a second time after the restore', () => {
-    const straight = silent();
-    const resumed = Universe.restore(JSON.parse(json(straight)) as Snapshot);
-    straight.step();
-    resumed.step();
-    const count = (u: Universe) => u.events.filter((e) => e.title === 'The universe fell silent').length;
-    expect(count(straight)).toBe(1);
-    expect(count(resumed)).toBe(2);
+  it('life placed in a silent universe ends the silence, and a second extinction is announced again', () => {
+    const u = silent();
+    expect(u.spawn(1, 1, [OP.NOP, OP.NOP], 5).ok).toBe(true);
+    u.step();
+    expect(u.snapshot().silent).toBe(false);
+    while (u.orgs.length > 0) u.step();
+    expect(count(u)).toBe(2);
+    expect(u.snapshot().silent).toBe(true);
+  });
+
+  it('a snapshot written before the fix (no `silent` field) still loads', () => {
+    const u = Universe.create(cfg({ seed: 'old-file' }));
+    for (let i = 0; i < 50; i++) u.step();
+    const s = JSON.parse(json(u)) as Snapshot;
+    delete s.silent;
+    const r = Universe.restore(s);
+    for (let i = 0; i < 50; i++) {
+      u.step();
+      r.step();
+    }
+    expect(json(r)).toBe(json(u));
+  });
+
+  // Still open, introduced by the fix: universe.ts step() now announces silence whenever pop === 0,
+  // having dropped the old `births + primordialCount > 0` guard.
+  it('a universe that never held an organism does not announce that "the last organism ceased to exist"', () => {
+    const u = Universe.create(cfg({ seed: 'never-alive', primordialCount: 0 }));
+    u.step();
+    expect(count(u)).toBe(0);
   });
 });
 
-describe('D2 persistence: restore(snapshot).snapshot() is not always the snapshot', () => {
-  // rng.ts:10 stores the state as unsigned (`seed >>> 0`), rng.ts:15 leaves it signed (`| 0`).
-  // The dynamics are unaffected, but a file re-saved without stepping differs from the one loaded.
-  it.fails('restoring and immediately saving again gives the same snapshot, whatever the state of chance', () => {
-    const u = Universe.create(cfg({ seed: 'idempotent' }));
-    for (let i = 0; i < 64; i++) {
+describe('D2 (fixed) restore(snapshot).snapshot() is the snapshot', () => {
+  it('restoring and immediately saving again gives the same file, whatever the state of chance', () => {
+    const u = Universe.create(cfg({ seed: 'idempotent', mutationRate: 0.03 }));
+    let negative = 0;
+    for (let i = 0; i < 200; i++) {
       u.step();
+      if (u.snapshot().rng < 0) negative++;
       expect(JSON.stringify(Universe.restore(u.snapshot()).snapshot())).toBe(json(u));
     }
+    // The case that used to fail (a negative state word) really occurred.
+    expect(negative).toBeGreaterThan(20);
   });
 
-  it('what actually happens: only the sign of the saved rng word differs, and the future is unaffected', () => {
+  it('a snapshot written before the fix (unsigned rng word) continues identically', () => {
     const u = Universe.create(cfg({ seed: 'idempotent' }));
     while (u.rng.s >= 0) u.step();
     const s = u.snapshot();
-    const r = Universe.restore(s);
-    expect(r.snapshot().rng).toBe(s.rng >>> 0);
-    expect(r.snapshot().rng).not.toBe(s.rng);
-    expect(JSON.stringify({ ...r.snapshot(), rng: 0 })).toBe(JSON.stringify({ ...s, rng: 0 }));
+    const r = Universe.restore({ ...s, rng: s.rng >>> 0 });
     for (let i = 0; i < 50; i++) {
       u.step();
       r.step();
@@ -69,10 +92,7 @@ describe('D2 persistence: restore(snapshot).snapshot() is not always the snapsho
   });
 });
 
-describe('D3 EMIT does not write r0', () => {
-  // OP_INFO: "EMIT: Write r0 as a signal on the current node."
-  // OP_INFO: "SENSE_SIGNAL: r0 = signal stored on the current node (0 if none)."
-  // universe.ts:510 stores ((r0 mod 255) + 1), so the value read back is never the value written.
+describe('D3 (fixed in the description) EMIT writes (r0 mod 255) + 1', () => {
   const emitAndRead = (value: number): number => {
     const u = lab();
     const o = put(u, 2, 2, [OP.LIT, value, OP.EMIT, OP.SENSE_SIGNAL, OP.SWAP, OP.MOVE], 500, E);
@@ -81,75 +101,95 @@ describe('D3 EMIT does not write r0', () => {
     return o.r1;
   };
 
-  it.fails('a signal reads back as the value that was emitted', () => {
-    expect(emitAndRead(5)).toBe(5);
+  it('OP_INFO says so', () => {
+    expect(OP_INFO[OP.EMIT].desc).toContain('(r0 mod 255) + 1');
   });
 
-  it('what actually happens: r0 = 5 reads back as 6, r0 = 0 as 1, and r0 = 255 collides with r0 = 0', () => {
-    expect(emitAndRead(5)).toBe(6);
-    expect(emitAndRead(0)).toBe(1);
+  it('and the machine does so, for every value LIT can load and at the edges of the range', () => {
+    for (let v = 0; v < NUM_OPS; v++) expect(emitAndRead(v)).toBe(v + 1);
     const u = lab({ stepBudget: 1 });
     const o = put(u, 2, 2, [OP.EMIT, OP.EMIT], 500, E);
-    o.r0 = 255;
-    u.step();
-    expect(u.signal[2 * 8 + 2]).toBe(1);
-    o.r0 = -1;
-    u.step();
-    expect(u.signal[2 * 8 + 2]).toBe(255);
+    for (const [r0, signal] of [[254, 255], [255, 1], [256, 2], [-1, 255], [-255, 1], [2147483647, (2147483647 % 255) + 1]]) {
+      o.r0 = r0;
+      u.step();
+      expect(u.signal[2 * 8 + 2]).toBe(signal);
+    }
+    // So a written signal is never 0, and "0 if none" stays unambiguous.
   });
 });
 
-describe("D4 the 'mutation' discovery and totals.mutations count copies that did not change", () => {
-  // universe.ts:708-712: a point mutation draws rng.int(NUM_OPS), which is the original opcode
-  // one time in 27; it is still counted, and universe.ts:690 then announces
-  // "First mutation — A copy differed from its parent." for an identical copy.
-  const firstMutation = () => {
+describe('D4 (fixed) a counted mutation is a real one', () => {
+  it('in the universe that used to show the bug, the first mutant differs from its parent', () => {
     const u = Universe.create(cfg({ seed: 'silent73', size: 16, mutationRate: 0.02 }));
     while (!u.discoveries.some((d) => d.key === 'mutation')) u.step();
-    const d = u.discoveries.find((x) => x.key === 'mutation')!;
-    return { u, d, child: u.byId.get(d.organismId)! };
-  };
-
-  it.fails("the organism credited with the first mutation differs from its parent", () => {
-    const { u, child } = firstMutation();
+    const child = u.byId.get(u.discoveries.find((x) => x.key === 'mutation')!.organismId)!;
     const parent = u.byId.get(child.parentId)!;
     expect(Array.from(child.genome)).not.toEqual(Array.from(parent.genome));
   });
 
-  it('what actually happens: at cycle 2 of seed "silent73" the "mutant" is a perfect copy of a primordial parent', () => {
-    const { u, d, child } = firstMutation();
-    expect(d.tick).toBe(2);
-    const parent = u.byId.get(child.parentId)!;
-    expect(Array.from(parent.genome)).toEqual(PRIMORDIAL_GENOME);
-    expect(Array.from(child.genome)).toEqual(PRIMORDIAL_GENOME);
-    expect(child.speciesId).toBe(parent.speciesId);
+  it("in 300 universes the organism credited with 'mutation' always differs from its parent", () => {
+    let checked = 0;
+    for (let s = 0; s < 300; s++) {
+      const u = Universe.create(cfg({ seed: `first-mutant-${s}`, size: 12, mutationRate: 0.02 }));
+      let parents = new Map<number, string>();
+      for (let i = 0; i < 300 && !u.discoveries.some((d) => d.key === 'mutation'); i++) {
+        parents = new Map(u.orgs.map((o) => [o.id, Array.from(o.genome).join()]));
+        u.step();
+      }
+      const d = u.discoveries.find((x) => x.key === 'mutation');
+      if (!d) continue;
+      const child = u.byId.get(d.organismId);
+      if (!child || !parents.has(child.parentId)) continue;
+      checked++;
+      expect(Array.from(child.genome).join(), `seed first-mutant-${s}`).not.toBe(parents.get(child.parentId));
+    }
+    expect(checked).toBeGreaterThan(250);
   });
 
-  it.fails('totals.mutations never exceeds the number of copies that differ from their parent', () => {
-    const u = Universe.create(cfg({ seed: 'overcount', size: 16, mutationRate: 0.2 }));
-    // With at most one counted mutation per differing child this could not happen; count differing births directly.
-    let differing = 0;
-    for (let i = 0; i < 300; i++) {
-      const next = u.nextId;
-      const genomes = new Map(u.orgs.map((o) => [o.id, Array.from(o.genome).join()]));
-      const before = u.totals.mutations;
-      u.step();
-      let changedChildren = 0;
-      for (const o of u.orgs) if (o.id >= next && genomes.has(o.parentId) && genomes.get(o.parentId) !== Array.from(o.genome).join()) changedChildren++;
-      differing += changedChildren;
-      // A cycle in which mutations were counted but no surviving child differs from its parent.
-      if (u.totals.mutations > before && changedChildren === 0 && u.orgs.filter((o) => o.id >= next).length === u.nextId - next) {
-        throw new Error(`t=${u.tick}: ${u.totals.mutations - before} mutation(s) counted, no child differs from its parent`);
+  it('totals.mutations moves in a cycle if and only if some newborn differs from its parent', () => {
+    for (const rate of [0.02, 0.2, 0.5]) {
+      const u = Universe.create(cfg({ seed: `exact-${rate}`, size: 16, mutationRate: rate }));
+      let cyclesWithMutants = 0;
+      for (let i = 0; i < 400; i++) {
+        const next = u.nextId;
+        const genomes = new Map(u.orgs.map((o) => [o.id, Array.from(o.genome).join()]));
+        const before = u.totals.mutations;
+        const born: Array<[number, string]> = [];
+        // Newborns can be killed in the cycle of their birth; catch those too.
+        u.onDeath = (o) => {
+          if (o.id >= next) born.push([o.parentId, Array.from(o.genome).join()]);
+        };
+        u.step();
+        for (const o of u.orgs) if (o.id >= next) born.push([o.parentId, Array.from(o.genome).join()]);
+        expect(born.length).toBe(u.nextId - next);
+        const differing = born.filter(([parent, genome]) => genomes.get(parent) !== genome).length;
+        const counted = u.totals.mutations - before;
+        if (differing > 0) cyclesWithMutants++;
+        expect(counted >= differing, `t=${u.tick}: ${counted} counted, ${differing} differing`).toBe(true);
+        expect(counted === 0, `t=${u.tick}: ${counted} counted, ${differing} differing`).toBe(differing === 0);
       }
+      expect(cyclesWithMutants).toBeGreaterThan(20);
     }
-    expect(differing).toBeGreaterThan(0);
+  });
+
+  it('a point mutation never redraws the same instruction, and every instruction can still be reached', () => {
+    // Genomes of fixed length 2 cannot shrink, so with insertion and duplication ruled out by maxGenome
+    // every difference between parent and child is a point mutation.
+    const u = Universe.create(cfg({ seed: 'points', size: 12, primordialCount: 0, mutationRate: 0.3 }));
+    u.setLaw('maxGenome', 8);
+    const reached = new Set<number>();
+    u.onDeath = (o) => o.genome.forEach((op) => reached.add(op));
+    for (let x = 0; x < 12; x++) u.spawn(x, 5, [OP.EAT, OP.REPLICATE], 2000);
+    for (let i = 0; i < 3000; i++) {
+      u.step();
+      if (i % 50 === 0) for (let x = 0; x < 12; x++) u.spawn(x, (i / 50) % 12, [OP.EAT, OP.REPLICATE], 2000);
+    }
+    expect(reached.size).toBe(NUM_OPS);
   });
 });
 
-describe("D5 'predation' is recorded for attacks that gain the attacker nothing", () => {
-  // universe.ts:482-495: the discovery "An organism took energy from another by force" and the
-  // attack counter fire whenever a target exists, even when `gain` is 0.
-  it.fails('an attack that transfers nothing to the attacker is not predation (attackSteal = 0)', () => {
+describe("D5 (fixed) 'predation' means energy was really taken", () => {
+  it('attackSteal = 0: nothing is taken, nothing is counted, nothing is discovered', () => {
     const u = lab();
     u.setLaw('attackSteal', 0);
     const hunter = put(u, 2, 2, [OP.ATTACK, OP.NOP], 100, E);
@@ -157,168 +197,208 @@ describe("D5 'predation' is recorded for attacks that gain the attacker nothing"
     u.step();
     expect(prey.energy).toBe(100);
     expect(hunter.energyStolen).toBe(0);
-    expect(u.discoveries.map((d) => d.key)).not.toContain('predation');
+    expect(hunter.energy).toBe(100 - u.laws.attackCost);
+    expect(u.totals.acts[ACT.ATTACK]).toBe(0);
+    expect(u.discoveries).toEqual([]);
+    expectSound(u);
   });
 
-  it.fails('under the default laws, emptying a victim that holds 1 unit gains nothing and is not "taking energy"', () => {
+  it('emptying a victim that holds 1 unit is a kill but not predation: the attacker gained nothing', () => {
     const u = lab();
     const hunter = put(u, 2, 2, [OP.ATTACK, OP.NOP], 100, E);
-    put(u, 3, 2, [OP.NOP, OP.NOP, OP.NOP], 1, N);
+    const prey = put(u, 3, 2, [OP.NOP, OP.NOP, OP.NOP], 1, N);
     u.step();
-    expect(hunter.energyStolen).toBe(0); // floor(1 * 0.5)
-    expect(u.discoveries.map((d) => d.key)).not.toContain('predation');
+    expect(prey.alive).toBe(false);
+    expect(hunter.energyStolen).toBe(0);
+    expect(u.totals.acts[ACT.ATTACK]).toBe(1);
+    expect(u.discoveries.map((d) => d.key)).toEqual(['kill']);
+    expectSound(u);
+  });
+
+  it('attackEfficiency = 0: the victim is robbed, the attacker gains nothing, and it is not called predation', () => {
+    const u = lab();
+    u.setLaw('attackEfficiency', 0);
+    const hunter = put(u, 2, 2, [OP.ATTACK, OP.NOP], 100, E);
+    const prey = put(u, 3, 2, [OP.NOP, OP.NOP, OP.NOP], 100, N);
+    u.step();
+    expect(prey.energy).toBe(60);
+    expect(hunter.energyStolen).toBe(0);
+    expect(u.discoveries).toEqual([]);
+  });
+
+  it('an attack that does gain energy is predation, credited to the attacker in that cycle', () => {
+    const u = lab();
+    const hunter = put(u, 2, 2, [OP.ATTACK, OP.NOP], 100, E);
+    put(u, 3, 2, [OP.NOP, OP.NOP, OP.NOP], 100, N);
+    u.step();
+    expect(hunter.energyStolen).toBe(20);
+    expect(u.discoveries.map((d) => [d.key, d.tick, d.organismId])).toEqual([['predation', 1, hunter.id]]);
   });
 });
 
-describe('D6 interventions accept coordinates, radii and amounts that are not finite numbers', () => {
-  // disc() (universe.ts:992), injectEnergy (1004), drainEnergy (1019), spawn (1032) and
-  // sendMessage (1063) do not validate their arguments; setLaw (1115) is the only one that does.
-  it.fails('injectEnergy(NaN, ...) is refused, or at least keeps the books balanced', () => {
-    const u = Universe.create(cfg({ seed: 'nan-inject' }));
-    u.injectEnergy(NaN, 3, 2, 5000);
-    expect(u.totalEnergy()).toBe(u.expectedEnergy());
+describe('D6 (fixed) interventions refuse arguments that are not finite numbers', () => {
+  const bad = [NaN, Infinity, -Infinity, '3' as unknown as number, undefined as unknown as number, null as unknown as number];
+
+  it('every intervention, every argument position: refused, and the universe is left exactly as it was', () => {
+    const u = Universe.create(cfg({ seed: 'garbage', mutationRate: 0.03 }));
+    for (let i = 0; i < 100; i++) u.step();
+    const before = json(u);
+    const id = u.orgs[0].id;
+    let attempts = 0;
+    for (const v of bad) {
+      const calls: Array<[string, () => { ok: boolean; reason?: string }]> = [
+        ['injectEnergy x', () => u.injectEnergy(v, 3, 2, 5000)],
+        ['injectEnergy y', () => u.injectEnergy(3, v, 2, 5000)],
+        ['injectEnergy radius', () => u.injectEnergy(3, 3, v, 5000)],
+        ['injectEnergy amount', () => u.injectEnergy(3, 3, 2, v)],
+        ['drainEnergy x', () => u.drainEnergy(v, 3, 2)],
+        ['drainEnergy y', () => u.drainEnergy(3, v, 2)],
+        ['drainEnergy radius', () => u.drainEnergy(3, 3, v)],
+        ['spawn x', () => u.spawn(v, 0, null, 500)],
+        ['spawn y', () => u.spawn(0, v, null, 500)],
+        ['spawn energy', () => u.spawn(0, 0, null, v)],
+        ['spawn genome', () => u.spawn(0, 0, [OP.EAT, v, OP.MOVE], 500)],
+        ['smite', () => u.smite(v)],
+        ['sendMessage value', () => u.sendMessage(v, 0, 0, -1)],
+        ['sendMessage x', () => u.sendMessage(5, v, 0, 2)],
+        ['sendMessage y', () => u.sendMessage(5, 0, v, 2)],
+        ['sendMessage radius', () => u.sendMessage(5, 0, 0, v)],
+        ['addSource x', () => u.addSource(v, 1)],
+        ['addSource y', () => u.addSource(1, v)],
+        ['removeSource x', () => u.removeSource(v, 1)],
+        ['removeSource y', () => u.removeSource(1, v)],
+        ['setLaw', () => u.setLaw('eatMax', v)],
+        ['setOpEnabled', () => u.setOpEnabled(v, false)],
+      ];
+      for (const [name, call] of calls) {
+        const r = call();
+        attempts++;
+        expect(r.ok, `${name}(${String(v)})`).toBe(false);
+        expect(r.reason, `${name}(${String(v)})`).toBeTruthy();
+      }
+    }
+    expect(attempts).toBe(22 * bad.length);
+    expect(json(u)).toBe(before);
+    expect(u.byId.has(id)).toBe(true);
+    stepChecked(u, 50);
   });
 
-  it('what actually happens: 5000 units are logged as injected and none arrive', () => {
-    const u = Universe.create(cfg({ seed: 'nan-inject' }));
-    const before = u.totalEnergy();
-    expect(u.injectEnergy(NaN, 3, 2, 5000).ok).toBe(true);
-    expect(u.totalEnergy()).toBe(before);
-    expect(u.totals.creatorInjected).toBeGreaterThan(0);
-    expect(u.totalEnergy()).not.toBe(u.expectedEnergy());
-  });
-
-  it.fails('injectEnergy with a NaN radius leaves creatorInjected a number', () => {
-    const u = Universe.create(cfg({ seed: 'nan-radius' }));
-    u.injectEnergy(3, 3, NaN, 5000);
-    expect(Number.isFinite(u.totals.creatorInjected)).toBe(true);
-    expect(u.totalEnergy()).toBe(u.expectedEnergy());
-  });
-
-  it.fails('drainEnergy(NaN, ...) leaves creatorRemoved a number', () => {
-    const u = Universe.create(cfg({ seed: 'nan-drain' }));
-    u.drainEnergy(NaN, NaN, 2);
-    expect(Number.isFinite(u.totals.creatorRemoved)).toBe(true);
-    expect(u.totalEnergy()).toBe(u.expectedEnergy());
-  });
-
-  it.fails('spawn(NaN, ...) does not create an organism outside the grid', () => {
-    const u = Universe.create(cfg({ seed: 'nan-spawn', primordialCount: 0 }));
-    u.spawn(NaN, 0, null, 500);
-    expect(violations(u)).toEqual([]);
-    for (let i = 0; i < 5; i++) u.step();
-    expect(violations(u)).toEqual([]);
-  });
-
-  it('what actually happens: the organism lives at (NaN, 0), eats from nowhere and its energy becomes NaN', () => {
-    const u = Universe.create(cfg({ seed: 'nan-spawn', primordialCount: 0 }));
-    const r = u.spawn(NaN, 0, null, 500);
-    expect(r.ok).toBe(true);
-    const o = u.byId.get(r.id!)!;
-    expect(Number.isNaN(o.x)).toBe(true);
-    u.step();
-    expect(Number.isNaN(o.energy)).toBe(true);
-    expect(Number.isNaN(u.totalEnergy())).toBe(true);
-  });
-
-  it.fails('spawn with NaN energy is refused', () => {
-    const u = Universe.create(cfg({ seed: 'nan-energy', primordialCount: 0 }));
-    u.spawn(1, 1, null, NaN);
-    expect(violations(u)).toEqual([]);
-  });
-
-  it.fails('sendMessage(NaN) does not log a message it did not write', () => {
-    const u = Universe.create(cfg({ seed: 'nan-message' }));
-    const r = u.sendMessage(NaN, 0, 0, -1);
-    // Either refuse, or write a real signal.
-    expect(r.ok && u.signal[0] === 0).toBe(false);
+  it('finite but wild arguments are still handled: wrapped, clamped or refused, never corrupting', () => {
+    const u = Universe.create(cfg({ seed: 'wild', mutationRate: 0.03 }));
+    for (let i = 0; i < 100; i++) u.step();
+    for (const v of [-1e15, 1e15, -0.5, 1e300, Number.MAX_SAFE_INTEGER, Number.MIN_VALUE]) {
+      u.injectEnergy(v, v, 2, 5000);
+      u.injectEnergy(3, 3, v, 5000);
+      u.injectEnergy(3, 3, 2, v);
+      u.drainEnergy(v, v, v);
+      u.spawn(v, v, [v, v, v], v);
+      u.smite(v);
+      u.sendMessage(v, v, v, v);
+      u.addSource(v, v);
+      u.removeSource(v, v);
+      expect(violations(u), String(v)).toEqual([]);
+    }
+    stepChecked(u, 100);
   });
 });
 
-describe('D7 setLaw accepts names inherited from Object.prototype', () => {
-  // universe.ts:1114: `LAW_LIMITS[key]` is truthy for 'constructor', 'toString', '__proto__', ...
-  it.fails("setLaw('toString', 1) is refused like any other unknown law", () => {
+describe('D7 (fixed) setLaw only knows the laws', () => {
+  it('names inherited from Object.prototype are refused like any other unknown law', () => {
     const u = lab();
     const before = json(u);
-    expect(u.setLaw('toString', 1).ok).toBe(false);
+    for (const key of ['toString', 'constructor', '__proto__', 'hasOwnProperty', 'valueOf', 'isPrototypeOf', '', 'disabledOps']) {
+      expect(u.setLaw(key, 1).ok, key).toBe(false);
+    }
     expect(json(u)).toBe(before);
+    expect(Object.keys(u.snapshot().laws).sort()).toEqual(Object.keys(lab().snapshot().laws).sort());
+  });
+});
+
+describe('D8 (fixed) creation respects its limits and records what it did', () => {
+  it('founders stop at memoryCapacity', () => {
+    const u = Universe.create(cfg({ seed: 'cramped', primordialCount: 10, memoryCapacity: 20 }));
+    expect(u.orgs.length).toBe(3); // 3 genomes of 6 instructions fit in 20
+    expect(u.totals.founders).toBe(3);
+    expect(u.memUsed).toBeLessThanOrEqual(u.memoryCapacity);
+    expectSound(u);
+    stepChecked(u, 200);
   });
 
-  it('what actually happens: a NaN "law" is stored, logged as an intervention and saved in the snapshot', () => {
-    const u = lab();
-    const n = u.totals.interventions;
-    expect(u.setLaw('toString', 1).ok).toBe(true);
-    expect(u.totals.interventions).toBe(n + 1);
-    expect(Object.keys(u.snapshot().laws)).toContain('toString');
-    expect(u.events[u.events.length - 1].detail).toContain('NaN');
-    // The universe still runs.
-    put(u, 1, 1, [OP.EAT, OP.MOVE], 100, E);
-    for (let i = 0; i < 20; i++) u.step();
+  it('when fewer founders fit than were asked for, the number placed is recorded and the shortfall is in the chronicle', () => {
+    const u = Universe.create(cfg({ seed: 'crowd', size: 8, primordialCount: 60 }));
+    expect(u.orgs.length).toBeLessThan(60);
+    expect(u.totals.founders).toBe(u.orgs.length);
+    expect(u.snapshot().config.primordialCount).toBe(60);
+    const e = u.events.find((x) => x.title === 'Not every primordial organism found room');
+    expect(e?.detail).toBe(`${u.orgs.length} of the 60 requested organisms could be placed.`);
+    expect(e?.source).toBe('universe');
+    expectSound(u);
+    stepChecked(u, 200);
+  });
+
+  it('when they all fit, exactly that many exist and nothing is said', () => {
+    for (const n of [0, 1, 10, 25]) {
+      const u = Universe.create(cfg({ seed: `fit${n}`, primordialCount: n }));
+      expect(u.orgs.length).toBe(n);
+      expect(u.totals.founders).toBe(n);
+      expect(u.events.length).toBe(1);
+    }
+  });
+
+  it('the population ceiling also bounds the founders', () => {
+    const u = Universe.create(cfg({ seed: 'few', primordialCount: 10, maxPopulation: 4 }));
+    expect(u.totals.founders).toBe(4);
+    expectSound(u);
+  });
+
+  // Documented behaviour, not a defect: placement is random and gives up after 50 tries per founder,
+  // so a nearly full grid receives fewer founders than would physically fit. It is now recorded.
+  it('random placement can leave free nodes unused on a crowded grid (with memory to spare)', () => {
+    const u = Universe.create(cfg({ seed: 'crowd', size: 8, primordialCount: 60, memoryCapacity: 100000 }));
+    expect(u.totals.founders).toBeLessThanOrEqual(60);
+    expect(u.totals.founders).toBe(u.orgs.length);
+    expect(u.totals.founders).toBeGreaterThan(40);
     expectSound(u);
   });
 });
 
-describe('D8 creation does not check its own limits', () => {
-  // universe.ts:160-173: founders are placed without consulting memoryCapacity, and a founder
-  // that finds no free node in 50 random tries is silently dropped.
-  it.fails('founders respect memoryCapacity', () => {
-    const u = Universe.create(cfg({ seed: 'cramped', primordialCount: 10, memoryCapacity: 20 }));
-    expect(u.memUsed).toBeLessThanOrEqual(u.memoryCapacity);
+describe('D9 (fixed) an attacker over a lowered energyCap gains nothing rather than a negative amount', () => {
+  it('energyStolen stays at 0, the attacker keeps what it had minus the cost, and everything stolen dissipates', () => {
+    const u = lab();
+    const hunter = put(u, 2, 2, [OP.ATTACK, OP.NOP], 1500, E);
+    const prey = put(u, 3, 2, [OP.NOP, OP.NOP, OP.NOP], 500, N);
+    u.setLaw('energyCap', 100);
+    u.step();
+    expect(hunter.energyStolen).toBe(0);
+    expect(hunter.energy).toBe(1500 - u.laws.attackCost);
+    expect(prey.energy).toBe(500 - u.laws.attackSteal);
+    expect(u.discoveries.map((d) => d.key)).not.toContain('predation');
+    expectSound(u);
   });
 
-  it.fails('the number of founders actually placed is the number asked for when there is room', () => {
-    // 60 founders on 64 nodes: there is room, but random placement gives up.
-    const u = Universe.create(cfg({ seed: 'crowd', size: 8, primordialCount: 60 }));
-    expect(u.orgs.length).toBe(60);
-  });
-
-  it('what actually happens: fewer founders exist than config.primordialCount says, and nothing records how many', () => {
-    const u = Universe.create(cfg({ seed: 'crowd', size: 8, primordialCount: 60 }));
-    expect(u.orgs.length).toBeLessThan(60);
-    expect(u.snapshot().config.primordialCount).toBe(60);
-    // So `births - deaths + config.primordialCount === population` cannot be checked from a snapshot alone.
-    expect(u.totals.births - u.totals.deaths + u.config.primordialCount).not.toBe(u.orgs.length);
-    // And the default memory capacity (4 instructions per node) is already exceeded at cycle 0.
-    expect(u.memUsed).toBeGreaterThan(u.memoryCapacity);
-    expect(violations(u)).toEqual([`t=0: memUsed ${u.memUsed} > capacity ${u.memoryCapacity}`]);
+  it('holds across a living universe whose cap is cut to the minimum', () => {
+    const u = Universe.create(cfg({ seed: 'cap', size: 24, mutationRate: 0.05 }));
+    for (let i = 0; i < 2000; i++) u.step();
+    expect(u.orgs.some((o) => o.energy > 100)).toBe(true);
+    u.setLaw('energyCap', 100);
+    const attacks = u.totals.acts[ACT.ATTACK];
+    stepChecked(u, 300);
+    expect(u.totals.acts[ACT.ATTACK]).toBeGreaterThan(attacks);
   });
 });
 
-describe('D9 lowering energyCap below what an organism holds makes its next attack a loss', () => {
-  // universe.ts:483: gain = min(floor(steal * eff), energyCap - o.energy) is negative when
-  // o.energy > energyCap. Energy is still conserved (the excess dissipates), but the attacker's
-  // `energyStolen` goes negative.
-  it.fails('energyStolen is never negative', () => {
+describe('D10 (documented behaviour) genome-length limits apply to new copies, not to existing genomes', () => {
+  it('the intervention says so in the chronicle', () => {
     const u = lab();
-    const hunter = put(u, 2, 2, [OP.ATTACK, OP.NOP], 1500, E);
-    put(u, 3, 2, [OP.NOP, OP.NOP, OP.NOP], 500, N);
-    u.setLaw('energyCap', 100);
-    u.step();
-    expect(hunter.energyStolen).toBeGreaterThanOrEqual(0);
-  });
-
-  it('what actually happens: the attacker is cut down to the cap and credited with a negative theft; totals still balance', () => {
-    const u = lab();
-    const hunter = put(u, 2, 2, [OP.ATTACK, OP.NOP], 1500, E);
-    put(u, 3, 2, [OP.NOP, OP.NOP, OP.NOP], 500, N);
-    u.setLaw('energyCap', 100);
-    u.step();
-    expect(hunter.energy).toBe(100);
-    expect(hunter.energyStolen).toBe(100 - (1500 - 8));
-    expect(u.totalEnergy()).toBe(u.expectedEnergy());
-  });
-});
-
-describe('D10 genome-length limits are not retroactive', () => {
-  // setLaw('maxGenome' | 'minGenome') (universe.ts:1120-1121) leaves existing genomes outside the new range.
-  it.fails('after maxGenome is lowered, every living genome is within minGenome..maxGenome', () => {
-    const u = lab();
-    put(u, 2, 2, new Array(40).fill(OP.NOP), 500, E);
     u.setLaw('maxGenome', 8);
-    expect(violations(u)).toEqual([]);
+    u.setLaw('minGenome', 4);
+    const notes = u.events.filter((e) => e.kind === 'intervention').slice(-2);
+    for (const e of notes) expect(e.detail).toContain('Existing genomes keep their length; the limit applies to new copies.');
+    u.setLaw('eatMax', 40);
+    expect(u.events[u.events.length - 1].detail).not.toContain('Existing genomes');
   });
 
-  it('what actually happens: old genomes stay and breed true at their old length, but can no longer grow', () => {
+  it('old genomes stay and breed at their old length, but can no longer grow', () => {
     const u = Universe.create(cfg({ seed: 'long-genes', size: 8, primordialCount: 0, mutationRate: 0.3, memoryCapacity: 100000 }));
     const long = [OP.EAT, OP.REPLICATE, OP.MOVE, ...new Array(37).fill(OP.NOP)];
     for (let x = 0; x < 6; x++) u.spawn(x, 3, long, 2000);
@@ -331,39 +411,131 @@ describe('D10 genome-length limits are not retroactive', () => {
     expect(u.totals.births).toBeGreaterThan(0);
     expect(longest).toBeLessThanOrEqual(40);
     expect(longest).toBeGreaterThan(8);
+    expect(violations(u, undefined, { skipGenomeBounds: true })).toEqual([]);
   });
 });
 
-describe('D11 node energy is a 32-bit integer and creator injections can overflow it', () => {
-  // universe.ts:180 `cells = new Int32Array(n)`; injectEnergy (universe.ts:1011) adds without a bound
-  // other than `amount <= initialEnergy`, and initialEnergy itself is unbounded (energyPerCell is not clamped).
-  const rich = () => Universe.create(cfg({ seed: 'overflow', energyPerCell: 10_000_000, primordialCount: 0 }));
-
-  it.fails('injecting a large amount onto one node keeps the books balanced', () => {
-    const u = rich();
-    expect(u.injectEnergy(0, 0, 0, 2_500_000_000).ok).toBe(true);
-    expect(violations(u)).toEqual([]);
+describe('D11 (fixed) node energy cannot overflow', () => {
+  it('energyPerCell is clamped to 1..10000 at creation', () => {
+    const n = 16 * 16;
+    expect(Universe.create(cfg({ energyPerCell: 10_000_000 })).initialEnergy).toBe(10000 * n);
+    expect(Universe.create(cfg({ energyPerCell: 10000 })).initialEnergy).toBe(10000 * n);
+    expect(Universe.create(cfg({ energyPerCell: 0 })).initialEnergy).toBe(n);
+    expect(Universe.create(cfg({ energyPerCell: -5 })).initialEnergy).toBe(n);
+    expect(Universe.create(cfg({ energyPerCell: NaN })).initialEnergy).toBe(n);
+    expect(Universe.create(cfg({ energyPerCell: 150.9 })).initialEnergy).toBe(150 * n);
+    for (const e of [10_000_000, 0, NaN]) {
+      const u = Universe.create(cfg({ seed: 'clamped', energyPerCell: e }));
+      stepChecked(u, 100);
+    }
   });
 
-  it('what actually happens: the node wraps to a negative energy and 2^32 units vanish from the total', () => {
-    const u = rich();
-    u.injectEnergy(0, 0, 0, 2_500_000_000);
-    expect(u.cells[0]).toBeLessThan(0);
-    expect(u.expectedEnergy() - u.totalEnergy()).toBe(2 ** 32);
+  it('injectEnergy never raises a node above 1e9, logs only what it really added, and refuses when nothing fits', () => {
+    const u = Universe.create(cfg({ seed: 'overflow', size: 64, energyPerCell: 10000, primordialCount: 0 }));
+    expect(u.initialEnergy).toBe(40_960_000);
+    let rounds = 0;
+    let last = { ok: true } as { ok: boolean; reason?: string };
+    while (last.ok && rounds < 100) {
+      const before = u.totals.creatorInjected;
+      const cell = u.cells[0];
+      last = u.injectEnergy(0, 0, 0, 1e12);
+      const added = u.totals.creatorInjected - before;
+      expect(u.cells[0] - cell).toBe(added);
+      expect(u.cells[0]).toBeLessThanOrEqual(1_000_000_000);
+      expect(violations(u)).toEqual([]);
+      if (last.ok) expect(added).toBeGreaterThan(0);
+      else expect(added).toBe(0);
+      rounds++;
+    }
+    expect(last.ok).toBe(false);
+    expect(last.reason).toBeTruthy();
+    expect(u.cells[0]).toBe(1_000_000_000);
+    expect(rounds).toBeGreaterThan(20);
+    // A full node next to nodes with room: only the room is used and only that is logged.
+    const before = u.totals.creatorInjected;
+    const total = u.totalEnergy();
+    expect(u.injectEnergy(0, 0, 1, 5000).ok).toBe(true);
+    expect(u.cells[0]).toBe(1_000_000_000);
+    expect(u.totals.creatorInjected - before).toBe(4000);
+    expect(u.totalEnergy() - total).toBe(4000);
+    stepChecked(u, 20);
   });
 });
 
-describe('notes: behaviour that is consistent but may surprise', () => {
-  it('branch() works on an observer universe and is counted there as an intervention', () => {
-    const u = Universe.create(cfg({ seed: 'observed', interventionLevel: 'observer' }));
+describe('the founders/spawned identity can be checked from a snapshot alone', () => {
+  const holds = (s: Snapshot) => s.totals.founders + s.totals.spawned + s.totals.births - s.totals.deaths === s.organisms.length;
+
+  it('holds in every snapshot of a history with births, deaths, spawns, smitings and an extinction', () => {
+    const u = Universe.create(cfg({ seed: 'identity', size: 8, primordialCount: 60, mutationRate: 0.05 }));
+    expect(u.totals.founders).toBeLessThan(60);
+    expect(holds(u.snapshot())).toBe(true);
+    let spawned = 0;
+    for (let i = 0; i < 1200; i++) {
+      if (i % 40 === 5 && u.spawn(i, i * 3, [OP.EAT, OP.REPLICATE, OP.ATTACK, OP.MOVE], 800).ok) spawned++;
+      if (i % 40 === 6) u.spawn(u.orgs[0]?.x ?? 0, u.orgs[0]?.y ?? 0, null, 800); // refused when occupied
+      if (i % 90 === 7 && u.orgs.length) u.smite(u.orgs[u.orgs.length - 1].id);
+      if (i === 800) u.setLaw('fluxFraction', 0);
+      u.step();
+      const s = JSON.parse(json(u)) as Snapshot;
+      if (!holds(s)) throw new Error(`identity broken at t=${u.tick}`);
+      expect(s.totals.spawned).toBe(spawned);
+      expect(s.totals.starved + s.totals.killed + s.totals.smitten).toBe(s.totals.deaths);
+    }
+    expect(spawned).toBeGreaterThan(10);
+    expect(u.totals.smitten).toBeGreaterThan(5);
+    expect(u.totals.births).toBeGreaterThan(100);
+    // And it survives the round trip and a branch.
+    const r = Universe.restore(JSON.parse(json(u)) as Snapshot);
+    expect(r.totals.founders).toBe(u.totals.founders);
+    expect(r.totals.spawned).toBe(spawned);
+    const b = Universe.branch(u.snapshot(), 'elsewhere');
+    for (let i = 0; i < 100; i++) b.step();
+    expect(holds(b.snapshot())).toBe(true);
+  });
+
+  it('a refused spawn is not counted', () => {
+    const u = Universe.create(cfg({ seed: 'refused', interventionLevel: 'messages' }));
+    u.spawn(0, 0, null, 100);
+    expect(u.totals.spawned).toBe(0);
+    const v = Universe.create(cfg({ seed: 'refused' }));
+    const o = v.orgs[0];
+    v.spawn(o.x, o.y, null, 100);
+    v.spawn(0, 0, [OP.EAT], 100);
+    v.spawn(NaN, 0, null, 100);
+    expect(v.totals.spawned).toBe(0);
+    expect(holds(v.snapshot())).toBe(true);
+  });
+});
+
+describe('branching is an intervention and obeys the intervention level', () => {
+  it("is refused on an 'observer' universe, which is left untouched", () => {
+    const u = Universe.create(cfg({ seed: 'observed', interventionLevel: 'observer', mutationRate: 0.03 }));
     for (let i = 0; i < 50; i++) u.step();
-    const b = Universe.branch(u.snapshot(), 'other');
-    expect(b.config.interventionLevel).toBe('observer');
-    expect(b.totals.interventions).toBe(1);
-    // The original is untouched.
+    const s = u.snapshot();
+    const frozen = JSON.stringify(s);
+    expect(() => Universe.branch(s, 'other')).toThrow(/observation/);
+    expect(() => Universe.branch(JSON.parse(frozen) as Snapshot, 'other')).toThrow(/observation/);
+    expect(JSON.stringify(s)).toBe(frozen);
+    expect(json(u)).toBe(frozen);
     expect(u.totals.interventions).toBe(0);
+    // Restoring it (which changes nothing) is still allowed.
+    expect(json(Universe.restore(s))).toBe(frozen);
   });
 
+  it("is allowed on 'messages' and 'full' universes, and is logged there as one creator intervention", () => {
+    for (const level of ['messages', 'full'] as const) {
+      const u = Universe.create(cfg({ seed: 'branchable', interventionLevel: level }));
+      for (let i = 0; i < 50; i++) u.step();
+      const b = Universe.branch(u.snapshot(), 'other');
+      expect(b.totals.interventions).toBe(1);
+      expect(b.events[b.events.length - 1].source).toBe('creator');
+      expect(b.branchedAt).toBe(50);
+      expect(u.totals.interventions).toBe(0);
+    }
+  });
+});
+
+describe('notes: documented behaviour that may surprise', () => {
   it('a forbidden LIT runs as NOP (its operand is then executed), yet a skipping IF still jumps over both slots', () => {
     const u = lab({ stepBudget: 3 });
     u.setOpEnabled(OP.LIT, false);
@@ -386,5 +558,9 @@ describe('notes: behaviour that is consistent but may surprise', () => {
     expect(u.cellEnergy()).toBe(cells);
     expect(u.reservoir * u.laws.fluxFraction).toBeLessThan(u.laws.packetSize);
     expectSound(u);
+  });
+
+  it('the primordial genome is unchanged by any of the fixes', () => {
+    expect(PRIMORDIAL_GENOME).toEqual([OP.EAT, OP.REPLICATE, OP.RAND, OP.IF_NZ, OP.TURN_R, OP.MOVE]);
   });
 });

@@ -1,6 +1,6 @@
 # Experiments: do initial conditions matter more than chance?
 
-This document reports one experiment on the GENESIS engine as committed (`src/engine`, unmodified). Every number below was produced by the script named in the command line and is reproducible bit for bit, because a universe is fully determined by its configuration and seed (verified in `tests/determinism.test.ts`). Nothing here was estimated, rounded by hand from memory, or filled in for runs that were not made.
+This document reports one experiment on the GENESIS engine. **It was re-run in full after the engine fixes that followed validation** (defects D1–D9 and D11 in `tests/defects.test.ts`); the fix to the mutation operator changes every history with mutation on, so all numbers below replace the earlier ones. Universes with mutation rate 0 came out identical to the earlier run, as they should, since no fix touches their dynamics. Every number below was produced by the script named in the command line and is reproducible bit for bit, because a universe is fully determined by its configuration and seed (verified in `tests/determinism.test.ts`). Nothing here was estimated, rounded by hand from memory, or filled in for runs that were not made.
 
 To regenerate every table: `npx tsx scripts/experiment.ts` (about 3 minutes on 4 cores; the script prints the tables below and `--out <file>` writes them).
 
@@ -17,19 +17,19 @@ To regenerate every table: `npx tsx scripts/experiment.ts` (about 3 minutes on 4
 
 What the data supports:
 
-1. **Resources set the population, far beyond seed-to-seed variation.** Going from 60 to 150 units per node separated the populations completely in all 8 size × mutation combinations (every richer universe above every poorer one; gaps of 3.4 to 6.9 seed standard deviations, Table 3). Going from 150 to 300 separated them in 6 of 8 and overlapped in the other 2 (size 32, mutation 0 and 0.002, gaps of 1.3 and 1.6 SD). So the claim holds without reservation for the lower step and for the larger grid, and only as a difference of means on the small grid at the upper step.
-2. **The response to resources is sublinear.** At mutation 0 on the 64 grid, mean population in the second half of the run was 670, 1455 and 1894 for 60, 150 and 300 (Table 3): 2.5× the energy gave 2.2× the organisms, a further 2× gave 1.3×. Density per node is nearly the same on both grids (0.16 / 0.39 / 0.49 organisms per node at size 32 against 0.16 / 0.36 / 0.46 at size 64), so the large "size" share of population variance in Table 2 (57%) is area, not a different regime.
-3. **Chance accounts for about 2% of the variance in population** over the whole design (Table 2), and for 2% (living species) to 7% (Shannon H) of the variance in diversity. For these outcomes the initial conditions, not the seed, decide the result.
-4. **Mutation rate sets diversity, and costs population.** Shannon H rose with mutation rate in every size × energy combination (65% of its variance is the mutation main effect), while mean population fell with it almost everywhere (e.g. 64/150: 1455 → 1213 → 1119 → 1013).
-5. **Without mutation nothing new ever happens.** In all 30 universes with mutation rate 0 the only species at cycle 20,000 was the primordial one, the only discoveries were replication and generation counts, no attack, share or signal ever occurred and every death was starvation (Tables 4, 5, 6). With mutation, 84 of the 85 surviving universes were dominated by a genome other than the primordial one, the primordial genome had vanished from the population in all but one condition (5.2% remaining at 32/150/0.002), and the 85 universes ended with 64 different dominant genomes; 51 of those dominant genomes contain a sensing instruction and 11 an attack, none of which the primordial genome has.
-6. **Predation depends on resources.** With mutation on, killing caused 4–14% of deaths at 60 units per node, 37–54% at 150 and 55–73% at 300 (Table 4); energy and mutation together explain 79% of the variance of that share and chance 6% (Table 2). Sharing was discovered in every mutating universe but never became common: its share of actions stayed below 0.6% in every condition's mean and below 0.7% in every single universe.
-7. **Extinction happened, and only in the harshest corner.** 5 of 120 universes died out, all at mutation rate 0.05 with 60 units per node: 4 of 5 on the 32 grid (cycles 3453, 3994, 4287 and 18269) and 1 of 5 on the 64 grid (cycle 9368). No universe at any other condition went extinct within the horizon.
+1. **Resources set the population, far beyond seed-to-seed variation.** Going from 60 to 150 units per node separated the populations completely in all 8 size × mutation combinations (every richer universe above every poorer one; gaps of 2.9 to 6.4 seed standard deviations, Table 3). Going from 150 to 300 separated them in 6 of 8 and overlapped in the other 2 (size 32, mutation 0 and 0.002, gaps of 1.3 and 2.3 SD). So the claim holds without reservation for the lower step and for the larger grid, and only as a difference of means on the small grid at the upper step.
+2. **The response to resources is sublinear.** At mutation 0 on the 64 grid, mean population in the second half of the run was 670, 1455 and 1894 for 60, 150 and 300 (Table 3): 2.5× the energy gave 2.2× the organisms, a further 2× gave 1.3×. Density per node is nearly the same on both grids (0.16 / 0.39 / 0.49 organisms per node at size 32 against 0.16 / 0.36 / 0.46 at size 64), so the large "size" share of population variance in Table 2 (59%) is area, not a different regime.
+3. **Chance accounts for about 2% of the variance in population** over the whole design (Table 2), and for 1% (living species) to 5% (Shannon H) of the variance in diversity. For these outcomes the initial conditions, not the seed, decide the result.
+4. **Mutation rate sets diversity, and costs population.** Shannon H rose with mutation rate in every size × energy combination (79% of its variance is the mutation main effect), while mean population fell with it almost everywhere (e.g. 64/150: 1455 → 1257 → 1109 → 998).
+5. **Without mutation nothing new ever happens.** In all 30 universes with mutation rate 0 the only species at cycle 20,000 was the primordial one, the only discoveries were replication and generation counts, no attack, share or signal ever occurred and every death was starvation (Tables 4, 5, 6). With mutation, all 88 surviving universes were dominated by a genome other than the primordial one, the primordial genome had vanished from the population in all but one condition (2.4% remaining at 32/150/0.002), and the 88 universes ended with 61 different dominant genomes; 47 of those dominant genomes contain a sensing instruction and 12 an attack, none of which the primordial genome has.
+6. **Predation depends on resources.** With mutation on, killing caused 2–13% of deaths at 60 units per node, 41–59% at 150 and 58–73% at 300 (Table 4); energy and mutation together explain 80% of the variance of that share and chance 4% (Table 2). Sharing was discovered in every mutating universe but never became common: its share of actions stayed below 0.7% in every condition's mean and at or below 1.0% in every single universe.
+7. **Extinction happened, and only in the harshest corner.** 2 of 120 universes died out, both on the 32 grid at mutation rate 0.05 with 60 units per node (cycles 4302 and 14278). No universe at any other condition went extinct within the horizon.
 
 What the data does not support:
 
-- **Anything about genome length as a function of resources.** Chance accounts for 41% of the variance in mean genome length and energy for 3% (Table 2). Mutation rate has a visible effect (genomes stay at 6 without it and average 8–11 at 0.05), but beyond that the replicates disagree too much to say more.
+- **Anything about genome length as a function of resources.** Chance accounts for 40% of the variance in mean genome length and energy for 3% (Table 2). Mutation rate has a visible effect (genomes stay at 6 without it and average about 8–9 at 0.05), but beyond that the replicates disagree too much to say more.
 - **Statistical significance.** With 5 seeds per condition, Table 2 is a descriptive split of variance, not a test. "Separated" in Table 3 means exactly what it says for these 5 seeds and no more.
-- **Long-run or equilibrium claims.** Everything is measured at, or up to, cycle 20,000. One extinction occurred at cycle 18,269, so more may lie beyond the horizon; the "max generation" and late discoveries (`memory`, `genome-24`) are still moving at the end.
+- **Long-run or equilibrium claims.** Everything is measured at, or up to, cycle 20,000. One extinction occurred as late as cycle 14,278, so more may lie beyond the horizon; the "max generation" and late discoveries (`memory`, `genome-24`) are still moving at the end.
 - **Other laws or other starting populations.** Only default laws and 10 primordial organisms were run.
 - **An unexplained observation, reported as such:** without mutation, richer universes went through far *fewer* generations (max generation about 370–413 at 60 units per node, 53–143 at 150, 40–54 at 300, Table 1). We have not investigated why and do not offer the obvious guesses as findings.
 
@@ -37,7 +37,7 @@ What the data does not support:
 
 Command: `npx tsx scripts/experiment.ts`
 
-120 universes: sizes 32, 64 × energy per node 60, 150, 300 × mutation rate 0, 0.002, 0.01, 0.05 × 5 seeds (exp-1, exp-2, exp-3, exp-4, exp-5); 20000 cycles each; 10 primordial organisms; default laws; no interventions. Total 2,400,000 cycles simulated in 177 s wall time on 4 processes (697 s of CPU). Energy conservation held at every check in 120/120 universes.
+120 universes: sizes 32, 64 × energy per node 60, 150, 300 × mutation rate 0, 0.002, 0.01, 0.05 × 5 seeds (exp-1, exp-2, exp-3, exp-4, exp-5); 20000 cycles each; 10 primordial organisms; default laws; no interventions. Total 2,400,000 cycles simulated in 184 s wall time on 4 processes (696 s of CPU). Energy conservation held at every check in 120/120 universes.
 
 ### Table 1. Outcome at the horizon, per condition (mean ± standard deviation across seeds)
 
@@ -46,29 +46,29 @@ Population columns include extinct universes as 0; the other columns average the
 | size | energy | mutation | extinct | final population | mean pop., 2nd half | living species | Shannon H | mean genome length | max genome length | max generation |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 32 | 60 | 0 | 0/5 | 163 ± 12 | 165 ± 3 | 1 ± 0 | 0.00 ± 0.00 | 6.00 ± 0.00 | 6 ± 0 | 370 ± 78 |
-| 32 | 60 | 0.002 | 0/5 | 153 ± 42 | 152 ± 11 | 7 ± 2 | 0.80 ± 0.45 | 4.42 ± 0.55 | 6 ± 1 | 423 ± 60 |
-| 32 | 60 | 0.01 | 0/5 | 148 ± 15 | 142 ± 10 | 32 ± 10 | 2.45 ± 0.83 | 7.47 ± 3.09 | 12 ± 3 | 363 ± 37 |
-| 32 | 60 | 0.05 | 4/5 | 20 ± 44 | 30 ± 44 | 61 ± — | 3.49 ± — | 8.53 ± — | 13 ± — | 234 ± — |
+| 32 | 60 | 0.002 | 0/5 | 150 ± 22 | 164 ± 9 | 9 ± 3 | 1.32 ± 0.30 | 4.72 ± 0.43 | 6 ± 1 | 404 ± 46 |
+| 32 | 60 | 0.01 | 0/5 | 147 ± 15 | 148 ± 12 | 36 ± 4 | 2.62 ± 0.20 | 5.95 ± 1.12 | 9 ± 1 | 346 ± 62 |
+| 32 | 60 | 0.05 | 2/5 | 53 ± 49 | 61 ± 49 | 60 ± 9 | 3.80 ± 0.21 | 7.86 ± 1.08 | 12 ± 2 | 241 ± 40 |
 | 32 | 150 | 0 | 0/5 | 392 ± 61 | 398 ± 66 | 1 ± 0 | 0.00 ± 0.00 | 6.00 ± 0.00 | 6 ± 0 | 53 ± 5 |
-| 32 | 150 | 0.002 | 0/5 | 333 ± 75 | 347 ± 57 | 23 ± 4 | 2.08 ± 0.35 | 5.94 ± 1.34 | 10 ± 3 | 426 ± 99 |
-| 32 | 150 | 0.01 | 0/5 | 286 ± 34 | 297 ± 36 | 75 ± 16 | 3.40 ± 0.47 | 8.27 ± 3.06 | 15 ± 1 | 426 ± 67 |
-| 32 | 150 | 0.05 | 0/5 | 198 ± 47 | 222 ± 24 | 141 ± 21 | 4.72 ± 0.09 | 10.56 ± 2.59 | 20 ± 4 | 247 ± 80 |
+| 32 | 150 | 0.002 | 0/5 | 300 ± 52 | 321 ± 53 | 20 ± 5 | 1.79 ± 0.11 | 5.77 ± 1.52 | 9 ± 2 | 446 ± 155 |
+| 32 | 150 | 0.01 | 0/5 | 272 ± 25 | 287 ± 42 | 78 ± 15 | 3.44 ± 0.30 | 7.78 ± 1.12 | 16 ± 2 | 407 ± 76 |
+| 32 | 150 | 0.05 | 0/5 | 242 ± 47 | 245 ± 20 | 172 ± 22 | 4.92 ± 0.18 | 9.04 ± 1.78 | 17 ± 1 | 288 ± 57 |
 | 32 | 300 | 0 | 0/5 | 503 ± 75 | 499 ± 77 | 1 ± 0 | 0.00 ± 0.00 | 6.00 ± 0.00 | 6 ± 0 | 40 ± 3 |
-| 32 | 300 | 0.002 | 0/5 | 435 ± 71 | 439 ± 57 | 37 ± 5 | 2.34 ± 0.30 | 6.29 ± 1.13 | 12 ± 2 | 350 ± 125 |
-| 32 | 300 | 0.01 | 0/5 | 452 ± 72 | 451 ± 61 | 114 ± 27 | 3.67 ± 0.53 | 7.18 ± 1.62 | 17 ± 6 | 432 ± 121 |
-| 32 | 300 | 0.05 | 0/5 | 404 ± 48 | 405 ± 51 | 259 ± 25 | 5.25 ± 0.14 | 8.26 ± 1.02 | 21 ± 3 | 196 ± 67 |
+| 32 | 300 | 0.002 | 0/5 | 424 ± 57 | 446 ± 50 | 33 ± 10 | 2.29 ± 0.29 | 6.23 ± 1.99 | 9 ± 3 | 468 ± 41 |
+| 32 | 300 | 0.01 | 0/5 | 440 ± 55 | 444 ± 50 | 117 ± 24 | 3.87 ± 0.51 | 7.70 ± 1.60 | 19 ± 1 | 400 ± 63 |
+| 32 | 300 | 0.05 | 0/5 | 405 ± 63 | 391 ± 45 | 275 ± 39 | 5.36 ± 0.23 | 8.35 ± 1.11 | 19 ± 3 | 219 ± 45 |
 | 64 | 60 | 0 | 0/5 | 681 ± 14 | 670 ± 5 | 1 ± 0 | 0.00 ± 0.00 | 6.00 ± 0.00 | 6 ± 0 | 413 ± 34 |
-| 64 | 60 | 0.002 | 0/5 | 651 ± 53 | 651 ± 32 | 33 ± 5 | 2.13 ± 0.17 | 5.40 ± 0.45 | 9 ± 2 | 433 ± 59 |
-| 64 | 60 | 0.01 | 0/5 | 587 ± 57 | 602 ± 40 | 87 ± 5 | 2.42 ± 0.37 | 7.67 ± 1.20 | 14 ± 3 | 302 ± 32 |
-| 64 | 60 | 0.05 | 1/5 | 319 ± 183 | 324 ± 182 | 258 ± 7 | 5.19 ± 0.19 | 10.34 ± 1.49 | 18 ± 3 | 229 ± 23 |
+| 64 | 60 | 0.002 | 0/5 | 684 ± 28 | 677 ± 18 | 33 ± 5 | 1.88 ± 0.52 | 5.26 ± 0.63 | 9 ± 1 | 388 ± 52 |
+| 64 | 60 | 0.01 | 0/5 | 584 ± 62 | 594 ± 43 | 91 ± 14 | 2.69 ± 0.82 | 8.17 ± 1.32 | 15 ± 2 | 326 ± 24 |
+| 64 | 60 | 0.05 | 0/5 | 393 ± 28 | 380 ± 36 | 252 ± 19 | 5.19 ± 0.21 | 9.40 ± 1.48 | 19 ± 4 | 249 ± 33 |
 | 64 | 150 | 0 | 0/5 | 1446 ± 120 | 1455 ± 122 | 1 ± 0 | 0.00 ± 0.00 | 6.00 ± 0.00 | 6 ± 0 | 143 ± 62 |
-| 64 | 150 | 0.002 | 0/5 | 1157 ± 123 | 1213 ± 82 | 79 ± 7 | 2.72 ± 0.21 | 6.96 ± 0.64 | 13 ± 1 | 532 ± 165 |
-| 64 | 150 | 0.01 | 0/5 | 1114 ± 171 | 1119 ± 147 | 260 ± 36 | 4.31 ± 0.24 | 8.37 ± 1.90 | 17 ± 4 | 412 ± 97 |
-| 64 | 150 | 0.05 | 0/5 | 999 ± 146 | 1013 ± 122 | 631 ± 112 | 6.02 ± 0.24 | 8.09 ± 1.19 | 20 ± 2 | 237 ± 65 |
+| 64 | 150 | 0.002 | 0/5 | 1203 ± 112 | 1257 ± 124 | 82 ± 8 | 2.80 ± 0.53 | 6.68 ± 1.57 | 11 ± 2 | 558 ± 76 |
+| 64 | 150 | 0.01 | 0/5 | 1093 ± 179 | 1109 ± 148 | 238 ± 49 | 4.19 ± 0.53 | 7.91 ± 2.43 | 18 ± 2 | 474 ± 100 |
+| 64 | 150 | 0.05 | 0/5 | 942 ± 147 | 998 ± 105 | 628 ± 65 | 6.11 ± 0.08 | 8.89 ± 1.81 | 20 ± 3 | 199 ± 54 |
 | 64 | 300 | 0 | 0/5 | 1906 ± 108 | 1894 ± 130 | 1 ± 0 | 0.00 ± 0.00 | 6.00 ± 0.00 | 6 ± 0 | 54 ± 7 |
-| 64 | 300 | 0.002 | 0/5 | 1705 ± 137 | 1701 ± 129 | 108 ± 18 | 3.12 ± 0.27 | 7.27 ± 0.45 | 14 ± 1 | 453 ± 74 |
-| 64 | 300 | 0.01 | 0/5 | 1620 ± 93 | 1681 ± 84 | 394 ± 29 | 4.80 ± 0.13 | 7.78 ± 0.48 | 19 ± 2 | 442 ± 42 |
-| 64 | 300 | 0.05 | 0/5 | 1513 ± 86 | 1537 ± 72 | 972 ± 61 | 6.50 ± 0.17 | 8.92 ± 0.76 | 26 ± 2 | 197 ± 56 |
+| 64 | 300 | 0.002 | 0/5 | 1707 ± 104 | 1746 ± 88 | 106 ± 8 | 3.32 ± 0.26 | 6.49 ± 0.82 | 14 ± 2 | 460 ± 48 |
+| 64 | 300 | 0.01 | 0/5 | 1569 ± 234 | 1586 ± 165 | 365 ± 36 | 4.61 ± 0.19 | 7.60 ± 0.75 | 18 ± 2 | 453 ± 63 |
+| 64 | 300 | 0.05 | 0/5 | 1522 ± 93 | 1537 ± 83 | 1038 ± 75 | 6.65 ± 0.11 | 9.05 ± 0.42 | 26 ± 2 | 219 ± 84 |
 
 ### Table 2. How much of the variation between universes each initial condition explains
 
@@ -76,14 +76,14 @@ Share of the total variance (sum of squares over all runs) attributable to each 
 
 | outcome | energy per node | mutation rate | size | interactions | chance (seed) |
 | --- | --- | --- | --- | --- | --- |
-| final population | 28.0% | 3.0% | 57.3% | 9.6% | 2.1% |
-| mean population, 2nd half | 28.2% | 2.7% | 57.7% | 9.7% | 1.7% |
-| living species | 11.2% | 38.4% | 14.1% | 34.1% | 2.2% |
-| Shannon H | 11.3% | 65.1% | 4.5% | 11.6% | 7.4% |
-| mean genome length (n=115) | 3.0% | 45.4% | 1.0% | 10.0% | 40.6% |
-| max generation (n=115) | 5.6% | 50.2% | 0.5% | 25.5% | 18.2% |
-| share of deaths by killing | 40.1% | 38.5% | 0.1% | 15.6% | 5.7% |
-| attack share of actions | 46.2% | 28.4% | 0.1% | 20.0% | 5.3% |
+| final population | 26.7% | 2.8% | 58.9% | 9.5% | 2.2% |
+| mean population, 2nd half | 27.0% | 2.6% | 59.2% | 9.7% | 1.6% |
+| living species | 10.1% | 42.3% | 13.0% | 33.4% | 1.1% |
+| Shannon H | 6.4% | 78.6% | 3.6% | 6.4% | 5.0% |
+| mean genome length (n=118) | 2.8% | 49.9% | 2.5% | 5.2% | 39.5% |
+| max generation (n=118) | 2.4% | 54.2% | 0.4% | 29.6% | 13.4% |
+| share of deaths by killing | 41.4% | 38.6% | 0.2% | 15.7% | 4.2% |
+| attack share of actions | 46.5% | 29.0% | 0.2% | 18.9% | 5.4% |
 
 ### Table 3. Resource levels against seed-to-seed variation
 
@@ -92,13 +92,13 @@ For each size and mutation rate: mean population over the second half of the run
 | size | mutation | energy 60 | energy 150 | energy 300 | 60 → 150 | 150 → 300 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 32 | 0 | 165 ± 3 | 398 ± 66 | 499 ± 77 | 3.5× SD, separated | 1.3× SD, overlapping |
-| 32 | 0.002 | 152 ± 11 | 347 ± 57 | 439 ± 57 | 3.4× SD, separated | 1.6× SD, overlapping |
-| 32 | 0.01 | 142 ± 10 | 297 ± 36 | 451 ± 61 | 4.4× SD, separated | 2.5× SD, separated |
-| 32 | 0.05 | 30 ± 44 | 222 ± 24 | 405 ± 51 | 4.4× SD, separated | 3.6× SD, separated |
+| 32 | 0.002 | 164 ± 9 | 321 ± 53 | 446 ± 50 | 2.9× SD, separated | 2.3× SD, overlapping |
+| 32 | 0.01 | 148 ± 12 | 287 ± 42 | 444 ± 50 | 3.3× SD, separated | 3.2× SD, separated |
+| 32 | 0.05 | 61 ± 49 | 245 ± 20 | 391 ± 45 | 3.8× SD, separated | 3.2× SD, separated |
 | 64 | 0 | 670 ± 5 | 1455 ± 122 | 1894 ± 130 | 6.4× SD, separated | 3.4× SD, separated |
-| 64 | 0.002 | 651 ± 32 | 1213 ± 82 | 1701 ± 129 | 6.9× SD, separated | 3.8× SD, separated |
-| 64 | 0.01 | 602 ± 40 | 1119 ± 147 | 1681 ± 84 | 3.5× SD, separated | 3.8× SD, separated |
-| 64 | 0.05 | 324 ± 182 | 1013 ± 122 | 1537 ± 72 | 3.8× SD, separated | 4.3× SD, separated |
+| 64 | 0.002 | 677 ± 18 | 1257 ± 124 | 1746 ± 88 | 4.7× SD, separated | 4.0× SD, separated |
+| 64 | 0.01 | 594 ± 43 | 1109 ± 148 | 1586 ± 165 | 3.5× SD, separated | 2.9× SD, separated |
+| 64 | 0.05 | 380 ± 36 | 998 ± 105 | 1537 ± 83 | 5.9× SD, separated | 5.2× SD, separated |
 
 ### Table 4. What organisms did, and how they died (whole run, mean across seeds)
 
@@ -107,60 +107,60 @@ Share of each physical action among all successful actions, and share of deaths 
 | size | energy | mutation | eat | move | share | attack | replicate | emit | deaths | starved | killed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 32 | 60 | 0 | 46.5% | 49.0% | 0.00% | 0.0% | 4.5% | 0.00% | 60521 | 100.0% | 0.0% |
-| 32 | 60 | 0.002 | 44.3% | 50.6% | 0.01% | 0.5% | 4.5% | 0.04% | 59881 | 94.5% | 5.5% |
-| 32 | 60 | 0.01 | 45.0% | 50.2% | 0.05% | 0.5% | 3.9% | 0.23% | 49122 | 92.1% | 7.9% |
-| 32 | 60 | 0.05 | 40.6% | 53.9% | 0.26% | 0.8% | 2.9% | 1.60% | 10499 | 86.5% | 13.5% |
+| 32 | 60 | 0.002 | 46.0% | 49.6% | 0.01% | 0.1% | 4.3% | 0.04% | 58018 | 98.0% | 2.0% |
+| 32 | 60 | 0.01 | 43.6% | 52.1% | 0.05% | 0.4% | 3.5% | 0.27% | 48516 | 93.3% | 6.7% |
+| 32 | 60 | 0.05 | 40.6% | 53.9% | 0.37% | 0.7% | 2.5% | 1.87% | 18742 | 88.1% | 11.9% |
 | 32 | 150 | 0 | 64.4% | 31.4% | 0.00% | 0.0% | 4.2% | 0.00% | 101916 | 100.0% | 0.0% |
-| 32 | 150 | 0.002 | 60.8% | 29.6% | 0.02% | 4.0% | 5.4% | 0.14% | 140793 | 62.1% | 37.9% |
-| 32 | 150 | 0.01 | 58.0% | 31.4% | 0.09% | 5.0% | 4.7% | 0.72% | 117766 | 54.7% | 45.3% |
-| 32 | 150 | 0.05 | 55.5% | 33.9% | 0.45% | 3.7% | 3.6% | 2.91% | 71882 | 60.8% | 39.2% |
+| 32 | 150 | 0.002 | 56.8% | 32.7% | 0.02% | 4.9% | 5.5% | 0.12% | 147196 | 57.6% | 42.4% |
+| 32 | 150 | 0.01 | 58.2% | 30.5% | 0.10% | 5.7% | 5.0% | 0.51% | 121550 | 50.4% | 49.6% |
+| 32 | 150 | 0.05 | 54.9% | 33.5% | 0.55% | 4.1% | 3.9% | 3.03% | 79365 | 57.1% | 42.9% |
 | 32 | 300 | 0 | 71.2% | 25.0% | 0.00% | 0.0% | 3.8% | 0.00% | 111335 | 100.0% | 0.0% |
-| 32 | 300 | 0.002 | 61.2% | 19.0% | 0.02% | 12.9% | 6.7% | 0.09% | 255232 | 33.2% | 66.8% |
-| 32 | 300 | 0.01 | 61.3% | 19.6% | 0.14% | 12.2% | 5.8% | 1.00% | 238058 | 31.5% | 68.5% |
-| 32 | 300 | 0.05 | 63.3% | 19.5% | 0.58% | 7.9% | 3.8% | 4.96% | 127867 | 40.9% | 59.1% |
+| 32 | 300 | 0.002 | 60.5% | 20.2% | 0.03% | 12.4% | 6.8% | 0.13% | 266148 | 35.1% | 64.9% |
+| 32 | 300 | 0.01 | 60.0% | 20.7% | 0.15% | 12.7% | 5.8% | 0.67% | 230543 | 28.7% | 71.3% |
+| 32 | 300 | 0.05 | 64.6% | 19.2% | 0.70% | 8.1% | 4.0% | 3.43% | 129564 | 42.2% | 57.8% |
 | 64 | 60 | 0 | 47.2% | 48.3% | 0.00% | 0.0% | 4.5% | 0.00% | 241283 | 100.0% | 0.0% |
-| 64 | 60 | 0.002 | 46.0% | 49.5% | 0.01% | 0.3% | 4.1% | 0.06% | 224146 | 95.8% | 4.2% |
-| 64 | 60 | 0.01 | 45.7% | 50.5% | 0.04% | 0.5% | 3.1% | 0.18% | 183494 | 90.8% | 9.2% |
-| 64 | 60 | 0.05 | 41.2% | 54.1% | 0.24% | 0.7% | 2.5% | 1.25% | 90969 | 88.2% | 11.8% |
+| 64 | 60 | 0.002 | 47.7% | 48.0% | 0.01% | 0.1% | 4.1% | 0.04% | 221190 | 98.0% | 2.0% |
+| 64 | 60 | 0.01 | 45.8% | 50.0% | 0.04% | 0.6% | 3.4% | 0.23% | 189387 | 90.8% | 9.2% |
+| 64 | 60 | 0.05 | 41.5% | 54.0% | 0.20% | 0.7% | 2.4% | 1.14% | 101818 | 87.5% | 12.5% |
 | 64 | 150 | 0 | 62.9% | 32.9% | 0.00% | 0.0% | 4.2% | 0.00% | 382174 | 100.0% | 0.0% |
-| 64 | 150 | 0.002 | 56.2% | 31.5% | 0.02% | 6.3% | 5.8% | 0.17% | 614978 | 48.7% | 51.3% |
-| 64 | 150 | 0.01 | 55.9% | 32.6% | 0.09% | 6.3% | 4.6% | 0.51% | 484444 | 46.3% | 53.7% |
-| 64 | 150 | 0.05 | 56.8% | 34.0% | 0.39% | 3.1% | 3.2% | 2.42% | 272453 | 63.2% | 36.8% |
+| 64 | 150 | 0.002 | 54.9% | 32.2% | 0.02% | 7.0% | 5.7% | 0.15% | 624925 | 45.7% | 54.3% |
+| 64 | 150 | 0.01 | 53.8% | 33.3% | 0.11% | 7.1% | 5.0% | 0.73% | 538031 | 41.4% | 58.6% |
+| 64 | 150 | 0.05 | 55.5% | 34.3% | 0.42% | 3.8% | 3.4% | 2.62% | 292005 | 59.4% | 40.6% |
 | 64 | 300 | 0 | 69.9% | 26.2% | 0.00% | 0.0% | 3.9% | 0.00% | 438470 | 100.0% | 0.0% |
-| 64 | 300 | 0.002 | 57.1% | 23.2% | 0.03% | 13.5% | 6.0% | 0.14% | 990323 | 27.4% | 72.6% |
-| 64 | 300 | 0.01 | 58.7% | 22.0% | 0.12% | 12.9% | 5.6% | 0.66% | 887660 | 28.5% | 71.5% |
-| 64 | 300 | 0.05 | 63.8% | 21.5% | 0.59% | 7.4% | 3.4% | 3.33% | 438349 | 44.6% | 55.4% |
+| 64 | 300 | 0.002 | 58.8% | 22.5% | 0.02% | 12.4% | 6.1% | 0.15% | 957632 | 31.6% | 68.4% |
+| 64 | 300 | 0.01 | 57.1% | 22.4% | 0.14% | 14.1% | 5.7% | 0.56% | 909100 | 26.8% | 73.2% |
+| 64 | 300 | 0.05 | 62.6% | 21.0% | 0.65% | 8.6% | 3.7% | 3.47% | 488330 | 40.6% | 59.4% |
 
 ### Table 5. Discoveries: in how many seeds each occurred, and the median cycle at which it did
 
 Each cell is "seeds in which it happened / 5, median cycle of first occurrence". A dash means it never happened in that condition within 20000 cycles.
 
-| size | energy | mutation | replication | mutation | cooperation | signal | predation | kin-cooperation | kill | altruism | generation-10 | genome-12 | communication | memory | genome-24 | generation-100 |
+| size | energy | mutation | replication | mutation | cooperation | predation | signal | altruism | kin-cooperation | kill | generation-10 | genome-12 | communication | memory | generation-100 | genome-24 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 32 | 60 | 0 | 5/5, 2 | — | — | — | — | — | — | — | 5/5, 56 | — | — | — | — | 5/5, 4424 |
-| 32 | 60 | 0.002 | 5/5, 2 | 5/5, 4 | 5/5, 1729 | 5/5, 711 | 5/5, 407 | 5/5, 1729 | 5/5, 407 | 5/5, 1859 | 5/5, 56 | 4/5, 3402 | 3/5, 13105 | — | — | 5/5, 4202 |
-| 32 | 60 | 0.01 | 5/5, 2 | 5/5, 2 | 5/5, 27 | 5/5, 43 | 5/5, 139 | 5/5, 73 | 5/5, 166 | 5/5, 27 | 5/5, 56 | 5/5, 805 | 5/5, 2739 | 3/5, 3520 | — | 5/5, 4406 |
-| 32 | 60 | 0.05 | 5/5, 2 | 5/5, 2 | 5/5, 8 | 5/5, 12 | 5/5, 5 | 5/5, 8 | 5/5, 5 | 5/5, 36 | 5/5, 101 | 5/5, 17 | 5/5, 158 | 4/5, 301 | 3/5, 6002 | 2/5, 6330 |
+| 32 | 60 | 0 | 5/5, 2 | — | — | — | — | — | — | — | 5/5, 56 | — | — | — | 5/5, 4424 | — |
+| 32 | 60 | 0.002 | 5/5, 2 | 5/5, 4 | 5/5, 598 | 5/5, 169 | 5/5, 220 | 5/5, 604 | 5/5, 598 | 5/5, 169 | 5/5, 68 | 3/5, 1014 | 5/5, 11369 | — | 5/5, 4436 | — |
+| 32 | 60 | 0.01 | 5/5, 2 | 5/5, 2 | 5/5, 54 | 5/5, 47 | 5/5, 21 | 5/5, 54 | 5/5, 118 | 5/5, 48 | 5/5, 56 | 5/5, 490 | 5/5, 461 | 5/5, 8679 | 5/5, 4722 | — |
+| 32 | 60 | 0.05 | 5/5, 2 | 5/5, 2 | 5/5, 18 | 5/5, 22 | 5/5, 8 | 5/5, 22 | 5/5, 18 | 5/5, 22 | 5/5, 70 | 5/5, 48 | 5/5, 82 | 5/5, 219 | 4/5, 6122 | 2/5, 10763 |
 | 32 | 150 | 0 | 5/5, 2 | — | — | — | — | — | — | — | 5/5, 47 | — | — | — | — | — |
-| 32 | 150 | 0.002 | 5/5, 2 | 5/5, 13 | 5/5, 162 | 5/5, 156 | 5/5, 148 | 5/5, 732 | 5/5, 154 | 5/5, 265 | 5/5, 47 | 5/5, 1519 | 4/5, 4882 | 4/5, 11353 | 1/5, 18017 | 5/5, 5407 |
-| 32 | 150 | 0.01 | 5/5, 2 | 5/5, 2 | 5/5, 51 | 5/5, 36 | 5/5, 25 | 5/5, 58 | 5/5, 29 | 5/5, 51 | 5/5, 47 | 5/5, 46 | 5/5, 573 | 5/5, 4653 | — | 5/5, 4157 |
-| 32 | 150 | 0.05 | 5/5, 2 | 5/5, 2 | 5/5, 14 | 5/5, 10 | 5/5, 15 | 5/5, 14 | 5/5, 20 | 5/5, 29 | 5/5, 53 | 5/5, 5 | 5/5, 70 | 5/5, 55 | 5/5, 3798 | 5/5, 5523 |
+| 32 | 150 | 0.002 | 5/5, 2 | 5/5, 13 | 5/5, 90 | 5/5, 31 | 5/5, 93 | 5/5, 509 | 5/5, 90 | 5/5, 31 | 5/5, 47 | 5/5, 3460 | 5/5, 4113 | 2/5, 3223 | 5/5, 5183 | — |
+| 32 | 150 | 0.01 | 5/5, 2 | 5/5, 2 | 5/5, 25 | 5/5, 30 | 5/5, 28 | 5/5, 25 | 5/5, 36 | 5/5, 34 | 5/5, 46 | 5/5, 451 | 5/5, 1015 | 5/5, 1572 | 5/5, 5365 | 2/5, 14477 |
+| 32 | 150 | 0.05 | 5/5, 2 | 5/5, 2 | 5/5, 14 | 5/5, 14 | 5/5, 9 | 5/5, 14 | 5/5, 17 | 5/5, 14 | 5/5, 42 | 5/5, 5 | 5/5, 62 | 5/5, 278 | 5/5, 5382 | 5/5, 5935 |
 | 32 | 300 | 0 | 5/5, 2 | — | — | — | — | — | — | — | 5/5, 44 | — | — | — | — | — |
-| 32 | 300 | 0.002 | 5/5, 2 | 5/5, 4 | 5/5, 241 | 5/5, 160 | 5/5, 57 | 5/5, 474 | 5/5, 57 | 5/5, 241 | 5/5, 62 | 5/5, 2273 | 5/5, 4936 | 2/5, 15550 | — | 5/5, 8041 |
-| 32 | 300 | 0.01 | 5/5, 2 | 5/5, 2 | 5/5, 14 | 5/5, 23 | 5/5, 32 | 5/5, 16 | 5/5, 36 | 5/5, 35 | 5/5, 43 | 5/5, 264 | 5/5, 822 | 5/5, 3589 | 3/5, 15878 | 5/5, 4328 |
-| 32 | 300 | 0.05 | 5/5, 2 | 5/5, 2 | 5/5, 13 | 5/5, 7 | 5/5, 12 | 5/5, 15 | 5/5, 14 | 5/5, 19 | 5/5, 42 | 5/5, 2 | 5/5, 55 | 5/5, 92 | 5/5, 1697 | 5/5, 7617 |
-| 64 | 60 | 0 | 5/5, 2 | — | — | — | — | — | — | — | 5/5, 47 | — | — | — | — | 5/5, 3923 |
-| 64 | 60 | 0.002 | 5/5, 2 | 5/5, 4 | 5/5, 194 | 5/5, 132 | 5/5, 73 | 5/5, 343 | 5/5, 84 | 5/5, 194 | 5/5, 47 | 5/5, 150 | 4/5, 1731 | 2/5, 5271 | — | 5/5, 3665 |
-| 64 | 60 | 0.01 | 5/5, 2 | 5/5, 2 | 5/5, 29 | 5/5, 63 | 5/5, 44 | 5/5, 38 | 5/5, 48 | 5/5, 29 | 5/5, 56 | 5/5, 47 | 5/5, 126 | 5/5, 1095 | — | 5/5, 4934 |
-| 64 | 60 | 0.05 | 5/5, 2 | 5/5, 2 | 5/5, 16 | 5/5, 22 | 5/5, 10 | 5/5, 28 | 5/5, 11 | 5/5, 24 | 5/5, 46 | 5/5, 28 | 5/5, 88 | 5/5, 65 | 4/5, 4157 | 5/5, 4345 |
-| 64 | 150 | 0 | 5/5, 2 | — | — | — | — | — | — | — | 5/5, 41 | — | — | — | — | 3/5, 8696 |
-| 64 | 150 | 0.002 | 5/5, 2 | 5/5, 5 | 5/5, 75 | 5/5, 42 | 5/5, 65 | 5/5, 86 | 5/5, 77 | 5/5, 75 | 5/5, 41 | 5/5, 364 | 5/5, 1669 | 5/5, 9569 | — | 5/5, 4601 |
-| 64 | 150 | 0.01 | 5/5, 2 | 5/5, 4 | 5/5, 26 | 5/5, 26 | 5/5, 28 | 5/5, 37 | 5/5, 34 | 5/5, 29 | 5/5, 41 | 5/5, 46 | 5/5, 345 | 5/5, 606 | 4/5, 15410 | 5/5, 3833 |
-| 64 | 150 | 0.05 | 5/5, 2 | 5/5, 2 | 5/5, 12 | 5/5, 10 | 5/5, 16 | 5/5, 12 | 5/5, 23 | 5/5, 19 | 5/5, 46 | 5/5, 21 | 5/5, 61 | 5/5, 46 | 5/5, 1013 | 5/5, 5077 |
-| 64 | 300 | 0 | 5/5, 2 | — | — | — | — | — | — | — | 5/5, 41 | — | — | — | — | 1/5, 9872 |
-| 64 | 300 | 0.002 | 5/5, 2 | 5/5, 5 | 5/5, 77 | 5/5, 62 | 5/5, 38 | 5/5, 81 | 5/5, 38 | 5/5, 77 | 5/5, 41 | 5/5, 381 | 5/5, 306 | 5/5, 5992 | 1/5, 16163 | 5/5, 3500 |
-| 64 | 300 | 0.01 | 5/5, 2 | 5/5, 2 | 5/5, 24 | 5/5, 26 | 5/5, 27 | 5/5, 27 | 5/5, 30 | 5/5, 24 | 5/5, 40 | 5/5, 118 | 5/5, 115 | 5/5, 998 | 5/5, 7811 | 5/5, 3778 |
-| 64 | 300 | 0.05 | 5/5, 2 | 5/5, 2 | 5/5, 18 | 5/5, 11 | 5/5, 19 | 5/5, 18 | 5/5, 22 | 5/5, 24 | 5/5, 40 | 5/5, 25 | 5/5, 69 | 5/5, 50 | 5/5, 1410 | 5/5, 6249 |
+| 32 | 300 | 0.002 | 5/5, 2 | 5/5, 4 | 5/5, 557 | 5/5, 177 | 5/5, 195 | 5/5, 561 | 5/5, 557 | 5/5, 205 | 5/5, 47 | 5/5, 1159 | 4/5, 5134 | 1/5, 10745 | 5/5, 5082 | — |
+| 32 | 300 | 0.01 | 5/5, 2 | 5/5, 2 | 5/5, 22 | 5/5, 26 | 5/5, 32 | 5/5, 26 | 5/5, 22 | 5/5, 31 | 5/5, 41 | 5/5, 186 | 5/5, 431 | 5/5, 1966 | 5/5, 4887 | 3/5, 10970 |
+| 32 | 300 | 0.05 | 5/5, 2 | 5/5, 2 | 5/5, 8 | 5/5, 11 | 5/5, 15 | 5/5, 19 | 5/5, 10 | 5/5, 14 | 5/5, 40 | 5/5, 2 | 5/5, 110 | 5/5, 488 | 5/5, 8105 | 5/5, 2750 |
+| 64 | 60 | 0 | 5/5, 2 | — | — | — | — | — | — | — | 5/5, 47 | — | — | — | 5/5, 3923 | — |
+| 64 | 60 | 0.002 | 5/5, 2 | 5/5, 4 | 5/5, 123 | 5/5, 99 | 5/5, 76 | 5/5, 243 | 5/5, 232 | 5/5, 99 | 5/5, 47 | 5/5, 3336 | 3/5, 8018 | 3/5, 6799 | 5/5, 3644 | — |
+| 64 | 60 | 0.01 | 5/5, 2 | 5/5, 2 | 5/5, 21 | 5/5, 34 | 5/5, 35 | 5/5, 33 | 5/5, 21 | 5/5, 34 | 5/5, 41 | 5/5, 96 | 5/5, 228 | 4/5, 200 | 5/5, 4496 | — |
+| 64 | 60 | 0.05 | 5/5, 2 | 5/5, 2 | 5/5, 20 | 5/5, 15 | 5/5, 5 | 5/5, 21 | 5/5, 20 | 5/5, 20 | 5/5, 49 | 5/5, 28 | 5/5, 70 | 5/5, 64 | 5/5, 5820 | 4/5, 2289 |
+| 64 | 150 | 0 | 5/5, 2 | — | — | — | — | — | — | — | 5/5, 41 | — | — | — | 3/5, 8696 | — |
+| 64 | 150 | 0.002 | 5/5, 2 | 5/5, 5 | 5/5, 40 | 5/5, 65 | 5/5, 57 | 5/5, 43 | 5/5, 40 | 5/5, 67 | 5/5, 41 | 5/5, 400 | 5/5, 953 | 4/5, 7105 | 5/5, 3613 | — |
+| 64 | 150 | 0.01 | 5/5, 2 | 5/5, 4 | 5/5, 23 | 5/5, 20 | 5/5, 36 | 5/5, 23 | 5/5, 31 | 5/5, 24 | 5/5, 41 | 5/5, 52 | 5/5, 150 | 5/5, 628 | 5/5, 3523 | 5/5, 9436 |
+| 64 | 150 | 0.05 | 5/5, 2 | 5/5, 2 | 5/5, 12 | 5/5, 11 | 5/5, 10 | 5/5, 13 | 5/5, 17 | 5/5, 11 | 5/5, 42 | 5/5, 24 | 5/5, 74 | 5/5, 71 | 5/5, 4580 | 5/5, 1953 |
+| 64 | 300 | 0 | 5/5, 2 | — | — | — | — | — | — | — | 5/5, 41 | — | — | — | 1/5, 9872 | — |
+| 64 | 300 | 0.002 | 5/5, 2 | 5/5, 5 | 5/5, 36 | 5/5, 58 | 5/5, 54 | 5/5, 36 | 5/5, 43 | 5/5, 58 | 5/5, 41 | 5/5, 229 | 5/5, 1690 | 4/5, 9471 | 5/5, 4286 | — |
+| 64 | 300 | 0.01 | 5/5, 2 | 5/5, 2 | 5/5, 20 | 5/5, 31 | 5/5, 22 | 5/5, 29 | 5/5, 23 | 5/5, 39 | 5/5, 41 | 5/5, 39 | 5/5, 153 | 5/5, 414 | 5/5, 3789 | 5/5, 7294 |
+| 64 | 300 | 0.05 | 5/5, 2 | 5/5, 2 | 5/5, 15 | 5/5, 16 | 5/5, 11 | 5/5, 17 | 5/5, 18 | 5/5, 22 | 5/5, 42 | 5/5, 14 | 5/5, 65 | 5/5, 56 | 5/5, 5399 | 5/5, 439 |
 
 ### Table 6. Did the dominant species change?
 
@@ -169,29 +169,29 @@ Per condition: universes (of the surviving ones) whose most numerous species at 
 | size | energy | mutation | dominant ≠ primordial | population still primordial | distinct dominant genomes |
 | --- | --- | --- | --- | --- | --- |
 | 32 | 60 | 0 | 0/5 | 100.0% | 1 |
-| 32 | 60 | 0.002 | 5/5 | 0.0% | 2 |
+| 32 | 60 | 0.002 | 5/5 | 0.0% | 3 |
 | 32 | 60 | 0.01 | 5/5 | 0.0% | 5 |
-| 32 | 60 | 0.05 | 1/1 | 0.0% | 1 |
+| 32 | 60 | 0.05 | 3/3 | 0.0% | 3 |
 | 32 | 150 | 0 | 0/5 | 100.0% | 1 |
-| 32 | 150 | 0.002 | 4/5 | 5.2% | 5 |
-| 32 | 150 | 0.01 | 5/5 | 0.0% | 5 |
+| 32 | 150 | 0.002 | 5/5 | 2.4% | 5 |
+| 32 | 150 | 0.01 | 5/5 | 0.0% | 4 |
 | 32 | 150 | 0.05 | 5/5 | 0.0% | 5 |
 | 32 | 300 | 0 | 0/5 | 100.0% | 1 |
 | 32 | 300 | 0.002 | 5/5 | 0.0% | 5 |
 | 32 | 300 | 0.01 | 5/5 | 0.0% | 4 |
-| 32 | 300 | 0.05 | 5/5 | 0.0% | 4 |
+| 32 | 300 | 0.05 | 5/5 | 0.0% | 5 |
 | 64 | 60 | 0 | 0/5 | 100.0% | 1 |
 | 64 | 60 | 0.002 | 5/5 | 0.0% | 3 |
 | 64 | 60 | 0.01 | 5/5 | 0.0% | 5 |
-| 64 | 60 | 0.05 | 4/4 | 0.0% | 4 |
+| 64 | 60 | 0.05 | 5/5 | 0.0% | 5 |
 | 64 | 150 | 0 | 0/5 | 100.0% | 1 |
 | 64 | 150 | 0.002 | 5/5 | 0.0% | 5 |
-| 64 | 150 | 0.01 | 5/5 | 0.0% | 5 |
-| 64 | 150 | 0.05 | 5/5 | 0.0% | 4 |
+| 64 | 150 | 0.01 | 5/5 | 0.0% | 2 |
+| 64 | 150 | 0.05 | 5/5 | 0.0% | 3 |
 | 64 | 300 | 0 | 0/5 | 100.0% | 1 |
-| 64 | 300 | 0.002 | 5/5 | 0.0% | 4 |
-| 64 | 300 | 0.01 | 5/5 | 0.0% | 4 |
-| 64 | 300 | 0.05 | 5/5 | 0.0% | 4 |
+| 64 | 300 | 0.002 | 5/5 | 0.0% | 5 |
+| 64 | 300 | 0.01 | 5/5 | 0.0% | 5 |
+| 64 | 300 | 0.05 | 5/5 | 0.0% | 5 |
 
 ### Table 7. Every universe
 
@@ -204,118 +204,118 @@ Primordial genome: `EAT REPLICATE RAND IF_NZ TURN_R MOVE`. "dominant" is the mos
 | 32 | 60 | 0 | exp-3 | 168 | 262 | 1 | 0.00 | 6.00 | 6 | 379 | 61379 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
 | 32 | 60 | 0 | exp-4 | 173 | 236 | 1 | 0.00 | 6.00 | 6 | 234 | 54959 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
 | 32 | 60 | 0 | exp-5 | 150 | 259 | 1 | 0.00 | 6.00 | 6 | 417 | 61447 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
-| 32 | 60 | 0.002 | exp-1 | 193 | 230 | 5 | 0.55 | 4.13 | 5 | 375 | 61125 | 260 | — | `EAT REPLICATE TURN_R MOVE` | 83% |
-| 32 | 60 | 0.002 | exp-2 | 173 | 248 | 7 | 1.31 | 4.31 | 6 | 380 | 59667 | 101 | — | `EAT REPLICATE TURN_R MOVE` | 50% |
-| 32 | 60 | 0.002 | exp-3 | 161 | 256 | 8 | 0.72 | 4.22 | 6 | 450 | 59261 | 302 | — | `EAT REPLICATE TURN_R MOVE` | 82% |
-| 32 | 60 | 0.002 | exp-4 | 82 | 228 | 10 | 1.20 | 5.39 | 7 | 516 | 44221 | 14644 | — | `EAT ATTACK REPLICATE TURN_L MOVE` | 54% |
-| 32 | 60 | 0.002 | exp-5 | 157 | 265 | 4 | 0.22 | 4.04 | 5 | 394 | 58842 | 982 | — | `EAT REPLICATE TURN_R MOVE` | 96% |
-| 32 | 60 | 0.01 | exp-1 | 134 | 203 | 42 | 3.14 | 12.58 | 15 | 371 | 44174 | 2250 | — | `REPLICATE SENSE_ORG IF_NZ TURN_R EAT SENSE_ORG MOVE IF_NZ TURN_R EAT MOVE` | 18% |
-| 32 | 60 | 0.01 | exp-2 | 130 | 219 | 30 | 2.74 | 5.20 | 8 | 398 | 48819 | 2500 | — | `EAT REPLICATE TURN_L MOVE` | 18% |
-| 32 | 60 | 0.01 | exp-3 | 151 | 252 | 16 | 1.17 | 6.24 | 10 | 302 | 45083 | 1039 | — | `EAT REPLICATE IF_NZ MOVE TURN_R SENSE_AHEAD` | 72% |
-| 32 | 60 | 0.01 | exp-4 | 164 | 253 | 39 | 3.09 | 8.09 | 14 | 382 | 38713 | 11858 | — | `EAT LOAD EAT REPLICATE EAT TURN_R MOVE STORE` | 16% |
-| 32 | 60 | 0.01 | exp-5 | 161 | 230 | 33 | 2.12 | 5.25 | 14 | 360 | 48983 | 2189 | — | `EAT REPLICATE TURN_R MOVE` | 48% |
-| 32 | 60 | 0.05 | exp-1 | 0 | 181 | 0 | 0.00 | — | 0 | 0 | 1482 | 295 | 4287 | `(none)` | 0% |
-| 32 | 60 | 0.05 | exp-2 | 0 | 171 | 0 | 0.00 | — | 0 | 0 | 1963 | 204 | 3994 | `(none)` | 0% |
-| 32 | 60 | 0.05 | exp-3 | 99 | 191 | 61 | 3.49 | 8.53 | 13 | 234 | 23775 | 3133 | — | `LOAD MOVE REPLICATE EAT SENSE_AHEAD IF_Z TURN_R` | 25% |
-| 32 | 60 | 0.05 | exp-4 | 0 | 204 | 0 | 0.00 | — | 0 | 0 | 2385 | 634 | 3453 | `(none)` | 0% |
-| 32 | 60 | 0.05 | exp-5 | 0 | 166 | 0 | 0.00 | — | 0 | 0 | 16992 | 1634 | 18269 | `(none)` | 0% |
+| 32 | 60 | 0.002 | exp-1 | 133 | 241 | 11 | 1.39 | 4.65 | 6 | 393 | 59913 | 529 | — | `EAT REPLICATE TURN_R MOVE` | 50% |
+| 32 | 60 | 0.002 | exp-2 | 168 | 226 | 5 | 1.38 | 5.34 | 7 | 430 | 59195 | 164 | — | `EAT REPLICATE RAND TURN_R MOVE` | 32% |
+| 32 | 60 | 0.002 | exp-3 | 121 | 267 | 7 | 0.87 | 4.17 | 5 | 383 | 59326 | 674 | — | `EAT REPLICATE TURN_R MOVE` | 74% |
+| 32 | 60 | 0.002 | exp-4 | 163 | 229 | 12 | 1.70 | 4.88 | 7 | 348 | 47439 | 3499 | — | `EAT REPLICATE EAT TURN_R MOVE` | 38% |
+| 32 | 60 | 0.002 | exp-5 | 166 | 271 | 9 | 1.24 | 4.55 | 6 | 468 | 58779 | 574 | — | `EAT REPLICATE TURN_R MOVE` | 51% |
+| 32 | 60 | 0.01 | exp-1 | 149 | 208 | 32 | 2.71 | 5.75 | 8 | 448 | 45953 | 1717 | — | `EAT REPLICATE SENSE_ORG IF_GT TURN_R MOVE` | 17% |
+| 32 | 60 | 0.01 | exp-2 | 122 | 189 | 35 | 2.61 | 7.52 | 10 | 317 | 46979 | 1298 | — | `EAT IF_NZ REPLICATE SENSE_ORG IF_NZ TURN_L MOVE` | 30% |
+| 32 | 60 | 0.01 | exp-3 | 154 | 238 | 41 | 2.90 | 5.92 | 9 | 304 | 43429 | 5357 | — | `REPLICATE TURN_R EAT MOVE EAT MOVE` | 28% |
+| 32 | 60 | 0.01 | exp-4 | 158 | 239 | 32 | 2.41 | 4.39 | 11 | 360 | 43287 | 5990 | — | `EAT REPLICATE` | 39% |
+| 32 | 60 | 0.01 | exp-5 | 154 | 238 | 38 | 2.49 | 6.19 | 9 | 302 | 46531 | 2038 | — | `EAT IF_GT REPLICATE SENSE_ORG IF_NZ TURN_R MOVE` | 34% |
+| 32 | 60 | 0.05 | exp-1 | 0 | 168 | 0 | 0.00 | — | 0 | 0 | 2169 | 334 | 4302 | `(none)` | 0% |
+| 32 | 60 | 0.05 | exp-2 | 102 | 162 | 68 | 3.90 | 7.80 | 11 | 198 | 22869 | 1758 | — | `REPLICATE STORE EAT SENSE_AHEAD IF_Z TURN_L MOVE` | 11% |
+| 32 | 60 | 0.05 | exp-3 | 81 | 185 | 51 | 3.56 | 8.98 | 12 | 249 | 23718 | 2163 | — | `SENSE_AHEAD REPLICATE EAT SENSE_AHEAD IF_GT TURN_L SENSE_HERE TURN_R MOVE` | 15% |
+| 32 | 60 | 0.05 | exp-4 | 81 | 194 | 61 | 3.94 | 6.81 | 14 | 277 | 21811 | 6185 | — | `SWAP EAT REPLICATE MOVE` | 7% |
+| 32 | 60 | 0.05 | exp-5 | 0 | 172 | 0 | 0.00 | — | 0 | 0 | 11614 | 1088 | 14278 | `(none)` | 0% |
 | 32 | 150 | 0 | exp-1 | 421 | 557 | 1 | 0.00 | 6.00 | 6 | 59 | 113039 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
 | 32 | 150 | 0 | exp-2 | 430 | 575 | 1 | 0.00 | 6.00 | 6 | 50 | 116590 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
 | 32 | 150 | 0 | exp-3 | 404 | 565 | 1 | 0.00 | 6.00 | 6 | 56 | 104093 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
 | 32 | 150 | 0 | exp-4 | 283 | 408 | 1 | 0.00 | 6.00 | 6 | 45 | 71312 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
 | 32 | 150 | 0 | exp-5 | 420 | 553 | 1 | 0.00 | 6.00 | 6 | 53 | 104546 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
-| 32 | 150 | 0.002 | exp-1 | 243 | 538 | 23 | 2.31 | 7.22 | 13 | 513 | 83407 | 75651 | — | `IF_GT REPLICATE EAT SENSE_ORG TURN_L MOVE ATTACK` | 28% |
-| 32 | 150 | 0.002 | exp-2 | 417 | 581 | 18 | 1.70 | 6.05 | 9 | 355 | 89247 | 52855 | — | `EAT REPLICATE TURN_R SENSE_AHEAD IF_NZ MOVE` | 51% |
-| 32 | 150 | 0.002 | exp-3 | 375 | 565 | 20 | 1.70 | 4.86 | 8 | 506 | 83224 | 71563 | — | `EAT REPLICATE SENSE_AHEAD TURN_L IF_NZ TURN_R MOVE` | 34% |
-| 32 | 150 | 0.002 | exp-4 | 265 | 399 | 26 | 2.37 | 7.25 | 12 | 289 | 63579 | 1981 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 26% |
-| 32 | 150 | 0.002 | exp-5 | 363 | 554 | 27 | 2.33 | 4.31 | 7 | 465 | 80867 | 101591 | — | `EAT REPLICATE TURN_R` | 23% |
-| 32 | 150 | 0.01 | exp-1 | 291 | 535 | 56 | 2.68 | 6.96 | 14 | 412 | 68824 | 73761 | — | `SENSE_ORG IF_GT REPLICATE EAT IF_NZ TURN_L MOVE` | 31% |
-| 32 | 150 | 0.01 | exp-2 | 236 | 534 | 87 | 3.80 | 13.63 | 17 | 456 | 63278 | 53285 | — | `EAT SENSE_ORG IF_NZ TURN_R MOVE EAT ATTACK IF_GT REPLICATE IF_Z IF_NZ TURN_R MOVE` | 9% |
-| 32 | 150 | 0.01 | exp-3 | 305 | 566 | 86 | 3.63 | 7.68 | 16 | 403 | 69851 | 46605 | — | `EAT IF_GT REPLICATE SENSE_AHEAD TURN_R MOVE` | 13% |
-| 32 | 150 | 0.01 | exp-4 | 271 | 388 | 59 | 3.19 | 7.21 | 14 | 339 | 50884 | 24792 | — | `SENSE_AHEAD EAT IF_GT REPLICATE TURN_L IF_NZ TURN_R MOVE` | 22% |
-| 32 | 150 | 0.01 | exp-5 | 326 | 514 | 88 | 3.72 | 5.89 | 15 | 519 | 59942 | 77610 | — | `EAT REPLICATE` | 11% |
-| 32 | 150 | 0.05 | exp-1 | 127 | 480 | 106 | 4.59 | 14.57 | 25 | 256 | 40940 | 36715 | — | `RAND RAND RAND EAT DEC IF_NZ REPLICATE INC SWAP NOP MOVE STORE EAT STORE SENSE_SIGNAL TURN_L SENSE_ORG SENSE_ORG` | 4% |
-| 32 | 150 | 0.05 | exp-2 | 238 | 480 | 157 | 4.72 | 7.77 | 14 | 114 | 43889 | 17502 | — | `EAT IF_NZ REPLICATE SENSE_AHEAD IF_NZ MOVE TURN_R` | 10% |
-| 32 | 150 | 0.05 | exp-3 | 178 | 502 | 139 | 4.81 | 9.28 | 19 | 329 | 48634 | 40222 | — | `TURN_L EAT EAT MOVE TURN_L LIT 4 SENSE_ORG SWAP REPLICATE SENSE_AHEAD SENSE_AHEAD SENSE_AHEAD SENSE_AHEAD IF_Z` | 3% |
-| 32 | 150 | 0.05 | exp-4 | 236 | 370 | 158 | 4.81 | 9.77 | 22 | 276 | 35140 | 19299 | — | `EAT REPLICATE SENSE_AHEAD REPLICATE SENSE_AHEAD` | 5% |
-| 32 | 150 | 0.05 | exp-5 | 211 | 490 | 144 | 4.69 | 11.40 | 20 | 261 | 46452 | 30617 | — | `EAT SENSE_AHEAD IF_Z TURN_L ADD NOP MOVE EAT SENSE_AHEAD RAND EAT IF_GT REPLICATE` | 5% |
+| 32 | 150 | 0.002 | exp-1 | 328 | 555 | 19 | 1.61 | 7.15 | 10 | 345 | 88386 | 19716 | — | `EAT REPLICATE SENSE_ORG IF_NZ SENSE_SELF TURN_R MOVE` | 37% |
+| 32 | 150 | 0.002 | exp-2 | 246 | 598 | 24 | 1.81 | 6.16 | 11 | 674 | 75806 | 117976 | — | `EAT ATTACK REPLICATE EAT TURN_L MOVE` | 34% |
+| 32 | 150 | 0.002 | exp-3 | 323 | 564 | 26 | 1.89 | 6.75 | 11 | 505 | 87214 | 84151 | — | `SENSE_ORG EAT REPLICATE IF_NZ TURN_R MOVE` | 42% |
+| 32 | 150 | 0.002 | exp-4 | 245 | 397 | 13 | 1.80 | 5.51 | 7 | 271 | 57416 | 22996 | — | `EAT REPLICATE RAND TURN_R` | 36% |
+| 32 | 150 | 0.002 | exp-5 | 358 | 553 | 19 | 1.85 | 3.28 | 6 | 433 | 82144 | 100174 | — | `EAT REPLICATE TURN_R MOVE` | 28% |
+| 32 | 150 | 0.01 | exp-1 | 277 | 517 | 72 | 3.15 | 8.65 | 16 | 363 | 57095 | 63647 | — | `EAT REPLICATE` | 29% |
+| 32 | 150 | 0.01 | exp-2 | 278 | 525 | 100 | 3.84 | 8.61 | 17 | 504 | 70434 | 55914 | — | `EAT IF_NZ REPLICATE SENSE_ORG IF_NZ TURN_R MOVE` | 19% |
+| 32 | 150 | 0.01 | exp-3 | 304 | 557 | 72 | 3.41 | 6.51 | 16 | 380 | 71363 | 65462 | — | `EAT REPLICATE` | 20% |
+| 32 | 150 | 0.01 | exp-4 | 265 | 381 | 61 | 3.16 | 6.60 | 16 | 321 | 46171 | 48435 | — | `EAT LOAD REPLICATE INC SWAP` | 20% |
+| 32 | 150 | 0.01 | exp-5 | 234 | 531 | 85 | 3.64 | 8.53 | 13 | 465 | 61954 | 67276 | — | `IF_Z REPLICATE EAT EAT TURN_L MOVE ATTACK TURN_R` | 24% |
+| 32 | 150 | 0.05 | exp-1 | 289 | 455 | 173 | 4.67 | 6.92 | 17 | 265 | 47131 | 28043 | — | `EAT REPLICATE` | 9% |
+| 32 | 150 | 0.05 | exp-2 | 289 | 444 | 208 | 5.18 | 9.61 | 16 | 363 | 48893 | 30610 | — | `TURN_L EAT SENSE_SELF MOVE SENSE_SELF REPLICATE EAT` | 2% |
+| 32 | 150 | 0.05 | exp-3 | 186 | 529 | 149 | 4.89 | 11.12 | 17 | 312 | 49307 | 37028 | — | `EAT REPLICATE STORE EAT ADD REPLICATE STORE` | 2% |
+| 32 | 150 | 0.05 | exp-4 | 205 | 351 | 160 | 4.95 | 10.10 | 19 | 210 | 33900 | 37759 | — | `EAT STORE EAT REPLICATE REPLICATE INC SENSE_SELF SENSE_SELF` | 3% |
+| 32 | 150 | 0.05 | exp-5 | 240 | 488 | 171 | 4.89 | 7.47 | 15 | 290 | 47966 | 36187 | — | `TURN_L MOVE IF_NZ SENSE_SELF EAT REPLICATE` | 5% |
 | 32 | 300 | 0 | exp-1 | 553 | 682 | 1 | 0.00 | 6.00 | 6 | 41 | 124810 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
 | 32 | 300 | 0 | exp-2 | 542 | 682 | 1 | 0.00 | 6.00 | 6 | 39 | 131272 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
 | 32 | 300 | 0 | exp-3 | 516 | 682 | 1 | 0.00 | 6.00 | 6 | 36 | 110409 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
 | 32 | 300 | 0 | exp-4 | 371 | 612 | 1 | 0.00 | 6.00 | 6 | 45 | 85838 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
 | 32 | 300 | 0 | exp-5 | 533 | 682 | 1 | 0.00 | 6.00 | 6 | 38 | 104345 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
-| 32 | 300 | 0.002 | exp-1 | 394 | 682 | 34 | 1.88 | 5.60 | 14 | 558 | 79132 | 269857 | — | `REPLICATE EAT ATTACK EAT ATTACK MOVE` | 38% |
-| 32 | 300 | 0.002 | exp-2 | 491 | 685 | 42 | 2.53 | 5.10 | 10 | 324 | 93946 | 181014 | — | `EAT REPLICATE MOVE` | 27% |
-| 32 | 300 | 0.002 | exp-3 | 490 | 679 | 42 | 2.53 | 5.93 | 10 | 267 | 90442 | 109784 | — | `EAT REPLICATE ATTACK IF_NZ TURN_R MOVE` | 20% |
-| 32 | 300 | 0.002 | exp-4 | 329 | 612 | 32 | 2.55 | 6.86 | 11 | 243 | 65067 | 111341 | — | `EAT REPLICATE RAND IF_NZ MOVE` | 14% |
-| 32 | 300 | 0.002 | exp-5 | 471 | 683 | 33 | 2.20 | 7.95 | 13 | 358 | 74693 | 200883 | — | `EAT REPLICATE RAND SENSE_AHEAD RESTART SWAP MOVE` | 39% |
-| 32 | 300 | 0.01 | exp-1 | 443 | 675 | 128 | 3.99 | 8.54 | 23 | 391 | 65702 | 210336 | — | `EAT REPLICATE` | 15% |
-| 32 | 300 | 0.01 | exp-2 | 470 | 677 | 114 | 3.98 | 8.55 | 17 | 439 | 69103 | 214658 | — | `EAT REPLICATE INC` | 8% |
-| 32 | 300 | 0.01 | exp-3 | 518 | 660 | 151 | 4.09 | 7.90 | 22 | 522 | 69540 | 155584 | — | `EAT IF_NZ REPLICATE SENSE_ORG IF_NZ TURN_R MOVE` | 16% |
-| 32 | 300 | 0.01 | exp-4 | 333 | 610 | 81 | 3.42 | 5.76 | 9 | 249 | 55656 | 39478 | — | `EAT IF_Z REPLICATE SENSE_AHEAD TURN_L IF_NZ TURN_R MOVE` | 17% |
-| 32 | 300 | 0.01 | exp-5 | 496 | 684 | 95 | 2.84 | 5.13 | 13 | 557 | 61880 | 248352 | — | `EAT REPLICATE` | 43% |
-| 32 | 300 | 0.05 | exp-1 | 441 | 617 | 281 | 5.31 | 7.80 | 19 | 192 | 58019 | 103462 | — | `EAT REPLICATE` | 7% |
-| 32 | 300 | 0.05 | exp-2 | 402 | 645 | 282 | 5.45 | 8.12 | 20 | 309 | 57223 | 82170 | — | `REPLICATE EAT SWAP ADD` | 2% |
-| 32 | 300 | 0.05 | exp-3 | 423 | 616 | 261 | 5.23 | 8.82 | 18 | 134 | 51345 | 61835 | — | `REPLICATE SENSE_ORG IF_GT TURN_R MOVE EAT SENSE_SIGNAL IF_NZ` | 6% |
-| 32 | 300 | 0.05 | exp-4 | 321 | 511 | 222 | 5.20 | 9.63 | 26 | 168 | 40136 | 45182 | — | `EAT MOVE DEC IF_Z REPLICATE SENSE_ORG IF_GT TURN_R SENSE_ORG IF_GT TURN_R` | 5% |
-| 32 | 300 | 0.05 | exp-5 | 431 | 617 | 248 | 5.06 | 6.95 | 24 | 179 | 49168 | 90795 | — | `EAT REPLICATE` | 10% |
+| 32 | 300 | 0.002 | exp-1 | 484 | 676 | 29 | 2.18 | 3.54 | 6 | 467 | 85079 | 232872 | — | `EAT REPLICATE MOVE` | 26% |
+| 32 | 300 | 0.002 | exp-2 | 371 | 683 | 50 | 2.63 | 9.13 | 15 | 451 | 84012 | 247410 | — | `EAT REPLICATE EAT ATTACK EAT ATTACK IF_NZ SENSE_ORG MOVE` | 23% |
+| 32 | 300 | 0.002 | exp-3 | 447 | 682 | 22 | 1.87 | 6.44 | 9 | 428 | 86052 | 185119 | — | `EAT REPLICATE ATTACK EAT ATTACK IF_NZ TURN_R MOVE` | 32% |
+| 32 | 300 | 0.002 | exp-4 | 356 | 614 | 32 | 2.43 | 6.23 | 9 | 456 | 68422 | 41985 | — | `EAT REPLICATE IF_NZ TURN_R` | 21% |
+| 32 | 300 | 0.002 | exp-5 | 460 | 683 | 34 | 2.35 | 5.83 | 8 | 536 | 88531 | 211258 | — | `EAT REPLICATE LOAD IF_NZ TURN_R` | 26% |
+| 32 | 300 | 0.01 | exp-1 | 425 | 669 | 138 | 4.22 | 9.27 | 17 | 336 | 61780 | 158262 | — | `EAT IF_NZ REPLICATE SENSE_ORG IF_NZ TURN_R MOVE EAT ATTACK SENSE_ORG IF_NZ TURN_R MOVE` | 9% |
+| 32 | 300 | 0.01 | exp-2 | 451 | 690 | 145 | 4.31 | 9.06 | 21 | 480 | 70406 | 204528 | — | `REPLICATE EAT NOP` | 8% |
+| 32 | 300 | 0.01 | exp-3 | 490 | 664 | 116 | 3.99 | 6.36 | 18 | 446 | 69172 | 187593 | — | `REPLICATE EAT NOP` | 8% |
+| 32 | 300 | 0.01 | exp-4 | 353 | 585 | 98 | 3.80 | 8.12 | 19 | 343 | 56631 | 81135 | — | `SENSE_ORG IF_NZ REPLICATE IF_NZ TURN_R EAT MOVE` | 16% |
+| 32 | 300 | 0.01 | exp-5 | 483 | 674 | 90 | 3.04 | 5.72 | 19 | 394 | 57060 | 206146 | — | `EAT REPLICATE` | 35% |
+| 32 | 300 | 0.05 | exp-1 | 447 | 660 | 270 | 5.07 | 6.69 | 15 | 282 | 54497 | 135453 | — | `EAT REPLICATE` | 13% |
+| 32 | 300 | 0.05 | exp-2 | 451 | 622 | 301 | 5.47 | 8.83 | 22 | 234 | 55763 | 70058 | — | `SENSE_SIGNAL INC EAT IF_NZ REPLICATE SENSE_AHEAD MOVE ADD SENSE_AHEAD IF_Z TURN_L` | 2% |
+| 32 | 300 | 0.05 | exp-3 | 414 | 603 | 306 | 5.61 | 7.98 | 18 | 222 | 52450 | 61994 | — | `REPLICATE EAT ZERO SWAP` | 1% |
+| 32 | 300 | 0.05 | exp-4 | 297 | 524 | 209 | 5.19 | 9.65 | 20 | 162 | 38884 | 30179 | — | `EAT IF_NZ REPLICATE SENSE_ORG IF_GT TURN_R MOVE SENSE_SIGNAL` | 2% |
+| 32 | 300 | 0.05 | exp-5 | 415 | 562 | 288 | 5.48 | 8.62 | 20 | 195 | 52942 | 95600 | — | `REPLICATE SENSE_AHEAD EAT STORE` | 3% |
 | 64 | 60 | 0 | exp-1 | 694 | 873 | 1 | 0.00 | 6.00 | 6 | 394 | 245294 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
 | 64 | 60 | 0 | exp-2 | 682 | 808 | 1 | 0.00 | 6.00 | 6 | 439 | 240471 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
 | 64 | 60 | 0 | exp-3 | 681 | 815 | 1 | 0.00 | 6.00 | 6 | 366 | 235967 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
 | 64 | 60 | 0 | exp-4 | 657 | 766 | 1 | 0.00 | 6.00 | 6 | 451 | 247417 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
 | 64 | 60 | 0 | exp-5 | 689 | 758 | 1 | 0.00 | 6.00 | 6 | 414 | 237264 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
-| 64 | 60 | 0.002 | exp-1 | 629 | 753 | 36 | 2.17 | 5.90 | 9 | 388 | 204184 | 11016 | — | `EAT IF_Z REPLICATE SENSE_ORG IF_NZ TURN_R MOVE DEC` | 30% |
-| 64 | 60 | 0.002 | exp-2 | 674 | 833 | 28 | 2.07 | 4.71 | 9 | 489 | 227597 | 3125 | — | `EAT REPLICATE TURN_R MOVE` | 42% |
-| 64 | 60 | 0.002 | exp-3 | 710 | 766 | 29 | 2.17 | 5.26 | 8 | 398 | 212764 | 9123 | — | `EAT REPLICATE TURN_R MOVE` | 27% |
-| 64 | 60 | 0.002 | exp-4 | 572 | 764 | 34 | 1.88 | 5.62 | 12 | 505 | 219890 | 14483 | — | `EAT REPLICATE TURN_R MOVE` | 54% |
-| 64 | 60 | 0.002 | exp-5 | 672 | 760 | 39 | 2.34 | 5.53 | 8 | 384 | 209075 | 9473 | — | `EAT IF_GT REPLICATE SENSE_ORG IF_NZ TURN_R MOVE` | 26% |
-| 64 | 60 | 0.01 | exp-1 | 645 | 832 | 83 | 2.00 | 6.96 | 10 | 340 | 176030 | 11149 | — | `EAT IF_NZ REPLICATE IF_Z TURN_R MOVE SENSE_AHEAD` | 59% |
-| 64 | 60 | 0.01 | exp-2 | 532 | 705 | 88 | 2.32 | 9.48 | 18 | 260 | 154405 | 8012 | — | `REPLICATE EAT SENSE_AHEAD TURN_R TURN_R IF_NZ TURN_R TURN_R MOVE IF_GT` | 57% |
-| 64 | 60 | 0.01 | exp-3 | 641 | 786 | 81 | 2.22 | 7.46 | 14 | 297 | 166923 | 14842 | — | `EAT SENSE_AHEAD IF_NZ REPLICATE TURN_L IF_NZ TURN_R MOVE` | 52% |
-| 64 | 60 | 0.01 | exp-4 | 527 | 784 | 92 | 2.62 | 8.10 | 13 | 326 | 153342 | 35413 | — | `EAT IF_NZ REPLICATE SENSE_AHEAD IF_Z TURN_R SENSE_HERE MOVE` | 34% |
-| 64 | 60 | 0.01 | exp-5 | 592 | 729 | 91 | 2.96 | 6.33 | 14 | 289 | 180894 | 16459 | — | `REPLICATE EAT SENSE_AHEAD IF_Z TURN_R MOVE` | 24% |
-| 64 | 60 | 0.05 | exp-1 | 387 | 614 | 267 | 5.35 | 11.40 | 17 | 260 | 88721 | 9504 | — | `EAT SENSE_HERE IF_NZ REPLICATE SENSE_AHEAD IF_NZ TURN_R TURN_L MOVE NOP` | 4% |
-| 64 | 60 | 0.05 | exp-2 | 0 | 663 | 0 | 0.00 | — | 0 | 0 | 24046 | 2117 | 9368 | `(none)` | 0% |
-| 64 | 60 | 0.05 | exp-3 | 381 | 646 | 249 | 5.08 | 11.69 | 20 | 214 | 86835 | 18294 | — | `EAT SENSE_HERE IF_GT EAT SENSE_HERE IF_GT REPLICATE SENSE_AHEAD IF_Z TURN_L MOVE` | 10% |
-| 64 | 60 | 0.05 | exp-4 | 464 | 674 | 257 | 4.97 | 8.48 | 15 | 232 | 98953 | 8815 | — | `EAT SENSE_AHEAD IF_Z TURN_R MOVE IF_GT REPLICATE` | 10% |
-| 64 | 60 | 0.05 | exp-5 | 364 | 623 | 260 | 5.35 | 9.81 | 21 | 209 | 99004 | 18554 | — | `SENSE_ORG IF_NZ REPLICATE EAT IF_NZ TURN_L MOVE` | 4% |
+| 64 | 60 | 0.002 | exp-1 | 672 | 899 | 38 | 2.13 | 5.12 | 8 | 418 | 222030 | 2257 | — | `REPLICATE EAT TURN_R MOVE` | 38% |
+| 64 | 60 | 0.002 | exp-2 | 655 | 793 | 39 | 2.25 | 5.16 | 8 | 408 | 218801 | 3259 | — | `EAT REPLICATE TURN_R MOVE` | 38% |
+| 64 | 60 | 0.002 | exp-3 | 692 | 787 | 26 | 0.98 | 6.09 | 10 | 295 | 195395 | 6712 | — | `EAT REPLICATE TURN_R SENSE_AHEAD IF_GT MOVE` | 79% |
+| 64 | 60 | 0.002 | exp-4 | 674 | 802 | 32 | 2.17 | 5.55 | 8 | 407 | 222216 | 3604 | — | `EAT REPLICATE TURN_R MOVE` | 32% |
+| 64 | 60 | 0.002 | exp-5 | 728 | 773 | 31 | 1.88 | 4.37 | 10 | 411 | 225232 | 6442 | — | `EAT REPLICATE TURN_R MOVE` | 36% |
+| 64 | 60 | 0.01 | exp-1 | 609 | 865 | 82 | 2.60 | 8.83 | 13 | 290 | 164696 | 10369 | — | `EAT SENSE_HERE IF_GT REPLICATE SENSE_AHEAD TURN_R IF_GT TURN_L MOVE` | 39% |
+| 64 | 60 | 0.01 | exp-2 | 604 | 828 | 97 | 3.33 | 6.54 | 16 | 320 | 181228 | 9129 | — | `EAT IF_NZ REPLICATE SENSE_ORG IF_NZ TURN_R MOVE` | 23% |
+| 64 | 60 | 0.01 | exp-3 | 475 | 763 | 106 | 3.31 | 9.99 | 18 | 357 | 146222 | 32686 | — | `REPLICATE TURN_L EAT SENSE_AHEAD IF_NZ MOVE TURN_L EAT SENSE_AHEAD IF_NZ MOVE` | 27% |
+| 64 | 60 | 0.01 | exp-4 | 627 | 753 | 71 | 1.33 | 8.09 | 15 | 332 | 192250 | 8675 | — | `TURN_L EAT IF_NZ REPLICATE IF_NZ TURN_R MOVE SENSE_AHEAD` | 79% |
+| 64 | 60 | 0.01 | exp-5 | 604 | 733 | 98 | 2.86 | 7.41 | 14 | 331 | 176280 | 25401 | — | `IF_NZ REPLICATE IF_Z TURN_R MOVE EAT SENSE_AHEAD` | 41% |
+| 64 | 60 | 0.05 | exp-1 | 418 | 596 | 243 | 5.08 | 7.73 | 14 | 278 | 95602 | 10467 | — | `EAT SENSE_AHEAD IF_GT REPLICATE IF_Z TURN_R MOVE` | 5% |
+| 64 | 60 | 0.05 | exp-2 | 414 | 596 | 276 | 5.33 | 9.97 | 18 | 201 | 95283 | 15111 | — | `MOVE REPLICATE EAT SENSE_AHEAD IF_NZ TURN_L TURN_R` | 4% |
+| 64 | 60 | 0.05 | exp-3 | 359 | 576 | 268 | 5.42 | 11.40 | 22 | 265 | 94676 | 15878 | — | `EAT SENSE_HERE IF_NZ EAT SENSE_HERE IF_NZ REPLICATE IF_Z SENSE_AHEAD IF_Z TURN_R MOVE` | 3% |
+| 64 | 60 | 0.05 | exp-4 | 408 | 575 | 230 | 4.88 | 8.16 | 18 | 231 | 90002 | 8253 | — | `REPLICATE EAT SENSE_AHEAD IF_Z TURN_R MOVE IF_NZ` | 10% |
+| 64 | 60 | 0.05 | exp-5 | 367 | 566 | 244 | 5.25 | 9.72 | 24 | 272 | 70065 | 13753 | — | `IF_Z TURN_L SENSE_ORG MOVE EAT IF_NZ REPLICATE SENSE_AHEAD` | 4% |
 | 64 | 150 | 0 | exp-1 | 1519 | 1848 | 1 | 0.00 | 6.00 | 6 | 87 | 403068 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
 | 64 | 150 | 0 | exp-2 | 1439 | 1854 | 1 | 0.00 | 6.00 | 6 | 129 | 386075 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
 | 64 | 150 | 0 | exp-3 | 1302 | 1679 | 1 | 0.00 | 6.00 | 6 | 217 | 351133 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
 | 64 | 150 | 0 | exp-4 | 1604 | 1952 | 1 | 0.00 | 6.00 | 6 | 84 | 418056 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
 | 64 | 150 | 0 | exp-5 | 1367 | 1736 | 1 | 0.00 | 6.00 | 6 | 199 | 352536 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
-| 64 | 150 | 0.002 | exp-1 | 1199 | 1954 | 80 | 2.78 | 6.92 | 12 | 520 | 314966 | 351013 | — | `EAT SENSE_ORG IF_GT REPLICATE IF_NZ ATTACK MOVE ATTACK SENSE_ORG` | 22% |
-| 64 | 150 | 0.002 | exp-2 | 1177 | 1762 | 78 | 2.93 | 7.15 | 13 | 449 | 289611 | 246194 | — | `EAT IF_GT REPLICATE SENSE_ORG IF_NZ TURN_R MOVE` | 19% |
-| 64 | 150 | 0.002 | exp-3 | 1161 | 1722 | 67 | 2.76 | 6.34 | 14 | 352 | 263006 | 166352 | — | `SENSE_AHEAD TURN_L IF_GT REPLICATE EAT IF_NZ TURN_R MOVE` | 20% |
-| 64 | 150 | 0.002 | exp-4 | 957 | 1910 | 81 | 2.37 | 7.94 | 13 | 796 | 300094 | 494915 | — | `EAT REPLICATE TURN_L EAT ATTACK MOVE ATTACK TURN_R` | 43% |
-| 64 | 150 | 0.002 | exp-5 | 1291 | 1807 | 87 | 2.74 | 6.44 | 14 | 544 | 280049 | 368691 | — | `EAT REPLICATE IF_Z TURN_R MOVE SENSE_AHEAD` | 45% |
-| 64 | 150 | 0.01 | exp-1 | 1007 | 1835 | 307 | 4.73 | 8.63 | 18 | 411 | 227981 | 277524 | — | `EAT IF_NZ REPLICATE SENSE_ORG IF_NZ TURN_L MOVE` | 10% |
-| 64 | 150 | 0.01 | exp-2 | 908 | 1821 | 213 | 4.24 | 11.04 | 23 | 249 | 177763 | 150936 | — | `EAT REPLICATE IF_NZ MOVE` | 9% |
-| 64 | 150 | 0.01 | exp-3 | 1080 | 1638 | 270 | 4.20 | 9.12 | 18 | 501 | 229399 | 248088 | — | `EAT SENSE_HERE IF_NZ EAT SENSE_HERE IF_NZ REPLICATE SENSE_ORG IF_NZ TURN_R MOVE` | 23% |
-| 64 | 150 | 0.01 | exp-4 | 1302 | 1886 | 237 | 4.13 | 6.46 | 15 | 449 | 237604 | 302982 | — | `EAT REPLICATE` | 14% |
-| 64 | 150 | 0.01 | exp-5 | 1275 | 1728 | 273 | 4.25 | 6.61 | 13 | 452 | 228744 | 341200 | — | `EAT IF_NZ REPLICATE SENSE_AHEAD IF_NZ TURN_L TURN_R MOVE` | 19% |
-| 64 | 150 | 0.05 | exp-1 | 1080 | 1582 | 735 | 6.28 | 8.82 | 19 | 296 | 176994 | 87312 | — | `IF_NZ REPLICATE EAT SENSE_AHEAD IF_Z TURN_L MOVE` | 4% |
-| 64 | 150 | 0.05 | exp-2 | 996 | 1436 | 618 | 6.00 | 7.14 | 22 | 269 | 187610 | 100936 | — | `EAT REPLICATE` | 5% |
-| 64 | 150 | 0.05 | exp-3 | 885 | 1464 | 569 | 5.93 | 9.79 | 22 | 129 | 136182 | 84880 | — | `IF_GT REPLICATE SENSE_AHEAD TURN_L IF_NZ TURN_R MOVE SENSE_SIGNAL EAT` | 8% |
-| 64 | 150 | 0.05 | exp-4 | 1196 | 1640 | 749 | 6.20 | 7.63 | 18 | 225 | 206174 | 121583 | — | `REPLICATE EAT` | 4% |
-| 64 | 150 | 0.05 | exp-5 | 836 | 1463 | 486 | 5.67 | 7.05 | 19 | 266 | 154893 | 105703 | — | `EAT REPLICATE` | 6% |
+| 64 | 150 | 0.002 | exp-1 | 1334 | 1824 | 73 | 2.30 | 6.13 | 10 | 523 | 321086 | 354679 | — | `EAT IF_Z REPLICATE IF_NZ TURN_R MOVE SENSE_ORG` | 43% |
+| 64 | 150 | 0.002 | exp-2 | 1285 | 1844 | 91 | 3.51 | 6.94 | 13 | 589 | 309436 | 294677 | — | `EAT REPLICATE TURN_R LIT 7 MOVE` | 8% |
+| 64 | 150 | 0.002 | exp-3 | 1172 | 1755 | 90 | 3.02 | 5.49 | 9 | 672 | 286988 | 362178 | — | `EAT IF_GT REPLICATE SENSE_ORG IF_NZ TURN_R MOVE` | 23% |
+| 64 | 150 | 0.002 | exp-4 | 1047 | 1917 | 76 | 2.26 | 9.28 | 12 | 534 | 232424 | 323950 | — | `EAT ATTACK EAT SENSE_HERE IF_GT REPLICATE SENSE_ORG IF_NZ TURN_L MOVE` | 52% |
+| 64 | 150 | 0.002 | exp-5 | 1179 | 1683 | 82 | 2.94 | 5.55 | 11 | 473 | 278339 | 360868 | — | `EAT IF_NZ REPLICATE SENSE_ORG IF_NZ TURN_R MOVE` | 21% |
+| 64 | 150 | 0.01 | exp-1 | 781 | 1869 | 201 | 3.67 | 11.75 | 19 | 627 | 228459 | 322174 | — | `EAT SENSE_ORG IF_NZ TURN_R SENSE_ORG IF_NZ REPLICATE IF_NZ ATTACK SENSE_HERE IF_Z MOVE` | 26% |
+| 64 | 150 | 0.01 | exp-2 | 1203 | 1832 | 255 | 4.47 | 6.36 | 15 | 413 | 248057 | 312380 | — | `EAT REPLICATE` | 11% |
+| 64 | 150 | 0.01 | exp-3 | 1165 | 1640 | 227 | 4.31 | 6.85 | 20 | 371 | 209073 | 300466 | — | `EAT REPLICATE` | 12% |
+| 64 | 150 | 0.01 | exp-4 | 1111 | 1819 | 313 | 4.88 | 8.78 | 18 | 514 | 220513 | 310683 | — | `EAT REPLICATE` | 5% |
+| 64 | 150 | 0.01 | exp-5 | 1207 | 1672 | 192 | 3.66 | 5.79 | 18 | 445 | 208424 | 329926 | — | `EAT REPLICATE` | 21% |
+| 64 | 150 | 0.05 | exp-1 | 904 | 1530 | 643 | 6.19 | 9.05 | 25 | 190 | 180463 | 125690 | — | `ATTACK IF_GT REPLICATE SENSE_ORG IF_NZ TURN_L SENSE_SIGNAL EAT MOVE` | 2% |
+| 64 | 150 | 0.05 | exp-2 | 704 | 1549 | 521 | 6.10 | 11.95 | 20 | 163 | 157272 | 94621 | — | `REPLICATE EAT SENSE_AHEAD IF_Z TURN_L MOVE` | 1% |
+| 64 | 150 | 0.05 | exp-3 | 1023 | 1345 | 659 | 6.10 | 7.84 | 18 | 138 | 165615 | 110492 | — | `EAT REPLICATE` | 6% |
+| 64 | 150 | 0.05 | exp-4 | 1001 | 1623 | 624 | 5.98 | 8.13 | 17 | 234 | 185913 | 99182 | — | `EAT REPLICATE` | 5% |
+| 64 | 150 | 0.05 | exp-5 | 1077 | 1401 | 695 | 6.19 | 7.47 | 21 | 272 | 172010 | 168769 | — | `EAT REPLICATE` | 5% |
 | 64 | 300 | 0 | exp-1 | 1985 | 2702 | 1 | 0.00 | 6.00 | 6 | 49 | 460820 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
 | 64 | 300 | 0 | exp-2 | 1922 | 2730 | 1 | 0.00 | 6.00 | 6 | 48 | 456045 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
 | 64 | 300 | 0 | exp-3 | 1766 | 2518 | 1 | 0.00 | 6.00 | 6 | 51 | 413719 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
 | 64 | 300 | 0 | exp-4 | 2027 | 2726 | 1 | 0.00 | 6.00 | 6 | 60 | 461175 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
 | 64 | 300 | 0 | exp-5 | 1831 | 2533 | 1 | 0.00 | 6.00 | 6 | 64 | 400590 | 0 | — | `EAT REPLICATE RAND IF_NZ TURN_R MOVE` | 100% |
-| 64 | 300 | 0.002 | exp-1 | 1875 | 2707 | 109 | 3.08 | 6.67 | 13 | 491 | 278788 | 791217 | — | `EAT IF_NZ REPLICATE SENSE_ORG IF_NZ TURN_R MOVE` | 19% |
-| 64 | 300 | 0.002 | exp-2 | 1647 | 2699 | 119 | 3.43 | 7.66 | 14 | 485 | 273849 | 689670 | — | `EAT IF_NZ REPLICATE SENSE_ORG IF_NZ TURN_R MOVE` | 13% |
-| 64 | 300 | 0.002 | exp-3 | 1571 | 2554 | 80 | 2.91 | 7.31 | 15 | 323 | 216954 | 593331 | — | `EAT IF_NZ REPLICATE SENSE_ORG IF_NZ ATTACK IF_NZ ATTACK SENSE_ORG MOVE` | 23% |
-| 64 | 300 | 0.002 | exp-4 | 1827 | 2702 | 127 | 3.35 | 6.97 | 15 | 505 | 299061 | 894171 | — | `EAT IF_NZ REPLICATE SENSE_ORG IF_NZ TURN_R MOVE EAT ATTACK` | 18% |
-| 64 | 300 | 0.002 | exp-5 | 1605 | 2509 | 103 | 2.82 | 7.74 | 15 | 460 | 278790 | 635786 | — | `EAT IF_NZ REPLICATE SENSE_ORG IF_NZ ATTACK SENSE_ORG IF_NZ ATTACK SENSE_ORG MOVE` | 22% |
-| 64 | 300 | 0.01 | exp-1 | 1699 | 2565 | 390 | 4.66 | 7.59 | 21 | 467 | 252182 | 686219 | — | `EAT REPLICATE` | 18% |
-| 64 | 300 | 0.01 | exp-2 | 1718 | 2651 | 443 | 4.98 | 7.81 | 19 | 456 | 268228 | 543028 | — | `EAT IF_GT REPLICATE SENSE_AHEAD TURN_L IF_NZ TURN_R SENSE_HERE MOVE` | 14% |
-| 64 | 300 | 0.01 | exp-3 | 1555 | 2404 | 368 | 4.86 | 8.44 | 19 | 367 | 223984 | 528476 | — | `EAT IF_NZ REPLICATE SENSE_ORG IF_NZ TURN_L SENSE_ORG IF_NZ ATTACK MOVE` | 9% |
-| 64 | 300 | 0.01 | exp-4 | 1499 | 2635 | 379 | 4.80 | 7.92 | 19 | 468 | 259908 | 799626 | — | `EAT REPLICATE` | 8% |
-| 64 | 300 | 0.01 | exp-5 | 1628 | 2369 | 391 | 4.69 | 7.12 | 16 | 452 | 248282 | 628368 | — | `IF_GT REPLICATE SENSE_ORG EAT IF_NZ TURN_R IF_GT SENSE_HERE MOVE` | 15% |
-| 64 | 300 | 0.05 | exp-1 | 1649 | 2105 | 1032 | 6.59 | 8.80 | 23 | 244 | 216610 | 278445 | — | `REPLICATE SENSE_AHEAD TURN_L IF_NZ TURN_R MOVE SENSE_SIGNAL EAT IF_NZ` | 5% |
-| 64 | 300 | 0.05 | exp-2 | 1544 | 2329 | 943 | 6.37 | 8.12 | 26 | 121 | 191178 | 231410 | — | `EAT SENSE_SIGNAL IF_NZ REPLICATE SENSE_ORG IF_NZ TURN_R MOVE` | 5% |
-| 64 | 300 | 0.05 | exp-3 | 1468 | 2145 | 986 | 6.60 | 9.39 | 27 | 154 | 183860 | 217600 | — | `EAT SENSE_SIGNAL IF_GT REPLICATE SENSE_ORG IF_NZ TURN_L MOVE` | 4% |
-| 64 | 300 | 0.05 | exp-4 | 1441 | 2292 | 881 | 6.28 | 8.32 | 28 | 226 | 184395 | 268362 | — | `EAT REPLICATE` | 8% |
-| 64 | 300 | 0.05 | exp-5 | 1461 | 2172 | 1019 | 6.68 | 9.95 | 24 | 238 | 199169 | 220717 | — | `EAT REPLICATE` | 2% |
+| 64 | 300 | 0.002 | exp-1 | 1758 | 2714 | 114 | 3.24 | 7.39 | 17 | 447 | 301353 | 725666 | — | `EAT IF_GT REPLICATE SENSE_ORG IF_NZ ATTACK SENSE_ORG IF_NZ ATTACK MOVE` | 20% |
+| 64 | 300 | 0.002 | exp-2 | 1663 | 2721 | 106 | 3.56 | 5.94 | 13 | 433 | 281914 | 582672 | — | `EAT IF_GT REPLICATE SENSE_ORG IF_NZ TURN_R MOVE` | 9% |
+| 64 | 300 | 0.002 | exp-3 | 1647 | 2557 | 97 | 2.92 | 5.82 | 14 | 489 | 306898 | 560492 | — | `EAT REPLICATE RAND IF_NZ TURN_R` | 17% |
+| 64 | 300 | 0.002 | exp-4 | 1863 | 2670 | 99 | 3.37 | 5.89 | 14 | 526 | 297355 | 899974 | — | `EAT IF_NZ REPLICATE SENSE_ORG IF_NZ TURN_R MOVE` | 17% |
+| 64 | 300 | 0.002 | exp-5 | 1603 | 2497 | 114 | 3.54 | 7.39 | 14 | 404 | 296063 | 535771 | — | `EAT IF_NZ REPLICATE SENSE_ORG IF_NZ ATTACK SENSE_ORG SENSE_ORG IF_NZ ATTACK SENSE_ORG MOVE` | 11% |
+| 64 | 300 | 0.01 | exp-1 | 1854 | 2655 | 397 | 4.75 | 7.20 | 17 | 508 | 262627 | 773654 | — | `SENSE_ORG EAT IF_GT REPLICATE IF_NZ TURN_L MOVE` | 13% |
+| 64 | 300 | 0.01 | exp-2 | 1241 | 2666 | 329 | 4.37 | 8.42 | 17 | 490 | 245034 | 726947 | — | `EAT SENSE_ORG IF_GT REPLICATE IF_Z MOVE ATTACK SWAP` | 29% |
+| 64 | 300 | 0.01 | exp-3 | 1542 | 2459 | 376 | 4.73 | 8.33 | 20 | 412 | 229320 | 507557 | — | `EAT IF_NZ REPLICATE SENSE_ORG IF_NZ TURN_R MOVE` | 10% |
+| 64 | 300 | 0.01 | exp-4 | 1719 | 2666 | 398 | 4.76 | 7.33 | 18 | 362 | 223797 | 755508 | — | `EAT REPLICATE` | 14% |
+| 64 | 300 | 0.01 | exp-5 | 1487 | 2371 | 323 | 4.45 | 6.71 | 20 | 494 | 239999 | 581057 | — | `EAT SENSE_ORG IF_NZ REPLICATE IF_Z MOVE ATTACK` | 19% |
+| 64 | 300 | 0.05 | exp-1 | 1597 | 2154 | 1163 | 6.83 | 9.31 | 28 | 341 | 206112 | 453427 | — | `EAT MOVE SENSE_ORG IF_NZ REPLICATE IF_GT TURN_L` | 3% |
+| 64 | 300 | 0.05 | exp-2 | 1610 | 2334 | 1054 | 6.63 | 8.59 | 25 | 222 | 195802 | 267700 | — | `MOVE SENSE_SIGNAL IF_GT REPLICATE SENSE_ORG EAT IF_NZ TURN_R` | 3% |
+| 64 | 300 | 0.05 | exp-3 | 1444 | 2186 | 983 | 6.59 | 8.96 | 28 | 132 | 181609 | 182472 | — | `EAT IF_GT REPLICATE SENSE_ORG IF_NZ TURN_L MOVE SENSE_SIGNAL` | 5% |
+| 64 | 300 | 0.05 | exp-4 | 1554 | 2348 | 996 | 6.55 | 8.77 | 24 | 252 | 208764 | 327246 | — | `EAT REPLICATE` | 2% |
+| 64 | 300 | 0.05 | exp-5 | 1404 | 2159 | 994 | 6.67 | 9.63 | 24 | 150 | 169531 | 248985 | — | `IF_GT REPLICATE SENSE_ORG EAT IF_GT TURN_R MOVE SENSE_SIGNAL` | 3% |
