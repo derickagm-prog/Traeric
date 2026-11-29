@@ -1,0 +1,49 @@
+{
+ "name": "unnamed",
+ "network": "heft_l1",
+ "seed": 1000,
+ "step_length": 0.5,
+ "duration_s": 1200.0,
+ "cooldown_s": 900.0,
+ "demand": {
+  "rate_veh_s": 2.0,
+  "arrival": "poisson",
+  "time_profile": "flat",
+  "custom_profile": null,
+  "start_hour": 7.0,
+  "origin_weights": {},
+  "destination_weights": {},
+  "direction_multipliers": {},
+  "boundary_weight": 4.0,
+  "distance_decay_km": 25.0,
+  "min_trip_km": 2.0
+ },
+ "class_mix": null,
+ "profile_mix": null,
+ "adoption": 0.1,
+ "acceptance": 1.0,
+ "policy": "P4",
+ "policy_params": {
+  "use_sh": true,
+  "use_ep": true,
+  "use_mc": false,
+  "use_gap": true,
+  "sh_trigger_ratio": 0.6360280182845313,
+  "sh_horizon_km": 1.6922566147006044,
+  "sh_margin_mps": 2.995473882921789,
+  "ep_window_km": 1.6059636691556167,
+  "ep_min_km": 0.3574516602875589,
+  "mc_upstream_km": 0.49662596302267514,
+  "mc_queue_trigger": 3,
+  "gap_density_trigger": 35.621255758076735,
+  "gap_tau": 2.049276257451101
+ },
+ "control_interval_s": 2.0,
+ "incidents": [],
+ "comms": {
+  "latency_s": 0.0,
+  "loss_prob": 0.0,
+  "gps_error_m": 0.0
+ },
+ "sumo_seed": null
+}

@@ -22,9 +22,12 @@ Updated by ATLAS at the end of every work block. Latest first.
   for emergency braking, P2 null; 4 veh/s — all null, noise floor ±3.5 %.
 * Tests: 24 passing.
 
-### In progress
-* bench_l1_peak (calibrated peak, P1/P3 @ 10/25 %), bench_l1_r2_test (test-split confirmation of P3),
-  Learning Lab run `lab1_l1_r2_a10` (queued).
+* Completed: bench_l1_peak (P1/P3 @10 % beyond noise, preliminary; P1 vetoed @25 %), bench_l1_r2_test
+  (P3 **not replicated** on held-out seeds), Learning Lab `lab1_l1_r2_a10` (**no policy selected**: C1 binds).
+* First results report: `reports/FIRST_RESULTS.md`.
+
+### Open decisions (need owner input)
+* SENTINEL constraint C1 formulation (relative vs per-veh-km + CI) — see EXPERIMENT_LOG lesson 6.
 
 ### Next
 * Power analysis → replications per scenario; OD-structure calibration (IPF to all FDOT segments);

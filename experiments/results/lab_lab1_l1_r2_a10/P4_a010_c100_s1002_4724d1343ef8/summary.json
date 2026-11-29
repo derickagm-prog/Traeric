@@ -1,0 +1,87 @@
+{
+ "experiment": "unnamed",
+ "label": "P4",
+ "policy": "P4",
+ "seed": 1002,
+ "sumo_seed": null,
+ "network": "heft_l1",
+ "adoption": 0.1,
+ "acceptance": 1.0,
+ "engine_version": 2,
+ "demand_hash": "915cc710b314",
+ "config_hash": "4724d1343ef8",
+ "end_t": 2033.0,
+ "provenance": {
+  "geometry": "real (OSM)",
+  "demand": "synthetic",
+  "behaviour": "synthetic",
+  "metrics": "simulated (SUMO)"
+ },
+ "trips": {
+  "requested": 2313,
+  "arrived": 2313,
+  "en_route": 0,
+  "not_inserted": 0,
+  "completion_rate": 1.0
+ },
+ "total_system_time_h": 295.06485555555554,
+ "total_person_hours": 387.5641788888889,
+ "mean_system_time_s": 459.2449113705145,
+ "mean_travel_time_arrived_s": 458.96735840899265,
+ "p95_system_time_s": 706.106,
+ "mean_insertion_wait_s": 0.27755296152183234,
+ "mean_time_loss_arrived_s": 40.07766536964981,
+ "co2_kg": 6576.876258889999,
+ "fuel_kg": 2123.99034975,
+ "lane_changes": 16671,
+ "hard_brakes": 7557,
+ "emergency_brakes": 31,
+ "collisions": 0,
+ "teleports": 0,
+ "max_pending": 2,
+ "mean_pending": 0.034923757993113626,
+ "max_active": 925,
+ "congested_km_h": 0.07083333333333333,
+ "mean_speed_mps": 24.15073868137555,
+ "speed_std_mean": 3.8477801280630852,
+ "by_profile": {
+  "aggressive": 440.83,
+  "commercial": 463.42,
+  "distracted": 468.02,
+  "impatient": 422.42,
+  "normal": 454.81,
+  "prudent": 497.76
+ },
+ "by_direction": {
+  "NB": 435.31,
+  "SB": 493.71
+ },
+ "connected_mean_system_time_s": 468.46502439024385,
+ "unconnected_mean_system_time_s": 458.34826850094873,
+ "audit": {
+  "filter_rejections": {
+   "rate_limited": 35,
+   "lane_change_too_frequent": 62,
+   "too_close_to_junction": 14
+  },
+  "counters": {
+   "recs_issued": 346,
+   "recs_accepted": 269,
+   "recs_rejected_safety": 111,
+   "recs_proposed": 457,
+   "recs_executed": 243,
+   "recs_maintained": 1987,
+   "recs_ignored": 77,
+   "recs_cancelled": 26,
+   "recs_cancelled_context_changed": 16,
+   "recs_cancelled_too_close_to_junction": 10
+  }
+ },
+ "wall_time_s": 41.1,
+ "run_id": "P4_a010_c100_s1002_4724d1343ef8",
+ "group": "lab_lab1_l1_r2_a10",
+ "sentinel": {
+  "status": "ok",
+  "issues": []
+ }
+}

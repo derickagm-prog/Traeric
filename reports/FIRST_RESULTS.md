@@ -37,6 +37,13 @@
   instrucciones, mejor sincronizadas**, no más.
 * La variabilidad caótica de SUMO bajo congestión (placebo ≈ ±1…3,5 %) es del mismo orden que los efectos buscados.
 
+### Learning Lab (primer ciclo autónomo)
+12 ensayos de optimización bayesiana con restricciones (L1, 2 veh/s, 10 % de adopción): **11 rechazados por
+SENTINEL** (frenado de emergencia +39…+101 %), incluidos los parámetros P4 diseñados a mano; el único candidato
+factible en entrenamiento **falló en validación** (+33 % frenado de emergencia; efecto −0,31 % no significativo).
+**No se seleccionó ninguna política P5.** El modo de fallo dominante de las recomendaciones simuladas es el aumento
+de frenadas de emergencia — es la prioridad de investigación siguiente.
+
 ## 4. Qué NO se puede afirmar
 * Que FLOW mejore el tráfico real. No hay validación con datos de campo ni pruebas en vía pública.
 * Que alguna estrategia esté validada: la única candidata llevada al conjunto de test (P3 a 2 veh/s) **no se replicó**.

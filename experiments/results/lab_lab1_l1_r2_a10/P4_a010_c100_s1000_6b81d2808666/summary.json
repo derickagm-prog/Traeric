@@ -1,0 +1,86 @@
+{
+ "experiment": "unnamed",
+ "label": "P4",
+ "policy": "P4",
+ "seed": 1000,
+ "sumo_seed": null,
+ "network": "heft_l1",
+ "adoption": 0.1,
+ "acceptance": 1.0,
+ "engine_version": 2,
+ "demand_hash": "c798dbd03dc6",
+ "config_hash": "6b81d2808666",
+ "end_t": 1888.0,
+ "provenance": {
+  "geometry": "real (OSM)",
+  "demand": "synthetic",
+  "behaviour": "synthetic",
+  "metrics": "simulated (SUMO)"
+ },
+ "trips": {
+  "requested": 2413,
+  "arrived": 2413,
+  "en_route": 0,
+  "not_inserted": 0,
+  "completion_rate": 1.0
+ },
+ "total_system_time_h": 305.7494,
+ "total_person_hours": 402.44054666666665,
+ "mean_system_time_s": 456.15326978864476,
+ "mean_travel_time_arrived_s": 455.7936179030253,
+ "p95_system_time_s": 692.374,
+ "mean_insertion_wait_s": 0.35965188561956074,
+ "mean_time_loss_arrived_s": 38.95368835474513,
+ "co2_kg": 6764.132146370001,
+ "fuel_kg": 2184.6559636499996,
+ "lane_changes": 16849,
+ "hard_brakes": 7131,
+ "emergency_brakes": 29,
+ "collisions": 0,
+ "teleports": 0,
+ "max_pending": 4,
+ "mean_pending": 0.15121822033898305,
+ "max_active": 959,
+ "congested_km_h": 0.019166666666666665,
+ "mean_speed_mps": 24.663057197016165,
+ "speed_std_mean": 4.139533839655135,
+ "by_profile": {
+  "aggressive": 405.52,
+  "commercial": 499.47,
+  "distracted": 479.32,
+  "impatient": 437.8,
+  "normal": 451.78,
+  "prudent": 468.02
+ },
+ "by_direction": {
+  "NB": 433.84,
+  "SB": 486.16
+ },
+ "connected_mean_system_time_s": 458.30650862068967,
+ "unconnected_mean_system_time_s": 455.92422283356257,
+ "audit": {
+  "filter_rejections": {
+   "too_close_to_junction": 4,
+   "below_minimum_speed": 1
+  },
+  "counters": {
+   "recs_issued": 102,
+   "recs_accepted": 84,
+   "recs_rejected_safety": 5,
+   "recs_proposed": 107,
+   "recs_maintained": 224,
+   "recs_executed": 82,
+   "recs_ignored": 18,
+   "recs_cancelled": 2,
+   "recs_cancelled_too_close_to_junction": 1,
+   "recs_cancelled_context_changed": 1
+  }
+ },
+ "wall_time_s": 47.91,
+ "run_id": "P4_a010_c100_s1000_6b81d2808666",
+ "group": "lab_lab1_l1_r2_a10",
+ "sentinel": {
+  "status": "ok",
+  "issues": []
+ }
+}

@@ -1,0 +1,1288 @@
+{
+ "run": "lab1_l1_r2_a10",
+ "kind": "bayesian_optimisation (optuna TPE, constrained)",
+ "trials": [
+  {
+   "trial": 0,
+   "params": {
+    "use_sh": true,
+    "use_ep": true,
+    "use_mc": true,
+    "use_gap": true,
+    "sh_trigger_ratio": 0.65,
+    "sh_horizon_km": 2.0,
+    "sh_margin_mps": 3.0,
+    "ep_window_km": 2.5,
+    "ep_min_km": 0.35,
+    "mc_upstream_km": 0.8,
+    "mc_queue_trigger": 2,
+    "gap_density_trigger": 28.0,
+    "gap_tau": 1.6
+   },
+   "value": 0.00311913869521835,
+   "feasible": false,
+   "violations": [
+    "C1 emergency braking violated (+1.010)",
+    "C2 collisions violated (+1.000)"
+   ],
+   "effects": {
+    "total_person_hours": {
+     "rel": 0.00311913869521835,
+     "ci": [
+      -0.005617632424782326,
+      0.0169376803832362
+     ]
+    },
+    "mean_system_time_s": {
+     "rel": 0.0032699872062217166,
+     "ci": [
+      -0.005482225722656143,
+      0.01708419514724222
+     ]
+    },
+    "emergency_brakes": {
+     "rel": 1.0600198412698412,
+     "ci": [
+      0.10714285714285714,
+      2.4166666666666665
+     ]
+    },
+    "mean_insertion_wait_s": {
+     "rel": 0.027743706040231682,
+     "ci": [
+      -0.006339456778992308,
+      0.09035307200444805
+     ]
+    },
+    "trips.arrived": {
+     "rel": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "hard_brakes": {
+     "rel": 0.021246538309854374,
+     "ci": [
+      -0.04869374914512379,
+      0.10487302676733012
+     ]
+    },
+    "lane_changes": {
+     "rel": 0.03076145350514573,
+     "ci": [
+      0.016947008979385354,
+      0.0448096046568033
+     ]
+    }
+   }
+  },
+  {
+   "trial": 1,
+   "params": {
+    "use_sh": false,
+    "use_ep": false,
+    "use_mc": true,
+    "use_gap": true,
+    "sh_trigger_ratio": 0.5573755920407485,
+    "sh_horizon_km": 2.149682752229012,
+    "sh_margin_mps": 4.396149980604703,
+    "ep_window_km": 3.411217108313126,
+    "ep_min_km": 0.35237645325941536,
+    "mc_upstream_km": 0.35934271221531455,
+    "mc_queue_trigger": 2,
+    "gap_density_trigger": 38.0110576098315,
+    "gap_tau": 1.492046818221924
+   },
+   "value": -0.002762940601981305,
+   "feasible": false,
+   "violations": [
+    "C1 emergency braking violated (+0.425)"
+   ],
+   "effects": {
+    "total_person_hours": {
+     "rel": -0.002762940601981305,
+     "ci": [
+      -0.0042507184638938475,
+      -0.00134655598036565
+     ]
+    },
+    "mean_system_time_s": {
+     "rel": -0.0026324198469308813,
+     "ci": [
+      -0.004110012029077159,
+      -0.0011902069997682249
+     ]
+    },
+    "emergency_brakes": {
+     "rel": 0.47519841269841273,
+     "ci": [
+      -0.42857142857142855,
+      1.4166666666666667
+     ]
+    },
+    "mean_insertion_wait_s": {
+     "rel": 0.03475403354703499,
+     "ci": [
+      0.002113152259664163,
+      0.09667146864811584
+     ]
+    },
+    "trips.arrived": {
+     "rel": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "hard_brakes": {
+     "rel": 0.0010560505956685878,
+     "ci": [
+      -0.02352619340719464,
+      0.04783367257923815
+     ]
+    },
+    "lane_changes": {
+     "rel": 0.029759653465722513,
+     "ci": [
+      0.017452889844441634,
+      0.05017921146953405
+     ]
+    }
+   }
+  },
+  {
+   "trial": 2,
+   "params": {
+    "use_sh": false,
+    "use_ep": false,
+    "use_mc": true,
+    "use_gap": false,
+    "sh_trigger_ratio": 0.5032677783037001,
+    "sh_horizon_km": 2.2132139678191676,
+    "sh_margin_mps": 4.752049295510174,
+    "ep_window_km": 3.0070397226517414,
+    "ep_min_km": 0.3871011438979923,
+    "mc_upstream_km": 0.4843641812680155,
+    "mc_queue_trigger": 3,
+    "gap_density_trigger": 26.1924631664713,
+    "gap_tau": 1.7296610393664298
+   },
+   "value": -0.0029344574941965428,
+   "feasible": false,
+   "violations": [
+    "C1 emergency braking violated (+0.627)"
+   ],
+   "effects": {
+    "total_person_hours": {
+     "rel": -0.0029344574941965428,
+     "ci": [
+      -0.0060860568766830285,
+      -0.001105737219200361
+     ]
+    },
+    "mean_system_time_s": {
+     "rel": -0.0028685379372719037,
+     "ci": [
+      -0.006015390877580164,
+      -0.0011000722894291986
+     ]
+    },
+    "emergency_brakes": {
+     "rel": 0.6765873015873015,
+     "ci": [
+      0.125,
+      1.3333333333333333
+     ]
+    },
+    "mean_insertion_wait_s": {
+     "rel": 0.02446500090585702,
+     "ci": [
+      -0.018313986250422565,
+      0.08466651502514722
+     ]
+    },
+    "trips.arrived": {
+     "rel": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "hard_brakes": {
+     "rel": -0.018777420974914683,
+     "ci": [
+      -0.06114074681986048,
+      0.01235824367548706
+     ]
+    },
+    "lane_changes": {
+     "rel": 0.02095500699256295,
+     "ci": [
+      0.014491874848411352,
+      0.02927785506513216
+     ]
+    }
+   }
+  },
+  {
+   "trial": 3,
+   "params": {
+    "use_sh": false,
+    "use_ep": true,
+    "use_mc": true,
+    "use_gap": true,
+    "sh_trigger_ratio": 0.7129597851119033,
+    "sh_horizon_km": 1.7999479240676952,
+    "sh_margin_mps": 3.295464889457157,
+    "ep_window_km": 3.1579723675271247,
+    "ep_min_km": 0.36519673164553385,
+    "mc_upstream_km": 1.1157809422479048,
+    "mc_queue_trigger": 1,
+    "gap_density_trigger": 34.30461520409182,
+    "gap_tau": 1.6801366392788264
+   },
+   "value": 0.00025821907845894384,
+   "feasible": false,
+   "violations": [
+    "C1 emergency braking violated (+0.387)"
+   ],
+   "effects": {
+    "total_person_hours": {
+     "rel": 0.00025821907845894384,
+     "ci": [
+      -0.005183962161416208,
+      0.006981364458499101
+     ]
+    },
+    "mean_system_time_s": {
+     "rel": 0.0003061243645679495,
+     "ci": [
+      -0.005171133798335408,
+      0.006943413441310224
+     ]
+    },
+    "emergency_brakes": {
+     "rel": 0.4365079365079365,
+     "ci": [
+      -0.25,
+      1.6666666666666667
+     ]
+    },
+    "mean_insertion_wait_s": {
+     "rel": 0.005304361599833908,
+     "ci": [
+      -0.010565761298320634,
+      0.020218869259736663
+     ]
+    },
+    "trips.arrived": {
+     "rel": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "hard_brakes": {
+     "rel": 0.014698944908793999,
+     "ci": [
+      -0.0458213650663384,
+      0.046815934864786274
+     ]
+    },
+    "lane_changes": {
+     "rel": 0.033509688861212646,
+     "ci": [
+      0.012730194042763564,
+      0.058331312151346106
+     ]
+    }
+   }
+  },
+  {
+   "trial": 4,
+   "params": {
+    "use_sh": false,
+    "use_ep": true,
+    "use_mc": false,
+    "use_gap": true,
+    "sh_trigger_ratio": 0.7284641854067875,
+    "sh_horizon_km": 3.3797644721079,
+    "sh_margin_mps": 4.414569271877088,
+    "ep_window_km": 1.1593860720188727,
+    "ep_min_km": 0.32354107394551884,
+    "mc_upstream_km": 0.8333352185910357,
+    "mc_queue_trigger": 2,
+    "gap_density_trigger": 39.22936198979479,
+    "gap_tau": 2.1505434014135147
+   },
+   "value": -0.0017273994955230906,
+   "feasible": false,
+   "violations": [
+    "C1 emergency braking violated (+0.560)",
+    "C2 collisions violated (+1.000)"
+   ],
+   "effects": {
+    "total_person_hours": {
+     "rel": -0.0017273994955230906,
+     "ci": [
+      -0.0032254699021178183,
+      -0.0002929943597827053
+     ]
+    },
+    "mean_system_time_s": {
+     "rel": -0.0016528053988527486,
+     "ci": [
+      -0.0030881910660877144,
+      -0.00026406521859807385
+     ]
+    },
+    "emergency_brakes": {
+     "rel": 0.6101190476190476,
+     "ci": [
+      -0.5625,
+      2.25
+     ]
+    },
+    "mean_insertion_wait_s": {
+     "rel": 0.018211319140104033,
+     "ci": [
+      0.0007824971047607118,
+      0.05244269214244194
+     ]
+    },
+    "trips.arrived": {
+     "rel": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "hard_brakes": {
+     "rel": 0.014620872485745227,
+     "ci": [
+      -0.0006863417982155114,
+      0.04318115731317244
+     ]
+    },
+    "lane_changes": {
+     "rel": 0.031404991643715595,
+     "ci": [
+      0.013885520252243511,
+      0.04801631442343344
+     ]
+    }
+   }
+  },
+  {
+   "trial": 5,
+   "params": {
+    "use_sh": true,
+    "use_ep": true,
+    "use_mc": false,
+    "use_gap": true,
+    "sh_trigger_ratio": 0.5047504475189803,
+    "sh_horizon_km": 1.7275486302017677,
+    "sh_margin_mps": 2.622130848362215,
+    "ep_window_km": 1.9012567129541194,
+    "ep_min_km": 0.266200560186315,
+    "mc_upstream_km": 0.6734115953159268,
+    "mc_queue_trigger": 3,
+    "gap_density_trigger": 35.04780826790838,
+    "gap_tau": 2.016751630704294
+   },
+   "value": -0.0024684401734217294,
+   "feasible": true,
+   "violations": [],
+   "effects": {
+    "total_person_hours": {
+     "rel": -0.0024684401734217294,
+     "ci": [
+      -0.0035791045860781774,
+      -0.0006375927796963875
+     ]
+    },
+    "mean_system_time_s": {
+     "rel": -0.0024167667348303085,
+     "ci": [
+      -0.0035148178907649483,
+      -0.0004941655268330524
+     ]
+    },
+    "emergency_brakes": {
+     "rel": 0.019345238095238096,
+     "ci": [
+      -0.03571428571428571,
+      0.09375
+     ]
+    },
+    "mean_insertion_wait_s": {
+     "rel": 0.0013374888909867442,
+     "ci": [
+      -0.01479206581764896,
+      0.019587029595369905
+     ]
+    },
+    "trips.arrived": {
+     "rel": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "hard_brakes": {
+     "rel": -0.015595975904352195,
+     "ci": [
+      -0.03953328757721345,
+      0.027624309392265192
+     ]
+    },
+    "lane_changes": {
+     "rel": 0.007958871160252666,
+     "ci": [
+      -0.002402934109017326,
+      0.02498180936211496
+     ]
+    }
+   }
+  },
+  {
+   "trial": 6,
+   "params": {
+    "use_sh": true,
+    "use_ep": false,
+    "use_mc": false,
+    "use_gap": true,
+    "sh_trigger_ratio": 0.8002686899480334,
+    "sh_horizon_km": 1.5467202956180626,
+    "sh_margin_mps": 3.378822497121221,
+    "ep_window_km": 3.3902828707957067,
+    "ep_min_km": 0.48689689291009197,
+    "mc_upstream_km": 0.4324328147475237,
+    "mc_queue_trigger": 4,
+    "gap_density_trigger": 19.52354554021638,
+    "gap_tau": 1.621363565517591
+   },
+   "value": -0.0025077710556233763,
+   "feasible": false,
+   "violations": [
+    "C1 emergency braking violated (+0.794)"
+   ],
+   "effects": {
+    "total_person_hours": {
+     "rel": -0.0025077710556233763,
+     "ci": [
+      -0.005244133054221872,
+      -0.00019842417570478305
+     ]
+    },
+    "mean_system_time_s": {
+     "rel": -0.0024236082053126252,
+     "ci": [
+      -0.005129938977306643,
+      -0.00013456403210891936
+     ]
+    },
+    "emergency_brakes": {
+     "rel": 0.84375,
+     "ci": [
+      -0.46875,
+      2.5
+     ]
+    },
+    "mean_insertion_wait_s": {
+     "rel": 0.014959107319364914,
+     "ci": [
+      -0.004226304519328326,
+      0.04675613516314093
+     ]
+    },
+    "trips.arrived": {
+     "rel": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "hard_brakes": {
+     "rel": -0.007425042285821105,
+     "ci": [
+      -0.05361783613732732,
+      0.015785861358956762
+     ]
+    },
+    "lane_changes": {
+     "rel": 0.0143522956407854,
+     "ci": [
+      -0.0011382319463766283,
+      0.04462769827795295
+     ]
+    }
+   }
+  },
+  {
+   "trial": 7,
+   "params": {
+    "use_sh": true,
+    "use_ep": false,
+    "use_mc": true,
+    "use_gap": false,
+    "sh_trigger_ratio": 0.6352544872152589,
+    "sh_horizon_km": 0.9498486584043513,
+    "sh_margin_mps": 3.707210660476098,
+    "ep_window_km": 2.8233122543316016,
+    "ep_min_km": 0.5313812779984501,
+    "mc_upstream_km": 1.1476283413723036,
+    "mc_queue_trigger": 1,
+    "gap_density_trigger": 23.069474837024828,
+    "gap_tau": 1.893242557363505
+   },
+   "value": -0.0012423694276866234,
+   "feasible": false,
+   "violations": [
+    "C1 emergency braking violated (+0.618)",
+    "C2 collisions violated (+1.000)"
+   ],
+   "effects": {
+    "total_person_hours": {
+     "rel": -0.0012423694276866234,
+     "ci": [
+      -0.004871462881105343,
+      0.0009200475116503563
+     ]
+    },
+    "mean_system_time_s": {
+     "rel": -0.0011634807085098271,
+     "ci": [
+      -0.00475208303269801,
+      0.0010930960588705092
+     ]
+    },
+    "emergency_brakes": {
+     "rel": 0.6676587301587302,
+     "ci": [
+      -0.1875,
+      2.0833333333333335
+     ]
+    },
+    "mean_insertion_wait_s": {
+     "rel": 0.015214775841182982,
+     "ci": [
+      -0.011974529471430078,
+      0.05370637147117546
+     ]
+    },
+    "trips.arrived": {
+     "rel": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "hard_brakes": {
+     "rel": 0.007394538613551165,
+     "ci": [
+      -0.039939816714539736,
+      0.06528060482698458
+     ]
+    },
+    "lane_changes": {
+     "rel": 0.019748460850662522,
+     "ci": [
+      0.01715983507154984,
+      0.021816112305552044
+     ]
+    }
+   }
+  },
+  {
+   "trial": 8,
+   "params": {
+    "use_sh": true,
+    "use_ep": true,
+    "use_mc": false,
+    "use_gap": true,
+    "sh_trigger_ratio": 0.48645787804447316,
+    "sh_horizon_km": 1.2307357747796677,
+    "sh_margin_mps": 1.0281322806468751,
+    "ep_window_km": 3.967489706520284,
+    "ep_min_km": 0.35666991338418136,
+    "mc_upstream_km": 0.33523200567081696,
+    "mc_queue_trigger": 4,
+    "gap_density_trigger": 34.81233890019362,
+    "gap_tau": 1.9375458843458482
+   },
+   "value": -0.003321080562888983,
+   "feasible": false,
+   "violations": [
+    "C1 emergency braking violated (+0.939)"
+   ],
+   "effects": {
+    "total_person_hours": {
+     "rel": -0.003321080562888983,
+     "ci": [
+      -0.004614844298127598,
+      -0.0020763431515892616
+     ]
+    },
+    "mean_system_time_s": {
+     "rel": -0.0032207510329137616,
+     "ci": [
+      -0.004486447462615916,
+      -0.0019331296165848403
+     ]
+    },
+    "emergency_brakes": {
+     "rel": 0.9890873015873017,
+     "ci": [
+      -0.4375,
+      3.5833333333333335
+     ]
+    },
+    "mean_insertion_wait_s": {
+     "rel": 0.011169925531837032,
+     "ci": [
+      -0.005635072692437587,
+      0.03601486086890584
+     ]
+    },
+    "trips.arrived": {
+     "rel": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "hard_brakes": {
+     "rel": -0.035503292435935155,
+     "ci": [
+      -0.050240219629375436,
+      -0.023989531840651352
+     ]
+    },
+    "lane_changes": {
+     "rel": 0.022588925078587282,
+     "ci": [
+      0.014354369545971924,
+      0.03122726170264371
+     ]
+    }
+   }
+  },
+  {
+   "trial": 9,
+   "params": {
+    "use_sh": true,
+    "use_ep": true,
+    "use_mc": false,
+    "use_gap": true,
+    "sh_trigger_ratio": 0.7260512502127652,
+    "sh_horizon_km": 2.932719402013854,
+    "sh_margin_mps": 2.969579219357957,
+    "ep_window_km": 2.7989681793483205,
+    "ep_min_km": 0.23167483210270118,
+    "mc_upstream_km": 0.7067166656585644,
+    "mc_queue_trigger": 2,
+    "gap_density_trigger": 26.369417349228165,
+    "gap_tau": 2.0974970030225824
+   },
+   "value": 0.0005332084682976154,
+   "feasible": false,
+   "violations": [
+    "C1 emergency braking violated (+0.698)"
+   ],
+   "effects": {
+    "total_person_hours": {
+     "rel": 0.0005332084682976154,
+     "ci": [
+      -0.0024530941631964957,
+      0.006019144248134771
+     ]
+    },
+    "mean_system_time_s": {
+     "rel": 0.0005657593075432069,
+     "ci": [
+      -0.002389077916869851,
+      0.005942944813012389
+     ]
+    },
+    "emergency_brakes": {
+     "rel": 0.7475198412698414,
+     "ci": [
+      0.10714285714285714,
+      1.9166666666666667
+     ]
+    },
+    "mean_insertion_wait_s": {
+     "rel": 0.005732017029245847,
+     "ci": [
+      -0.019722754423532007,
+      0.032223822882705276
+     ]
+    },
+    "trips.arrived": {
+     "rel": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "hard_brakes": {
+     "rel": 0.016050171860671137,
+     "ci": [
+      -0.011667810569663692,
+      0.03364792778005745
+     ]
+    },
+    "lane_changes": {
+     "rel": 0.02021215555625735,
+     "ci": [
+      0.0073368906136308506,
+      0.030218761586948462
+     ]
+    }
+   }
+  },
+  {
+   "trial": 10,
+   "params": {
+    "use_sh": true,
+    "use_ep": true,
+    "use_mc": false,
+    "use_gap": true,
+    "sh_trigger_ratio": 0.4558211615261094,
+    "sh_horizon_km": 1.84107466563703,
+    "sh_margin_mps": 1.3145572234592928,
+    "ep_window_km": 1.721896154333908,
+    "ep_min_km": 0.48345765701824817,
+    "mc_upstream_km": 0.6540467172783333,
+    "mc_queue_trigger": 4,
+    "gap_density_trigger": 25.85236927321329,
+    "gap_tau": 1.7891336071913544
+   },
+   "value": 0.0002589407208605183,
+   "feasible": false,
+   "violations": [
+    "C1 emergency braking violated (+0.733)"
+   ],
+   "effects": {
+    "total_person_hours": {
+     "rel": 0.0002589407208605183,
+     "ci": [
+      -0.0023304247677962265,
+      0.004478387240447121
+     ]
+    },
+    "mean_system_time_s": {
+     "rel": 0.00029693219298483376,
+     "ci": [
+      -0.0021507920703206784,
+      0.004413054390668099
+     ]
+    },
+    "emergency_brakes": {
+     "rel": 0.7832341269841271,
+     "ci": [
+      0.21428571428571427,
+      1.9166666666666667
+     ]
+    },
+    "mean_insertion_wait_s": {
+     "rel": 0.03443636673645767,
+     "ci": [
+      -0.016200833990758404,
+      0.112467460257285
+     ]
+    },
+    "trips.arrived": {
+     "rel": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "hard_brakes": {
+     "rel": 0.011207663120740995,
+     "ci": [
+      0.00425531914893617,
+      0.02311585282451101
+     ]
+    },
+    "lane_changes": {
+     "rel": 0.03295550725599261,
+     "ci": [
+      0.011066143923106108,
+      0.045173649734272646
+     ]
+    }
+   }
+  },
+  {
+   "trial": 11,
+   "params": {
+    "use_sh": true,
+    "use_ep": true,
+    "use_mc": false,
+    "use_gap": true,
+    "sh_trigger_ratio": 0.6360280182845313,
+    "sh_horizon_km": 1.6922566147006044,
+    "sh_margin_mps": 2.995473882921789,
+    "ep_window_km": 1.6059636691556167,
+    "ep_min_km": 0.3574516602875589,
+    "mc_upstream_km": 0.49662596302267514,
+    "mc_queue_trigger": 3,
+    "gap_density_trigger": 35.621255758076735,
+    "gap_tau": 2.049276257451101
+   },
+   "value": -0.002269481208230665,
+   "feasible": false,
+   "violations": [
+    "C1 emergency braking violated (+0.540)"
+   ],
+   "effects": {
+    "total_person_hours": {
+     "rel": -0.002269481208230665,
+     "ci": [
+      -0.006937426339596836,
+      0.0006429080967891111
+     ]
+    },
+    "mean_system_time_s": {
+     "rel": -0.0021999759628405836,
+     "ci": [
+      -0.006821294157936157,
+      0.0006361208790602895
+     ]
+    },
+    "emergency_brakes": {
+     "rel": 0.5902777777777778,
+     "ci": [
+      -0.3125,
+      1.8333333333333333
+     ]
+    },
+    "mean_insertion_wait_s": {
+     "rel": 0.0006508572919938547,
+     "ci": [
+      -0.00704384086554703,
+      0.008213915636767882
+     ]
+    },
+    "trips.arrived": {
+     "rel": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "hard_brakes": {
+     "rel": -0.011545897376521836,
+     "ci": [
+      -0.07604978799069895,
+      0.04100029078220413
+     ]
+    },
+    "lane_changes": {
+     "rel": 0.020094939249179284,
+     "ci": [
+      0.008651588184402422,
+      0.02586315922600228
+     ]
+    }
+   }
+  }
+ ],
+ "discarded": [
+  {
+   "trial": 0,
+   "params": {
+    "use_sh": true,
+    "use_ep": true,
+    "use_mc": true,
+    "use_gap": true,
+    "sh_trigger_ratio": 0.65,
+    "sh_horizon_km": 2.0,
+    "sh_margin_mps": 3.0,
+    "ep_window_km": 2.5,
+    "ep_min_km": 0.35,
+    "mc_upstream_km": 0.8,
+    "mc_queue_trigger": 2,
+    "gap_density_trigger": 28.0,
+    "gap_tau": 1.6
+   },
+   "reason": "C1 emergency braking violated (+1.010); C2 collisions violated (+1.000)"
+  },
+  {
+   "trial": 1,
+   "params": {
+    "use_sh": false,
+    "use_ep": false,
+    "use_mc": true,
+    "use_gap": true,
+    "sh_trigger_ratio": 0.5573755920407485,
+    "sh_horizon_km": 2.149682752229012,
+    "sh_margin_mps": 4.396149980604703,
+    "ep_window_km": 3.411217108313126,
+    "ep_min_km": 0.35237645325941536,
+    "mc_upstream_km": 0.35934271221531455,
+    "mc_queue_trigger": 2,
+    "gap_density_trigger": 38.0110576098315,
+    "gap_tau": 1.492046818221924
+   },
+   "reason": "C1 emergency braking violated (+0.425)"
+  },
+  {
+   "trial": 2,
+   "params": {
+    "use_sh": false,
+    "use_ep": false,
+    "use_mc": true,
+    "use_gap": false,
+    "sh_trigger_ratio": 0.5032677783037001,
+    "sh_horizon_km": 2.2132139678191676,
+    "sh_margin_mps": 4.752049295510174,
+    "ep_window_km": 3.0070397226517414,
+    "ep_min_km": 0.3871011438979923,
+    "mc_upstream_km": 0.4843641812680155,
+    "mc_queue_trigger": 3,
+    "gap_density_trigger": 26.1924631664713,
+    "gap_tau": 1.7296610393664298
+   },
+   "reason": "C1 emergency braking violated (+0.627)"
+  },
+  {
+   "trial": 3,
+   "params": {
+    "use_sh": false,
+    "use_ep": true,
+    "use_mc": true,
+    "use_gap": true,
+    "sh_trigger_ratio": 0.7129597851119033,
+    "sh_horizon_km": 1.7999479240676952,
+    "sh_margin_mps": 3.295464889457157,
+    "ep_window_km": 3.1579723675271247,
+    "ep_min_km": 0.36519673164553385,
+    "mc_upstream_km": 1.1157809422479048,
+    "mc_queue_trigger": 1,
+    "gap_density_trigger": 34.30461520409182,
+    "gap_tau": 1.6801366392788264
+   },
+   "reason": "C1 emergency braking violated (+0.387)"
+  },
+  {
+   "trial": 4,
+   "params": {
+    "use_sh": false,
+    "use_ep": true,
+    "use_mc": false,
+    "use_gap": true,
+    "sh_trigger_ratio": 0.7284641854067875,
+    "sh_horizon_km": 3.3797644721079,
+    "sh_margin_mps": 4.414569271877088,
+    "ep_window_km": 1.1593860720188727,
+    "ep_min_km": 0.32354107394551884,
+    "mc_upstream_km": 0.8333352185910357,
+    "mc_queue_trigger": 2,
+    "gap_density_trigger": 39.22936198979479,
+    "gap_tau": 2.1505434014135147
+   },
+   "reason": "C1 emergency braking violated (+0.560); C2 collisions violated (+1.000)"
+  },
+  {
+   "trial": 6,
+   "params": {
+    "use_sh": true,
+    "use_ep": false,
+    "use_mc": false,
+    "use_gap": true,
+    "sh_trigger_ratio": 0.8002686899480334,
+    "sh_horizon_km": 1.5467202956180626,
+    "sh_margin_mps": 3.378822497121221,
+    "ep_window_km": 3.3902828707957067,
+    "ep_min_km": 0.48689689291009197,
+    "mc_upstream_km": 0.4324328147475237,
+    "mc_queue_trigger": 4,
+    "gap_density_trigger": 19.52354554021638,
+    "gap_tau": 1.621363565517591
+   },
+   "reason": "C1 emergency braking violated (+0.794)"
+  },
+  {
+   "trial": 7,
+   "params": {
+    "use_sh": true,
+    "use_ep": false,
+    "use_mc": true,
+    "use_gap": false,
+    "sh_trigger_ratio": 0.6352544872152589,
+    "sh_horizon_km": 0.9498486584043513,
+    "sh_margin_mps": 3.707210660476098,
+    "ep_window_km": 2.8233122543316016,
+    "ep_min_km": 0.5313812779984501,
+    "mc_upstream_km": 1.1476283413723036,
+    "mc_queue_trigger": 1,
+    "gap_density_trigger": 23.069474837024828,
+    "gap_tau": 1.893242557363505
+   },
+   "reason": "C1 emergency braking violated (+0.618); C2 collisions violated (+1.000)"
+  },
+  {
+   "trial": 8,
+   "params": {
+    "use_sh": true,
+    "use_ep": true,
+    "use_mc": false,
+    "use_gap": true,
+    "sh_trigger_ratio": 0.48645787804447316,
+    "sh_horizon_km": 1.2307357747796677,
+    "sh_margin_mps": 1.0281322806468751,
+    "ep_window_km": 3.967489706520284,
+    "ep_min_km": 0.35666991338418136,
+    "mc_upstream_km": 0.33523200567081696,
+    "mc_queue_trigger": 4,
+    "gap_density_trigger": 34.81233890019362,
+    "gap_tau": 1.9375458843458482
+   },
+   "reason": "C1 emergency braking violated (+0.939)"
+  },
+  {
+   "trial": 9,
+   "params": {
+    "use_sh": true,
+    "use_ep": true,
+    "use_mc": false,
+    "use_gap": true,
+    "sh_trigger_ratio": 0.7260512502127652,
+    "sh_horizon_km": 2.932719402013854,
+    "sh_margin_mps": 2.969579219357957,
+    "ep_window_km": 2.7989681793483205,
+    "ep_min_km": 0.23167483210270118,
+    "mc_upstream_km": 0.7067166656585644,
+    "mc_queue_trigger": 2,
+    "gap_density_trigger": 26.369417349228165,
+    "gap_tau": 2.0974970030225824
+   },
+   "reason": "C1 emergency braking violated (+0.698)"
+  },
+  {
+   "trial": 10,
+   "params": {
+    "use_sh": true,
+    "use_ep": true,
+    "use_mc": false,
+    "use_gap": true,
+    "sh_trigger_ratio": 0.4558211615261094,
+    "sh_horizon_km": 1.84107466563703,
+    "sh_margin_mps": 1.3145572234592928,
+    "ep_window_km": 1.721896154333908,
+    "ep_min_km": 0.48345765701824817,
+    "mc_upstream_km": 0.6540467172783333,
+    "mc_queue_trigger": 4,
+    "gap_density_trigger": 25.85236927321329,
+    "gap_tau": 1.7891336071913544
+   },
+   "reason": "C1 emergency braking violated (+0.733)"
+  },
+  {
+   "trial": 11,
+   "params": {
+    "use_sh": true,
+    "use_ep": true,
+    "use_mc": false,
+    "use_gap": true,
+    "sh_trigger_ratio": 0.6360280182845313,
+    "sh_horizon_km": 1.6922566147006044,
+    "sh_margin_mps": 2.995473882921789,
+    "ep_window_km": 1.6059636691556167,
+    "ep_min_km": 0.3574516602875589,
+    "mc_upstream_km": 0.49662596302267514,
+    "mc_queue_trigger": 3,
+    "gap_density_trigger": 35.621255758076735,
+    "gap_tau": 2.049276257451101
+   },
+   "reason": "C1 emergency braking violated (+0.540)"
+  },
+  {
+   "trial": 5,
+   "params": {
+    "use_sh": true,
+    "use_ep": true,
+    "use_mc": false,
+    "use_gap": true,
+    "sh_trigger_ratio": 0.5047504475189803,
+    "sh_horizon_km": 1.7275486302017677,
+    "sh_margin_mps": 2.622130848362215,
+    "ep_window_km": 1.9012567129541194,
+    "ep_min_km": 0.266200560186315,
+    "mc_upstream_km": 0.6734115953159268,
+    "mc_queue_trigger": 3,
+    "gap_density_trigger": 35.04780826790838,
+    "gap_tau": 2.016751630704294
+   },
+   "reason": "failed on validation seeds: C1 emergency braking violated (+0.327)"
+  }
+ ],
+ "train_seeds": [
+  1000,
+  1001,
+  1002
+ ],
+ "validation_seeds": [
+  2010,
+  2011,
+  2012,
+  2013,
+  2014
+ ],
+ "adoption": 0.1,
+ "base": {
+  "name": "unnamed",
+  "network": "heft_l1",
+  "seed": 1,
+  "step_length": 0.5,
+  "duration_s": 1200.0,
+  "cooldown_s": 900.0,
+  "demand": {
+   "rate_veh_s": 2.0,
+   "arrival": "poisson",
+   "time_profile": "flat",
+   "custom_profile": null,
+   "start_hour": 7.0,
+   "origin_weights": {},
+   "destination_weights": {},
+   "direction_multipliers": {},
+   "boundary_weight": 4.0,
+   "distance_decay_km": 25.0,
+   "min_trip_km": 2.0
+  },
+  "class_mix": null,
+  "profile_mix": null,
+  "adoption": 0.1,
+  "acceptance": 1.0,
+  "policy": "P0",
+  "policy_params": {},
+  "control_interval_s": 2.0,
+  "incidents": [],
+  "comms": {
+   "latency_s": 0.0,
+   "loss_prob": 0.0,
+   "gps_error_m": 0.0
+  },
+  "sumo_seed": null
+ },
+ "objective": "mean relative change of total person-hours vs P0 (lower is better)",
+ "constraints": [
+  "C1 emergency braking \u2264 +5%",
+  "C2 collisions \u2264 conventional",
+  "C3 entry wait \u2264 +10%",
+  "C4 worst profile \u2264 +5%",
+  "C5 audit not rejected"
+ ],
+ "state": "finished",
+ "trials_done": 12,
+ "elapsed_s": 1419.2,
+ "resources": {
+  "cpu_percent": 0.0,
+  "ram_gb": 0.88,
+  "gpu": null
+ },
+ "best_value": -0.0024684401734217294,
+ "best_params": {
+  "use_sh": true,
+  "use_ep": true,
+  "use_mc": false,
+  "use_gap": true,
+  "sh_trigger_ratio": 0.5047504475189803,
+  "sh_horizon_km": 1.7275486302017677,
+  "sh_margin_mps": 2.622130848362215,
+  "ep_window_km": 1.9012567129541194,
+  "ep_min_km": 0.266200560186315,
+  "mc_upstream_km": 0.6734115953159268,
+  "mc_queue_trigger": 3,
+  "gap_density_trigger": 35.04780826790838,
+  "gap_tau": 2.016751630704294
+ },
+ "best_trial": 5,
+ "validation": [
+  {
+   "trial": 5,
+   "params": {
+    "use_sh": true,
+    "use_ep": true,
+    "use_mc": false,
+    "use_gap": true,
+    "sh_trigger_ratio": 0.5047504475189803,
+    "sh_horizon_km": 1.7275486302017677,
+    "sh_margin_mps": 2.622130848362215,
+    "ep_window_km": 1.9012567129541194,
+    "ep_min_km": 0.266200560186315,
+    "mc_upstream_km": 0.6734115953159268,
+    "mc_queue_trigger": 3,
+    "gap_density_trigger": 35.04780826790838,
+    "gap_tau": 2.016751630704294
+   },
+   "train_value": -0.0024684401734217294,
+   "val_value": -0.0030686023884273364,
+   "val_ci": [
+    -0.020079586283777855,
+    0.01124281013777701
+   ],
+   "violations": [
+    "C1 emergency braking violated (+0.327)"
+   ],
+   "val_effects": {
+    "total_person_hours": {
+     "rel": -0.0030686023884273364,
+     "ci": [
+      -0.020079586283777855,
+      0.01124281013777701
+     ]
+    },
+    "mean_system_time_s": {
+     "rel": -0.0030373757408370073,
+     "ci": [
+      -0.020274360347437705,
+      0.011396407596749647
+     ]
+    },
+    "emergency_brakes": {
+     "rel": 0.3772831531096913,
+     "ci": [
+      -0.2707720396452791,
+      1.0253383458646617
+     ]
+    },
+    "mean_insertion_wait_s": {
+     "rel": -0.003145010123990484,
+     "ci": [
+      -0.02945680028722415,
+      0.025073171535654214
+     ]
+    },
+    "trips.arrived": {
+     "rel": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "hard_brakes": {
+     "rel": 0.004453927683371983,
+     "ci": [
+      -0.07329216887748745,
+      0.08464990668807863
+     ]
+    },
+    "lane_changes": {
+     "rel": -0.0011629484212846218,
+     "ci": [
+      -0.005916158802819904,
+      0.00461019008106854
+     ]
+    }
+   }
+  }
+ ],
+ "selected": null,
+ "elapsed_prev": 709.6
+}

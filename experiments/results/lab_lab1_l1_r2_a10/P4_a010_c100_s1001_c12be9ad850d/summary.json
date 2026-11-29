@@ -1,0 +1,83 @@
+{
+ "experiment": "unnamed",
+ "label": "P4",
+ "policy": "P4",
+ "seed": 1001,
+ "sumo_seed": null,
+ "network": "heft_l1",
+ "adoption": 0.1,
+ "acceptance": 1.0,
+ "engine_version": 2,
+ "demand_hash": "4cd4b6b34f09",
+ "config_hash": "c12be9ad850d",
+ "end_t": 1994.0,
+ "provenance": {
+  "geometry": "real (OSM)",
+  "demand": "synthetic",
+  "behaviour": "synthetic",
+  "metrics": "simulated (SUMO)"
+ },
+ "trips": {
+  "requested": 2315,
+  "arrived": 2315,
+  "en_route": 0,
+  "not_inserted": 0,
+  "completion_rate": 1.0
+ },
+ "total_system_time_h": 289.89967777777775,
+ "total_person_hours": 380.2240702777778,
+ "mean_system_time_s": 450.8159136069114,
+ "mean_travel_time_arrived_s": 450.5149028077754,
+ "p95_system_time_s": 694.3809999999999,
+ "mean_insertion_wait_s": 0.301010799136069,
+ "mean_time_loss_arrived_s": 36.15883801295896,
+ "co2_kg": 6710.35261383,
+ "fuel_kg": 2166.68938331,
+ "lane_changes": 16277,
+ "hard_brakes": 6963,
+ "emergency_brakes": 36,
+ "collisions": 0,
+ "teleports": 0,
+ "max_pending": 3,
+ "mean_pending": 0.06394182547642929,
+ "max_active": 922,
+ "congested_km_h": 0.01611111111111111,
+ "mean_speed_mps": 24.51944217644999,
+ "speed_std_mean": 3.7303469932297695,
+ "by_profile": {
+  "aggressive": 399.81,
+  "commercial": 468.81,
+  "distracted": 474.22,
+  "impatient": 420.63,
+  "normal": 449.07,
+  "prudent": 475.42
+ },
+ "by_direction": {
+  "NB": 432.8,
+  "SB": 477.56
+ },
+ "connected_mean_system_time_s": 470.8784803921568,
+ "unconnected_mean_system_time_s": 448.87713405968736,
+ "audit": {
+  "filter_rejections": {},
+  "counters": {
+   "recs_issued": 38,
+   "recs_accepted": 31,
+   "recs_rejected_safety": 0,
+   "recs_proposed": 38,
+   "recs_ignored": 7,
+   "recs_maintained": 85,
+   "recs_executed": 28,
+   "recs_cancelled": 3,
+   "recs_cancelled_too_close_to_junction": 2,
+   "recs_cancelled_context_changed": 1
+  }
+ },
+ "wall_time_s": 44.76,
+ "run_id": "P4_a010_c100_s1001_c12be9ad850d",
+ "group": "lab_lab1_l1_r2_a10",
+ "sentinel": {
+  "status": "ok",
+  "issues": []
+ }
+}

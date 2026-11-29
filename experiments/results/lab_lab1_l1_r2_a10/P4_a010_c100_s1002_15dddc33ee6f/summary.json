@@ -1,0 +1,86 @@
+{
+ "experiment": "unnamed",
+ "label": "P4",
+ "policy": "P4",
+ "seed": 1002,
+ "sumo_seed": null,
+ "network": "heft_l1",
+ "adoption": 0.1,
+ "acceptance": 1.0,
+ "engine_version": 2,
+ "demand_hash": "915cc710b314",
+ "config_hash": "15dddc33ee6f",
+ "end_t": 2033.5,
+ "provenance": {
+  "geometry": "real (OSM)",
+  "demand": "synthetic",
+  "behaviour": "synthetic",
+  "metrics": "simulated (SUMO)"
+ },
+ "trips": {
+  "requested": 2313,
+  "arrived": 2313,
+  "en_route": 0,
+  "not_inserted": 0,
+  "completion_rate": 1.0
+ },
+ "total_system_time_h": 294.6161055555556,
+ "total_person_hours": 386.9706094444445,
+ "mean_system_time_s": 458.54646779074795,
+ "mean_travel_time_arrived_s": 458.2682663207955,
+ "p95_system_time_s": 702.718,
+ "mean_insertion_wait_s": 0.27820146995244194,
+ "mean_time_loss_arrived_s": 39.52177258971033,
+ "co2_kg": 6558.954225289999,
+ "fuel_kg": 2118.22645732,
+ "lane_changes": 16913,
+ "hard_brakes": 7480,
+ "emergency_brakes": 34,
+ "collisions": 0,
+ "teleports": 0,
+ "max_pending": 2,
+ "mean_pending": 0.03565281534300467,
+ "max_active": 915,
+ "congested_km_h": 0.08027777777777778,
+ "mean_speed_mps": 24.180379570907604,
+ "speed_std_mean": 3.8631145599559047,
+ "by_profile": {
+  "aggressive": 440.26,
+  "commercial": 463.54,
+  "distracted": 466.71,
+  "impatient": 421.53,
+  "normal": 453.78,
+  "prudent": 497.83
+ },
+ "by_direction": {
+  "NB": 435.04,
+  "SB": 492.4
+ },
+ "connected_mean_system_time_s": 469.11624390243895,
+ "unconnected_mean_system_time_s": 457.51857210626184,
+ "audit": {
+  "filter_rejections": {
+   "lane_change_too_frequent": 8,
+   "too_close_to_junction": 4
+  },
+  "counters": {
+   "recs_issued": 152,
+   "recs_accepted": 117,
+   "recs_rejected_safety": 12,
+   "recs_proposed": 164,
+   "recs_maintained": 917,
+   "recs_executed": 112,
+   "recs_cancelled": 5,
+   "recs_cancelled_context_changed": 4,
+   "recs_cancelled_too_close_to_junction": 1,
+   "recs_ignored": 35
+  }
+ },
+ "wall_time_s": 36.49,
+ "run_id": "P4_a010_c100_s1002_15dddc33ee6f",
+ "group": "lab_lab1_l1_r2_a10",
+ "sentinel": {
+  "status": "ok",
+  "issues": []
+ }
+}

@@ -34,3 +34,13 @@ Reports: `reports/<group>.md`.
    for P5 is therefore *fewer, better-timed* instructions, not more coverage.
 | 2026-11-29 | **bench_l1_peak** (v2) | L1 at **FDOT-calibrated v0 peak** (7.73 veh/s, NB×1.07/SB×0.93), 900 + 900 s, P1 & P3 × {10, 25 %}, 5 validation seeds, placebo | Saturated corridor: baseline entry wait 239 s, up to ≈ 1 750 vehicles queued, 2.65 km·h congestion. Noise floor −0.90 % [−2.26, +0.33]. Robust: **P1 @10 % −1.33 % [−2.03, −0.63] ✱** (no safety regression, lane changes +2.7 % ✱) but **P1 @25 % emergency braking +31 % [+19, +43] ✱** → D-0009 vetoed as a policy; **P3 @10 % −1.28 % [−2.50, −0.05] ✱**, @25 % n.s. (lane changes +3.6 % ✱) → D-0010 preliminary. Recurrent pattern across 2 veh/s and peak: **10 % adoption outperforms 25–50 %** (hypothesis H-1 "low-adoption sweet spot"). | `reports/bench_l1_peak.md` |
 | 2026-11-29 | **bench_l1_r2_test** (v2) | **Held-out TEST split** (seeds 9000–9009) confirmation of P3 @ {10, 50 %} at 2 veh/s, placebo | **Not replicated**: P3 @10 % +0.09 % [−0.15, +0.41], @50 % +0.13 % [−0.17, +0.42]; emergency braking +43 % ✱ @50 %; lane changes +5.3 % ✱ @50 %. Placebo −0.67 % [−1.16, −0.20] ✱ even with 10 seeds. D-0011 null; D-0003 → **not replicated**. | `reports/bench_l1_r2_test.md` |
+| 2026-11-29 | **lab1_l1_r2_a10** (Learning Lab) | Constrained Bayesian optimisation (Optuna TPE, multivariate) of the cooperative policy; L1, 2 veh/s, 10 % adoption; train seeds 1000–1002, validation 2010–2014 | **No policy selected.** 11/12 trials violated C1 (emergency braking +39…+101 %), incl. the hand-designed P4 defaults (+101 %, +1 collision). The single feasible trial (P1+P2+gap, no merge component; train −0.25 %) failed on validation: C1 +33 %, effect −0.31 % [−2.0, +1.1] n.s. Checkpoint `intelligence/checkpoints/lab1_l1_r2_a10/` keeps all trials and discard reasons. | `intelligence/checkpoints/lab1_l1_r2_a10/progress.json` |
+
+### Lessons (continued)
+6. Constraint C1 (emergency braking ≤ +5 % relative) is dominated by count noise at off-peak demand (≈ 39 events
+   per run → ±15–20 % per run). It rejects almost every candidate. Proposed change, **pending SENTINEL review, not
+   applied**: express C1 as emergency events per 1 000 veh-km with a CI-based rule (reject if the lower CI bound of
+   the increase is > 0 or the mean exceeds an absolute margin) and ≥ 5 training seeds.
+7. Across benchmarks and the Learning Lab, **emergency-braking increase is the dominant failure mode** of advisory
+   strategies in this simulator — a mechanism study (which advice kind, where, which follower profile) is the next
+   scientific priority before tuning for travel time.
