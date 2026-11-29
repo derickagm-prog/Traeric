@@ -156,7 +156,8 @@ def to_markdown(rep: dict) -> str:
         b = rep["payload"].get("base", {})
         L += [f"Network `{b.get('network', '?')}`, demand {b.get('demand', {}).get('rate_veh_s', 2.0)} veh/s, "
               f"duration {b.get('duration_s', '?')} s + cooldown {b.get('cooldown_s', '?')} s, "
-              f"split `{rep['payload'].get('split', '?')}`, seeds {rep['baseline_seeds']}.", ""]
+              f"split `{rep['payload'].get('split', '?')}`, seeds {rep['baseline_seeds']}.", "",
+              f"Demand provenance: **{rep['payload'].get('demand_provenance', 'synthetic')}**.", ""]
     if rep["baseline"]:
         L += ["## Baseline (P0, conventional) means", "", "| metric | value |", "|---|---|"]
         for k, label, _ in METRICS:

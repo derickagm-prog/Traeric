@@ -1,0 +1,101 @@
+{
+ "network": "heft_l1",
+ "source": "FDOT TDA Annual_Average_Daily_Traffic_TDA (2025), roadway 87471000",
+ "provenance": "real (FDOT AADT, K, D factors); calibration v0 = aggregate level + direction split only",
+ "segments": [
+  {
+   "begin_mi": 16.25,
+   "end_mi": 17.99,
+   "aadt": 245200,
+   "flag": "C",
+   "k": 9,
+   "d": 56.2,
+   "t": 6.5,
+   "site": "972266",
+   "year": 2025,
+   "km0": 1.747,
+   "km1": 4.362,
+   "q_peak_dir_vph": 12402,
+   "q_peak_twoway_vph": 22068,
+   "model_NB_per_unit_rate_vph": 1201.9,
+   "model_SB_per_unit_rate_vph": 577.7
+  },
+  {
+   "begin_mi": 17.99,
+   "end_mi": 18.436,
+   "aadt": 135900,
+   "flag": "C",
+   "k": 9,
+   "d": 56.2,
+   "t": 6.5,
+   "site": "972290",
+   "year": 2025,
+   "km0": 4.532,
+   "km1": 5.194,
+   "q_peak_dir_vph": 6874,
+   "q_peak_twoway_vph": 12231,
+   "model_NB_per_unit_rate_vph": 276.9,
+   "model_SB_per_unit_rate_vph": 0.0
+  },
+  {
+   "begin_mi": 18.436,
+   "end_mi": 20.47,
+   "aadt": 144000,
+   "flag": "C",
+   "k": 9,
+   "d": 56.2,
+   "t": 6.5,
+   "site": "972246",
+   "year": 2025,
+   "km0": 5.243,
+   "km1": 8.398,
+   "q_peak_dir_vph": 7284,
+   "q_peak_twoway_vph": 12960,
+   "model_NB_per_unit_rate_vph": 1459.1,
+   "model_SB_per_unit_rate_vph": 1307.1
+  },
+  {
+   "begin_mi": 20.47,
+   "end_mi": 23.71,
+   "aadt": 163600,
+   "flag": "C",
+   "k": 9,
+   "d": 56.2,
+   "t": 6.5,
+   "site": "972252",
+   "year": 2025,
+   "km0": 8.722,
+   "km1": 13.328,
+   "q_peak_dir_vph": 8275,
+   "q_peak_twoway_vph": 14724,
+   "model_NB_per_unit_rate_vph": 1328.7,
+   "model_SB_per_unit_rate_vph": 1150.1
+  }
+ ],
+ "fit": {
+  "NB": {
+   "rate_veh_s": 8.27332178965713,
+   "n_segments": 4,
+   "ratio_iqr": [
+    5.918957273282429,
+    13.944610931694658
+   ]
+  },
+  "SB": {
+   "rate_veh_s": 7.19472312190305,
+   "n_segments": 3,
+   "ratio_iqr": [
+    6.383656045472515,
+    14.330768105058647
+   ]
+  }
+ },
+ "calibrated_peak_hour": {
+  "rate_veh_s": 7.7340224557800905,
+  "direction_multipliers": {
+   "NB": 1.0697307690739881,
+   "SB": 0.9302692309260118
+  }
+ },
+ "note": "Peak direction volumes AADT\u00b7K\u00b7D are applied to both directions (FDOT D is the peak-direction share; the counter-peak is lower). This over-estimates counter-peak demand \u2014 documented limitation."
+}

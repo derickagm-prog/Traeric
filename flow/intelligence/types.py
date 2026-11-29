@@ -64,3 +64,4 @@ class Observation:
     ramp_queues: dict[str, int]            # entry id -> vehicles on the ramp + pending insertion
     merges: list[dict]                     # [{entry, dir, km, edge}]
     adoption: float
+    pending: int = 0                       # vehicles waiting to enter the network (insertion backlog)

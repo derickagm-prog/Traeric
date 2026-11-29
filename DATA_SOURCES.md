@@ -15,13 +15,26 @@ Provenance classes: **real** (measured/mapped), **estimated** (derived by a docu
 | Driver profiles and vehicle classes | **synthetic** | `simulation/vehicle_models/profiles.yaml` | — | — | — |
 | Emissions / fuel | estimated (model) | SUMO HBEFA4 emission classes | SUMO EPL-2.0 | — | trip outputs |
 | Basemap tiles (frontend only, display) | real | CARTO dark-matter on OpenStreetMap data | © OSM contributors © CARTO; CARTO basemap terms (free for non-commercial / limited use) | live | browser |
+| **HEFT AADT 2025, K (peak-hour %), D (peak-direction %), T (truck %)** — mainline roadway 87471000 (20 segments) + ramps 8747xxxx (119 features) | **real** | FDOT Transportation Data & Analytics, ArcGIS FeatureServer `Annual_Average_Daily_Traffic_TDA` (services1.arcgis.com/O1JpcwDW8sjYuddV) | Florida public record (FDOT open data; cite FDOT TDA) | 2026-11-29 | `geography/raw/fdot/aadt_heft_2025.geojson` |
+| Calibration v0 (peak-hour aggregate rate + NB/SB split fitted to AADT·K·D) | **calibrated** (level & direction only; OD structure still synthetic) | `flow/geo/fdot.py` | — | build time | `geography/processed/fdot_calibration_<net>.json` |
 
-## Investigated but not yet integrated (FDOT)
+### Key real-data finding
+HEFT 2025 AADT ranges from 52 600 veh/day near Florida City to **245 200 veh/day** at miles 16–18 (Kendall,
+the Level-1 slice). With K ≈ 9 % and D ≈ 56 % this is ≈ 12 400 veh/h in the peak direction. Calibration v0
+gives a peak-hour aggregate inflow of **≈ 7.7 veh/s for L1** and **≈ 15.3 veh/s for L2**; the brief's base
+demand of 2 veh/s is therefore an **off-peak** level for this corridor (≈ 13 % of the L2 peak).
+
+Other FDOT layers found and not yet used: `Telemetered_Traffic_Monitoring_Sites_TDA` (permanent count
+stations), `Traffic_TMSCOUNT_TDA` / `Traffic_TMSCLASS_TDA` (hourly counts / classification),
+`Real_Time_Traffic_Volume_and_Speed_*_TDA` (live volume & speed), `HERE_TMC_Events_Dual_JOIN_Speeds_2025Q4_MTWR`
+(probe speeds — check licence before use).
+
+## Earlier notes (FDOT)
 FDOT publishes traffic counts (AADT, K/D factors), Traffic Online / Florida Traffic Information
 and Transportation Statistics Office data (`https://www.fdot.gov/statistics/trafficdata/`, reachable
-from the dev environment, HTTP 301). No FDOT file has been downloaded or used yet. Calibrating
+from the dev environment, HTTP 301). Calibrating
 demand to FDOT counts and SunGuide/RITIS speeds (where public) is planned (PROJECT_PLAN Phase 2, L-002).
-Until then **no number in FLOW represents measured Miami traffic.**
+Simulated outputs are still never measurements; only the FDOT inputs above are real.
 
 ## Network access notes (dev environment)
 Reachable: `api.openstreetmap.org`, `basemaps.cartocdn.com`, PyPI, npm, `download.pytorch.org`, `fdot.gov`.

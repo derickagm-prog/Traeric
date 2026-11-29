@@ -300,7 +300,8 @@ class Reality:
             ent = edge_to_entry.get(d[tc.VAR_ROAD_ID])
             if ent:
                 queues[ent] += 1
-        for vid in self.conn.simulation.getPendingVehicles():
+        pending_ids = self.conn.simulation.getPendingVehicles()
+        for vid in pending_ids:
             try:
                 queues[self.trip_rec[vid].origin] += 1
             except KeyError:
@@ -312,7 +313,8 @@ class Reality:
                 dist = (v.exit_km - v.km) if v.dir == "NB" else (v.km - v.exit_km)
                 if 0 <= dist <= window:
                     v.best_lane = self._best_lane(v)
-        return Observation(self.t, vehicles, segments, dict(queues), ni.merges, self.cfg.adoption)
+        return Observation(self.t, vehicles, segments, dict(queues), ni.merges, self.cfg.adoption,
+                           pending=len(pending_ids))
 
     def _best_lane(self, v: VehicleObs) -> int | None:
         try:

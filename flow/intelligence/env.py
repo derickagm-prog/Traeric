@@ -174,12 +174,11 @@ class PPOPolicy(ZoneSpeedPolicy):
         self.model = PPO.load(str(path), device="cpu")
         self.decision_s = meta.get("decision_s", 30.0)
         self.next_t = 0.0
-        self.pending_hint = 0
 
     def decide(self, obs: Observation):
         if obs.t >= self.next_t:
             self.next_t = obs.t + self.decision_s
-            x = zone_features(obs, self, self.pending_hint)
+            x = zone_features(obs, self, obs.pending)
             self.action, _ = self.model.predict(x, deterministic=True)
         return super().decide(obs)
 
