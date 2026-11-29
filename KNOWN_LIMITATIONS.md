@@ -3,7 +3,7 @@
 | id | limitation | impact | mitigation / plan |
 |---|---|---|---|
 | L-001 | Simulation only. All results are SUMO outputs. | No claim about real traffic can be made. | Calibration (L-002) + independent validation before any real-world statement. |
-| L-002 | **Demand is synthetic** (gravity OD over real interfaces, Poisson arrivals, generic hourly profiles). Not fitted to FDOT counts. | Absolute volumes, OD structure and peak shapes may differ substantially from Miami. | Phase 2: FDOT counts/AADT and speed data for calibration; label results "calibrated" only then. |
+| L-002 | **Demand OD structure is synthetic** (gravity model over real interfaces, Poisson arrivals, generic hourly profiles). Calibration v0 fits only the aggregate peak-hour level and NB/SB split to FDOT 2025 AADT·K·D; per-segment fit is coarse (ratio IQR ≈ 6–14 on L1). FDOT D (peak-direction share) is applied to both directions, over-estimating the counter-peak. The brief's base demand of 2 veh/s is an off-peak level for HEFT. | Absolute volumes by segment, OD structure and peak shapes still differ from Miami. | Fit OD/entry weights to all 20 mainline segments + ramp AADT (IPF / sim-in-the-loop); hourly TMS counts for profiles. |
 | L-003 | Missing OSM tags: 15 ramp edges without `lanes`, 510 ramp edges without `maxspeed` (default 50 mph), 8 mainline edges with inherited speed (D-006/D-007). | Ramp capacity/speeds are approximations. | Verify against FDOT straight-line diagrams; contribute fixes to OSM. |
 | L-004 | Driver profiles and their mix are assumptions, not measured distributions. | Effect sizes depend on behaviour assumptions (e.g. acceptance rates). | Sensitivity analysis over profile mix and acceptance (planned benchmark). |
 | L-005 | Local streets are not simulated; ramps end at the first local road. No signal spillback from arterials into ramps. | Off-ramp queues backing onto the mainline (common in Miami) are not represented. | Model ramp terminal capacity / signals at Level 3. |
@@ -14,4 +14,5 @@
 | L-010 | Benchmarks so far use few seeds (5) and a limited parameter range. | Wide CIs; results are preliminary. | More seeds on the test split before any "validated" label in public material. |
 | L-011 | Knowledge-base Q&A uses keyword retrieval and templates, not semantic understanding. | Paraphrased questions may retrieve weaker evidence. | Optional local embedding model / local LLM for rephrasing only. |
 | L-012 | The connected-vehicle model assumes perfect knowledge of segment speeds from connected/probe data; latency, loss and GPS error are configurable but default to 0. | Optimistic information quality. | Robustness benchmarks with comms faults. |
+| L-014 | Live view at high playback speeds shows each recommendation for well under a wall-clock second. | FLOW Drive emulator is best observed at 1–2× playback. | — |
 | L-013 | The FLOW Drive device, FLOW Score and reward programmes are concepts. No hardware, no partners. | — | — |

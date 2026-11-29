@@ -22,7 +22,8 @@ def _summary(**kw):
     s = {"trips": {"requested": 10, "arrived": 6, "en_route": 3, "not_inserted": 1},
          "collisions": 0, "teleports": 0,
          "audit": {"counters": {"recs_proposed": 10, "recs_rejected_safety": 2,
-                                "recs_rejected_not_connected": 0, "recs_issued": 8, "recs_executed": 5}}}
+                                "recs_rejected_not_connected": 0, "recs_issued": 8, "recs_accepted": 6,
+                                "recs_executed": 5, "recs_cancelled": 1}}}
     s.update(kw)
     return s
 

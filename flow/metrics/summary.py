@@ -19,6 +19,7 @@ def summarize(res) -> dict:
     out = {
         "experiment": cfg.name, "label": res.label, "policy": cfg.policy, "seed": cfg.seed, "sumo_seed": cfg.sumo_seed,
         "network": cfg.network, "adoption": cfg.adoption, "acceptance": cfg.acceptance,
+        "engine_version": __import__("flow.sim.engine", fromlist=["x"]).ENGINE_VERSION,
         "demand_hash": cfg.demand_hash(), "config_hash": cfg.config_hash(), "end_t": res.end_t,
         "provenance": {"geometry": "real (OSM)", "demand": "synthetic", "behaviour": "synthetic",
                        "metrics": "simulated (SUMO)"},

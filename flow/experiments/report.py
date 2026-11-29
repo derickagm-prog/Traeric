@@ -115,7 +115,10 @@ def build_report(group: str, payload: dict | None = None) -> dict:
                          "recs_issued": int(sum(r["audit"]["counters"].get("recs_issued", 0) for r in rs)),
                          "recs_accepted": int(sum(r["audit"]["counters"].get("recs_accepted", 0) for r in rs))},
         })
+    from flow.paths import RESULTS
+    errors = [json.loads(p.read_text()) for p in sorted((RESULTS / group).glob("*/error.json"))]
     rep = {"group": group, "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+           "errors": [{"run_id": e.get("run_id"), "error": e.get("error")} for e in errors],
            "payload": payload, "n_runs": len(runs), "baseline_seeds": sorted(base),
            "baseline": {k: float(np.mean([_get(b, k) for b in base.values()])) for k, _, _ in METRICS} if base else {},
            "comparisons": comparisons,
@@ -158,6 +161,9 @@ def to_markdown(rep: dict) -> str:
               f"duration {b.get('duration_s', '?')} s + cooldown {b.get('cooldown_s', '?')} s, "
               f"split `{rep['payload'].get('split', '?')}`, seeds {rep['baseline_seeds']}.", "",
               f"Demand provenance: **{rep['payload'].get('demand_provenance', 'synthetic')}**.", ""]
+    if rep.get("errors"):
+        L += [f"**Failed runs ({len(rep['errors'])}) — excluded from the comparisons below, not hidden:**", ""]
+        L += [f"- `{e['run_id']}`: {e['error']}" for e in rep["errors"]] + [""]
     if rep["baseline"]:
         L += ["## Baseline (P0, conventional) means", "", "| metric | value |", "|---|---|"]
         for k, label, _ in METRICS:

@@ -29,13 +29,23 @@ python -m venv .venv
 pip install -e ".[dev,rl]"            # SUMO comes as a pip wheel (eclipse-sumo, libsumo)
 # for CPU-only PyTorch: pip install torch --index-url https://download.pytorch.org/whl/cpu
 
-python -m pytest -q                   # 18 tests: safety filter, stats, demand, real SUMO runs
+python -m pytest -q                   # 24 tests: safety filter, stats, demand, real SUMO runs
 python -m flow.cli compare --network heft_l1 --policy P4 --adoption 0.25 --rate 2   # Reality A vs B, headless
 uvicorn backend.flow_api.app:app --port 8000                                       # API + WebSocket
 cd frontend && npm install && npm run dev                                          # web platform (http://localhost:5173)
 ```
 The road networks are committed (`simulation/networks/`). To rebuild from OpenStreetMap:
 `python -m flow.cli fetch-osm && python -m flow.cli build-net` (≈80 rate-limited OSM API requests).
+
+### Windows notes
+* Use PowerShell: `py -3.11 -m venv .venv; .venv\Scripts\Activate.ps1`. The `eclipse-sumo` wheel ships `sumo.exe`/`netconvert.exe`; no `SUMO_HOME` setup needed.
+* Benchmarks use a `spawn` process pool (Windows default); set `FLOW_WORKERS` to (cores − 1).
+* Production UI: `cd frontend && npm run build`, then the backend serves it at `http://127.0.0.1:8000/`.
+
+## Real data used
+OSM road geometry (ODbL) and **FDOT 2025 AADT** for HEFT (`geography/raw/fdot/`). FDOT data gives a
+calibrated (v0) peak-hour demand of ≈ 7.7 veh/s on L1 and ≈ 15.3 veh/s on L2 — the brief's base 2 veh/s is
+off-peak for this corridor. See `DATA_SOURCES.md`.
 
 ## Main commands
 | command | what it does |

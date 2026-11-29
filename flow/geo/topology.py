@@ -14,6 +14,7 @@ named neighbour keeps the OSM node id. Nothing is renamed by hand.
 """
 from __future__ import annotations
 
+import html
 import json
 from collections import deque
 from pathlib import Path
@@ -108,7 +109,7 @@ def build_topology(name: str) -> dict:
         edge_info[e.getID()] = {
             "dir": direction, "km_start": round(ch[0] / 1000, 4), "km_end": round(ch[1] / 1000, 4),
             "main": is_main[e.getID()], "lanes": e.getLaneNumber(), "speed": round(e.getSpeed(), 3),
-            "length": round(e.getLength(), 2), "name": e.getName() or "",
+            "length": round(e.getLength(), 2), "name": html.unescape(e.getName() or ""),
         }
 
     def terminal_name(node_id: str) -> tuple[str, str]:
@@ -116,7 +117,7 @@ def build_topology(name: str) -> dict:
         if not t:
             return "", "local"
         conn = "motorway" if any(h in ("motorway", "trunk") for h in t["highway"]) else "local"
-        return ", ".join(t["names"])[:80], conn
+        return html.unescape(", ".join(t["names"]))[:80], conn
 
     def first_main(edge, forward=True):
         """BFS along the ramp to the first mainline edge (forward for entries, backward for exits)."""

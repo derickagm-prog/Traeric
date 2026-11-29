@@ -7,7 +7,6 @@ knowledge base.
 from __future__ import annotations
 
 import json
-import multiprocessing as mp
 import os
 import time
 import traceback
@@ -53,27 +52,53 @@ def run_one(cfg_json: str, group: str, keep_steps: bool = True) -> dict:
         return err
 
 
-def _worker(args):
-    return run_one(*args)
+def _run_isolated(cfg_json: str, group: str, keep_steps: bool, retries: int = 1) -> dict:
+    """Run one simulation in its own OS process. A native crash (e.g. a segfault inside libsumo)
+    kills only that process: it is recorded as an error result and retried, never lost or hidden."""
+    import subprocess
+    import sys
+    import tempfile
+
+    cfg = ExperimentConfig.model_validate_json(cfg_json)
+    out = RESULTS / group / run_id(cfg)
+    if (out / "summary.json").exists():
+        return json.loads((out / "summary.json").read_text())
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        f.write(cfg_json)
+        path = f.name
+    attempts = []
+    for attempt in range(retries + 1):
+        proc = subprocess.run([sys.executable, "-m", "flow.experiments.run_single", path, group,
+                               "1" if keep_steps else "0"], capture_output=True, text=True)
+        if (out / "summary.json").exists():
+            Path(path).unlink(missing_ok=True)
+            (out / "error.json").unlink(missing_ok=True)
+            s = json.loads((out / "summary.json").read_text())
+            if attempts:
+                s["crashes_before_success"] = attempts
+                (out / "summary.json").write_text(json.dumps(s, indent=1, default=float))
+            return s
+        attempts.append({"returncode": proc.returncode, "stderr_tail": proc.stderr[-1500:]})
+    Path(path).unlink(missing_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
+    err = {"run_id": run_id(cfg), "group": group, "error": f"process failed (returncodes "
+           f"{[a['returncode'] for a in attempts]})", "attempts": attempts}
+    (out / "error.json").write_text(json.dumps(err, indent=1))
+    return err
 
 
 def run_many(cfgs: list[ExperimentConfig], group: str, workers: int | None = None,
              keep_steps: bool = True, progress=None) -> list[dict]:
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+
     workers = workers or max(1, (os.cpu_count() or 2) - 1)
-    jobs = [(c.model_dump_json(), group, keep_steps) for c in cfgs]
     out = []
-    if workers == 1:
-        for j in jobs:
-            out.append(_worker(j))
+    with ThreadPoolExecutor(workers) as ex:
+        futs = [ex.submit(_run_isolated, c.model_dump_json(), group, keep_steps) for c in cfgs]
+        for fu in as_completed(futs):
+            out.append(fu.result())
             if progress:
-                progress(len(out), len(jobs), out[-1])
-        return out
-    ctx = mp.get_context("spawn")
-    with ctx.Pool(workers, maxtasksperchild=4) as pool:
-        for r in pool.imap_unordered(_worker, jobs):
-            out.append(r)
-            if progress:
-                progress(len(out), len(jobs), r)
+                progress(len(out), len(cfgs), out[-1])
     return out
 
 

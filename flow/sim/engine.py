@@ -38,6 +38,7 @@ from flow.paths import NETWORKS, SCENARIOS
 from flow.safety.filter import SafetyFilter
 from flow.sim.demand import generate_trips, load_topology, trips_table, write_routes
 
+ENGINE_VERSION = 2   # 2: re-validation/cancellation of advice at actuation time (fixes libsumo crash)
 SEG_KM = 0.5
 A_COMF = 1.0          # m/s² comfortable deceleration used to ramp advised speed caps
 HARD_BRAKE = -3.0     # m/s² (comfort boundary)
@@ -357,6 +358,8 @@ class Reality:
                 continue
             self.counters["recs_issued"] += 1
             self.trip_stats[rec.vid]["recs"] += 1
+            rec.context.setdefault("issued_edge", v.edge)
+            rec.context.setdefault("issued_lane", v.lane)
             rec.id = f"{self.label}-{self.counters['recs_issued']:07d}"
             if self.rng.random() < cm.loss_prob:
                 self.counters["recs_lost"] += 1
@@ -397,8 +400,33 @@ class Reality:
                 st.status = "expired"
                 del self.active[vid]
 
+    def _still_valid(self, st: RecState) -> str | None:
+        """Cancellation conditions checked when the driver is about to act (after latency + reaction).
+        Lane advice is only meaningful on the edge/lane where it was issued."""
+        rec = st.rec
+        d = self.vdata.get(rec.vid)
+        if d is None:
+            return "vehicle_left"
+        if rec.kind in ("lane", "merge_yield"):
+            edge, lane = d[self.tc.VAR_ROAD_ID], d[self.tc.VAR_LANE_INDEX]
+            if edge != rec.context.get("issued_edge") or lane != rec.context.get("issued_lane"):
+                return "context_changed"
+            if self._lane_length(edge, lane) - d[self.tc.VAR_LANEPOSITION] < self.filter.limits.min_dist_to_edge_end_m:
+                return "too_close_to_junction"
+            if f"{edge}_{int(rec.value)}" in self.closed_lanes:
+                return "target_lane_closed"
+        if rec.kind == "speed" and rec.value > self.ni.edges.get(d[self.tc.VAR_ROAD_ID], {}).get("speed", 1e9) + 1e-6:
+            return "above_limit_of_current_edge"
+        return None
+
     def _actuate(self, st: RecState) -> None:
         rec, conn, vid = st.rec, self.conn, st.rec.vid
+        why = self._still_valid(st)
+        if why is not None:
+            st.status = "cancelled"
+            self.counters["recs_cancelled"] += 1
+            self.counters[f"recs_cancelled_{why}"] += 1
+            return
         st.status = "acting"
         self.counters["recs_executed"] += 1
         try:

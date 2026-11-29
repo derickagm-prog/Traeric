@@ -22,7 +22,7 @@ def audit_run(summary: dict, max_teleports: int = 0) -> dict:
     if summary.get("teleports", 0) > max_teleports:
         issues.append(f"H-3 teleports={summary['teleports']}")
     c = summary.get("audit", {}).get("counters", {})
-    if c.get("recs_executed", 0) > c.get("recs_issued", 0):
+    if c.get("recs_executed", 0) + c.get("recs_cancelled", 0) > c.get("recs_accepted", 0):
         issues.append("H-4 executed more recommendations than issued")
     expected = c.get("recs_proposed", 0) - c.get("recs_rejected_safety", 0) - c.get("recs_rejected_not_connected", 0)
     if c.get("recs_issued", 0) != expected:
