@@ -106,7 +106,14 @@ class KnowledgeBase:
             base = payload.get("base", {})
             rate = base.get("demand", {}).get("rate_veh_s", 2.0)
             net = base.get("network", "heft_l1")
+            noise = next((c["effects"]["mean_system_time_s"] for c in rep.get("comparisons", [])
+                          if c["policy"] == "P0-placebo"), None)
             for c in rep.get("comparisons", []):
+                if c["policy"] == "P0-placebo":
+                    continue
+                if c.get("effects_robust"):
+                    c = {**c, "effects": c["effects_robust"], "basis": "vs mean(P0, placebo)"}
+                c = {**c, "noise": noise}
                 e = c["effects"]
                 txt = (f"{c['policy']} adoption {c['adoption'] * 100:.0f}% acceptance {c['acceptance'] * 100:.0f}% "
                        f"network {net} demand {rate} veh/s group {grp} "
@@ -197,6 +204,17 @@ class KnowledgeBase:
         places = _places(q)
         if places:
             notes.append(_coverage_note(places))
+            nets_needed = {n for p in places for n, ps in PLACES_IN_MODEL.items() if p in ps and n != "heft_l1"} \
+                if not all(p in PLACES_IN_MODEL["heft_l1"] for p in places) else {"heft_l1"}
+            ev_nets = {d.get("network") for d in evidence if d["type"] == "comparison"}
+            if not (nets_needed & ev_nets):
+                notes.append("No benchmark has been run on the network that covers these places "
+                             f"({', '.join(sorted(nets_needed)) or 'not modelled'}); the results below are from "
+                             "other segments and do NOT answer the question.")
+                sufficient = False
+                proposed = {"base": {"network": sorted(nets_needed)[0] if nets_needed else "heft_l2"},
+                            "policies": policies or ["P1", "P2", "P3", "P4"], "adoptions": [0.1, 0.25],
+                            "split": "validation", "n_seeds": 5, "placebo": True}
         for d in docs:
             if d["type"] == "discovery" and (not policies or d.get("policy") in policies):
                 evidence.append(d)
@@ -241,6 +259,11 @@ def _compose(question, evidence, metric, notes, sufficient) -> str:
     e = best["data"]["effects"][metric]
     lo, hi = e["ci95_rel"]
     verdict = "a statistically distinguishable" if e["ci_excludes_zero"] else "no statistically distinguishable"
+    nz = best["data"].get("noise")
+    if nz:
+        lines.append(f"Noise floor in this benchmark (placebo: same traffic, different random seed): "
+                     f"{nz['mean_rel_change'] * 100:+.2f}% [{nz['ci95_rel'][0] * 100:+.2f}, {nz['ci95_rel'][1] * 100:+.2f}]. "
+                     f"Effects are reported {best['data'].get('basis', 'vs P0')}.")
     lines.append(f"Best stored result for '{e['label']}': {best['policy']} at {best['adoption']:.0%} adoption "
                  f"({best['network']}, {best['rate']} veh/s): {e['mean_rel_change'] * 100:+.2f}% "
                  f"[95% CI {lo * 100:+.2f}, {hi * 100:+.2f}] over {e['n']} paired scenarios — {verdict} effect "

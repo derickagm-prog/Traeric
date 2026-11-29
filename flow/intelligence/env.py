@@ -151,6 +151,7 @@ class FlowEnv(gym.Env):
         terminated = not alive
         info = {}
         if terminated:
+            self.real.close()                     # flush SUMO tripinfo before parsing
             info["summary"] = self.real.result().summary()
             self.real = None
             return np.zeros(self.observation_space.shape, np.float32), reward, True, False, info

@@ -17,7 +17,7 @@ def summarize(res) -> dict:
     cat = load_catalog()
     persons = req["vclass"].map(lambda c: cat.classes[c].persons)
     out = {
-        "experiment": cfg.name, "label": res.label, "policy": cfg.policy, "seed": cfg.seed,
+        "experiment": cfg.name, "label": res.label, "policy": cfg.policy, "seed": cfg.seed, "sumo_seed": cfg.sumo_seed,
         "network": cfg.network, "adoption": cfg.adoption, "acceptance": cfg.acceptance,
         "demand_hash": cfg.demand_hash(), "config_hash": cfg.config_hash(), "end_t": res.end_t,
         "provenance": {"geometry": "real (OSM)", "demand": "synthetic", "behaviour": "synthetic",

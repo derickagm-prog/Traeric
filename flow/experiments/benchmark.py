@@ -25,6 +25,11 @@ def build_configs(payload: dict) -> list[ExperimentConfig]:
     for s in ss:
         cfgs.append(base.model_copy(update={"seed": s, "policy": "P0", "adoption": 0.0, "acceptance": 1.0,
                                             "policy_params": {}, "name": f"{payload['group']}_P0"}))
+        if payload.get("placebo", False):
+            # same trips, no policy, different SUMO RNG seed -> null distribution of differences
+            cfgs.append(base.model_copy(update={"seed": s, "policy": "P0", "adoption": 0.0, "acceptance": 1.0,
+                                                "policy_params": {}, "sumo_seed": s + 50000,
+                                                "name": f"{payload['group']}_P0placebo"}))
         for pol in payload.get("policies", ["P4"]):
             for a in payload.get("adoptions", [0.25]):
                 for acc in payload.get("acceptances", [1.0]):

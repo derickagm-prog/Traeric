@@ -201,7 +201,8 @@ def run_learning_lab(payload: dict, job_dir: Path | None = None) -> dict:
     ok = [v for v in prog["validation"] if not v["violations"]]
     if ok:
         sel = min(ok, key=lambda v: v["val_value"])
-        sig = sel["val_ci"][1] < 0
+        ci = sel["val_ci"]
+        sig = len(val) >= 3 and ci[1] == ci[1] and ci[1] < 0     # needs ≥3 unseen seeds and CI < 0
         prog["selected"] = {**sel, "generalises": bool(sig),
                             "note": ("validated improvement on unseen seeds" if sig else
                                      "no statistically distinguishable improvement on unseen seeds — "

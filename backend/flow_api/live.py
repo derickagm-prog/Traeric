@@ -37,7 +37,7 @@ class LiveSession:
             cfg_b = cfg
             self.cfgs = {"B": cfg_b}
             if dual:
-                cfg_a = cfg.model_copy(update={"policy": conventional_policy, "name": cfg.name + "_A"})
+                cfg_a = cfg.model_copy(update={"policy": conventional_policy, "adoption": 0.0, "name": cfg.name + "_A"})
                 assert cfg_a.demand_hash() == cfg_b.demand_hash()   # identical population
                 self.cfgs = {"A": cfg_a, "B": cfg_b}
             self.realities = {k: Reality(c, label=k, backend="traci", record_steps=True) for k, c in self.cfgs.items()}

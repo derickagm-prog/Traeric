@@ -18,7 +18,9 @@ from flow.paths import RESULTS
 
 
 def run_id(cfg: ExperimentConfig) -> str:
-    return f"{cfg.policy}_a{int(round(cfg.adoption * 100)):03d}_c{int(round(cfg.acceptance * 100)):03d}_s{cfg.seed}_{cfg.config_hash()}"
+    ss = f"_ss{cfg.sumo_seed}" if cfg.sumo_seed is not None else ""
+    return (f"{cfg.policy}_a{int(round(cfg.adoption * 100)):03d}_c{int(round(cfg.acceptance * 100)):03d}"
+            f"_s{cfg.seed}{ss}_{cfg.config_hash()}")
 
 
 def run_one(cfg_json: str, group: str, keep_steps: bool = True) -> dict:
@@ -30,7 +32,7 @@ def run_one(cfg_json: str, group: str, keep_steps: bool = True) -> dict:
         return json.loads((out / "summary.json").read_text())
     t0 = time.time()
     try:
-        res = Reality(cfg, label=cfg.policy, backend="libsumo", out_dir=None, record_steps=keep_steps).run()
+        res = Reality(cfg, label=cfg.policy, backend="libsumo", out_dir=None, record_steps=True).run()
         s = res.summary()
         s["wall_time_s"] = round(time.time() - t0, 2)
         s["run_id"] = run_id(cfg)

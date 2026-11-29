@@ -85,6 +85,9 @@ class ExperimentConfig(BaseModel):
     control_interval_s: float = 2.0
     incidents: list[Incident] = Field(default_factory=list)
     comms: CommsConfig = Field(default_factory=CommsConfig)
+    sumo_seed: int | None = Field(None, description="SUMO RNG seed (driver imperfection, lane-change randomness). "
+                                  "Default = seed. Changing ONLY this gives a placebo run: same trips, "
+                                  "different chaotic realisation — used to measure run-to-run noise.")
 
     @field_validator("policy")
     @classmethod
@@ -103,4 +106,5 @@ class ExperimentConfig(BaseModel):
         return hashlib.sha256(json.dumps(self.demand_key(), sort_keys=True).encode()).hexdigest()[:12]
 
     def config_hash(self) -> str:
-        return hashlib.sha256(self.model_dump_json().encode()).hexdigest()[:12]
+        excl = {"sumo_seed"} if self.sumo_seed is None else set()   # keeps hashes of older configs stable
+        return hashlib.sha256(self.model_dump_json(exclude=excl).encode()).hexdigest()[:12]

@@ -33,3 +33,9 @@ def test_audit_ok_and_rejections():
     assert audit_run(bad)["status"] == "rejected"          # a vehicle vanished
     assert audit_run(_summary(collisions=1))["status"] == "flagged"   # veto happens at comparison level
     assert audit_run(_summary(teleports=3))["status"] == "flagged"
+
+
+def test_no_false_certainty_with_few_seeds():
+    e = paired_effect(np.array([100.0, 100.0]), np.array([90.0, 91.0]))
+    assert not e["ci_excludes_zero"]
+    assert np.isnan(e["ci95_rel"][0])

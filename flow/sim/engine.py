@@ -160,7 +160,8 @@ class Reality:
         self.tmp = Path(tempfile.mkdtemp(prefix=f"flow_{self.label}_"))
         self.tripinfo = self.tmp / "tripinfo.xml"
         cmd = ["sumo", "-n", str(self.ni.net_file), "-r", str(self.routes),
-               "--step-length", str(self.cfg.step_length), "--seed", str(self.cfg.seed),
+               "--step-length", str(self.cfg.step_length),
+               "--seed", str(self.cfg.sumo_seed if self.cfg.sumo_seed is not None else self.cfg.seed),
                "--tripinfo-output", str(self.tripinfo), "--tripinfo-output.write-unfinished", "true",
                "--tripinfo-output.write-undeparted", "true", "--device.emissions.probability", "1",
                "--collision.action", "warn", "--time-to-teleport", "300",

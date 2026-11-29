@@ -1,0 +1,85 @@
+{
+ "experiment": "bench_l1_r2_P4",
+ "label": "P4",
+ "policy": "P4",
+ "seed": 2004,
+ "sumo_seed": null,
+ "network": "heft_l1",
+ "adoption": 0.5,
+ "acceptance": 1.0,
+ "demand_hash": "8c43c54381eb",
+ "config_hash": "752e5a411cd2",
+ "end_t": 2008.0,
+ "provenance": {
+  "geometry": "real (OSM)",
+  "demand": "synthetic",
+  "behaviour": "synthetic",
+  "metrics": "simulated (SUMO)"
+ },
+ "trips": {
+  "requested": 2348,
+  "arrived": 2348,
+  "en_route": 0,
+  "not_inserted": 0,
+  "completion_rate": 1.0
+ },
+ "total_system_time_h": 298.3795777777778,
+ "total_person_hours": 389.8769869444444,
+ "mean_system_time_s": 457.481465076661,
+ "mean_travel_time_arrived_s": 455.0204429301533,
+ "p95_system_time_s": 701.7025,
+ "mean_insertion_wait_s": 2.461022146507666,
+ "mean_time_loss_arrived_s": 39.25075383304941,
+ "co2_kg": 7035.48322717,
+ "fuel_kg": 2271.3432974800003,
+ "lane_changes": 17108,
+ "hard_brakes": 7378,
+ "emergency_brakes": 62,
+ "collisions": 1,
+ "teleports": 0,
+ "max_pending": 15,
+ "mean_pending": 2.589890438247012,
+ "max_active": 945,
+ "congested_km_h": 0.020555555555555556,
+ "mean_speed_mps": 23.759581160735443,
+ "speed_std_mean": 3.9973748944667515,
+ "by_profile": {
+  "aggressive": 418.5,
+  "commercial": 485.72,
+  "distracted": 472.98,
+  "impatient": 426.41,
+  "normal": 449.93,
+  "prudent": 486.14
+ },
+ "by_direction": {
+  "NB": 433.26,
+  "SB": 492.62
+ },
+ "connected_mean_system_time_s": 457.96102541630154,
+ "unconnected_mean_system_time_s": 457.02812758906373,
+ "audit": {
+  "filter_rejections": {
+   "below_minimum_speed": 24,
+   "too_close_to_junction": 62,
+   "rate_limited": 19
+  },
+  "counters": {
+   "recs_issued": 1618,
+   "recs_accepted": 1272,
+   "recs_rejected_safety": 105,
+   "recs_proposed": 1723,
+   "recs_maintained": 7459,
+   "recs_executed": 1272,
+   "recs_ignored": 346
+  }
+ },
+ "wall_time_s": 37.64,
+ "run_id": "P4_a050_c100_s2004_752e5a411cd2",
+ "group": "bench_l1_r2",
+ "sentinel": {
+  "status": "flagged",
+  "issues": [
+   "H-2(info) collisions=1"
+  ]
+ }
+}

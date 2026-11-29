@@ -41,11 +41,14 @@ def _get(s: dict, key: str):
 
 def build_report(group: str, payload: dict | None = None) -> dict:
     runs = [r for r in load_group(group) if "error" not in r]
-    base = {r["seed"]: r for r in runs if r["policy"] == "P0"}
+    base = {r["seed"]: r for r in runs if r["policy"] == "P0" and r.get("sumo_seed") is None}
     arms = defaultdict(list)
     for r in runs:
-        if r["policy"] != "P0":
+        if r["policy"] == "P0" and r.get("sumo_seed") is not None:
+            arms[("P0-placebo", 0.0, 1.0)].append(r)
+        elif r["policy"] != "P0":
             arms[(r["policy"], r["adoption"], r["acceptance"])].append(r)
+    placebo = {r["seed"]: r for r in arms.get(("P0-placebo", 0.0, 1.0), [])}
     comparisons = []
     for (pol, ad, acc), rs in sorted(arms.items()):
         rs = [r for r in rs if r["seed"] in base]
@@ -57,6 +60,17 @@ def build_report(group: str, payload: dict | None = None) -> dict:
             a = np.array([_get(base[s], key) for s in seeds_])
             b = np.array([_get(r, key) for r in rs])
             effects[key] = {"label": label, **paired_effect(a, b, hib)}
+        # robust effect: against the mean of two conventional realisations (P0 and P0-placebo),
+        # which halves the influence of one lucky/unlucky chaotic baseline realisation
+        robust = None
+        if placebo and pol != "P0-placebo":
+            ss2 = [s for s in seeds_ if s in placebo]
+            if len(ss2) >= 3:
+                robust = {}
+                for key, label, hib in METRICS:
+                    a = np.array([(_get(base[s], key) + _get(placebo[s], key)) / 2 for s in ss2])
+                    b = np.array([_get(r, key) for r in rs if r["seed"] in ss2])
+                    robust[key] = {"label": label, **paired_effect(a, b, hib)}
         # equity on identical trips, pooled across seeds
         eq_prof, eq_dir, eq_od = [], [], []
         for r in rs:
@@ -80,12 +94,23 @@ def build_report(group: str, payload: dict | None = None) -> dict:
         od_big = od[od["n"] >= 20]
         worst = od_big.sort_values("delta_s", ascending=False).head(1).to_dict("records")
         audits = [r.get("sentinel", {}).get("status", "?") for r in rs]
+        col_a = sum(base[s].get("collisions", 0) for s in seeds_)
+        col_b = sum(r.get("collisions", 0) for r in rs)
+        veto = []
+        eb = effects["emergency_brakes"]
+        if eb["ci_excludes_zero"] and eb["mean_rel_change"] > 0:
+            veto.append(f"emergency braking significantly higher ({eb['mean_rel_change'] * 100:+.1f}%)")
+        if col_b > col_a + 1:
+            veto.append(f"collisions {col_b} vs {col_a} conventional")
+        if audits.count("rejected"):
+            veto.append("run audit rejected")
         comparisons.append({
             "policy": pol, "adoption": ad, "acceptance": acc, "n_seeds": len(rs), "seeds": seeds_,
-            "effects": effects,
+            "effects": effects, "effects_robust": robust,
             "equity": {"by_profile": prof.round(3).to_dict("records"), "by_direction": dire.round(3).to_dict("records"),
                        "worst_od_group": worst},
-            "sentinel": {"statuses": audits, "rejected": audits.count("rejected"),
+            "sentinel": {"statuses": audits, "rejected": audits.count("rejected"), "veto": veto,
+                         "collisions_a": col_a, "collisions_b": col_b,
                          "filter_rejections": _sum_dicts([r["audit"].get("filter_rejections", {}) for r in rs]),
                          "recs_issued": int(sum(r["audit"]["counters"].get("recs_issued", 0) for r in rs)),
                          "recs_accepted": int(sum(r["audit"]["counters"].get("recs_accepted", 0) for r in rs))},
@@ -123,7 +148,10 @@ def to_markdown(rep: dict) -> str:
          "> **Provenance:** road geometry is real (OpenStreetMap). Demand and driver behaviour are "
          "**synthetic**. All numbers below are **simulation outputs**, not measurements of real traffic.", "",
          "Effects are paired by scenario seed (B − A) / A; brackets are bootstrap 95% CIs over seeds; "
-         "✱ = CI excludes zero. With few seeds, treat results as preliminary.", ""]
+         "✱ = CI excludes zero. With few seeds, treat results as preliminary.",
+         "`P0-placebo` (when present) re-runs conventional traffic with only SUMO's random seed changed: its "
+         "spread is the **noise floor** — effects of similar size are indistinguishable from chaotic run-to-run variation.",
+         ""]
     if rep.get("payload"):
         b = rep["payload"].get("base", {})
         L += [f"Network `{b.get('network', '?')}`, demand {b.get('demand', {}).get('rate_veh_s', 2.0)} veh/s, "
@@ -142,7 +170,21 @@ def to_markdown(rep: dict) -> str:
         L.append(f"| {c['policy']} | {c['adoption']:.0%} | {c['acceptance']:.0%} | {c['n_seeds']} | "
                  f"{_fmt(e['mean_system_time_s'])} | {_fmt(e['total_person_hours'])} | {_fmt(e['trips.arrived'])} | "
                  f"{_fmt(e['mean_insertion_wait_s'])} | {_fmt(e['hard_brakes'])} | {_fmt(e['lane_changes'])} | "
-                 f"{_fmt(e['co2_kg'])} | {c['sentinel']['rejected']} rejected |")
+                 f"{_fmt(e['co2_kg'])} | {'VETO: ' + '; '.join(c['sentinel']['veto']) if c['sentinel']['veto'] else 'ok'} |")
+    if any(c.get("effects_robust") for c in rep["comparisons"]):
+        pl = next((c for c in rep["comparisons"] if c["policy"] == "P0-placebo"), None)
+        L += ["", "## Robust effects (vs mean of P0 and P0-placebo realisations)", "",
+              f"Noise floor (placebo vs P0, system time): {_fmt(pl['effects']['mean_system_time_s'])}" if pl else "", "",
+              "| policy | adoption | system time | person-h | entry wait | emergency braking | lane changes | beyond noise? |",
+              "|---|---|---|---|---|---|---|---|"]
+        for c in rep["comparisons"]:
+            r = c.get("effects_robust")
+            if not r:
+                continue
+            beyond = "yes" if r["mean_system_time_s"]["ci_excludes_zero"] else "no"
+            L.append(f"| {c['policy']} | {c['adoption']:.0%} | {_fmt(r['mean_system_time_s'])} | "
+                     f"{_fmt(r['total_person_hours'])} | {_fmt(r['mean_insertion_wait_s'])} | "
+                     f"{_fmt(r['emergency_brakes'])} | {_fmt(r['lane_changes'])} | {beyond} |")
     L += ["", "## Equity (identical trips, pooled over seeds)", ""]
     for c in rep["comparisons"]:
         w = c["equity"]["worst_od_group"]

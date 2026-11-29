@@ -1,0 +1,23 @@
+{
+ "group": "cli",
+ "generated_utc": "2026-11-29T09:23:49+00:00",
+ "payload": null,
+ "n_runs": 1,
+ "baseline_seeds": [
+  2100
+ ],
+ "baseline": {
+  "mean_system_time_s": 711.8008367740159,
+  "total_person_hours": 943.5203583333333,
+  "trips.arrived": 3599.0,
+  "mean_insertion_wait_s": 0.24757500688136466,
+  "p95_system_time_s": 1755.1519999999998,
+  "hard_brakes": 8314.0,
+  "emergency_brakes": 55.0,
+  "lane_changes": 34482.0,
+  "congested_km_h": 0.0019444444444444444,
+  "co2_kg": 17865.58646945
+ },
+ "comparisons": [],
+ "provenance": "geometry real (OSM); demand & behaviour synthetic; all metrics simulated by SUMO"
+}

@@ -77,8 +77,14 @@ def discover_from_group(group: str) -> list[dict]:
         existing[(d.get("group"), d.get("policy"))] = d["id"]
     next_id = max([int(i[2:]) for i in existing.values()], default=0) + 1
     out = []
+    has_placebo = "P0-placebo" in by_pol
+    noise = by_pol.get("P0-placebo", [{}])[0].get("effects", {}).get(KEY) if has_placebo else None
     for pol, comps in sorted(by_pol.items()):
+        if pol == "P0-placebo":
+            continue
         comps = sorted(comps, key=lambda c: c["adoption"])
+        if has_placebo:   # judge against two conventional realisations (noise-floor aware)
+            comps = [{**c, "effects": c.get("effects_robust") or c["effects"]} for c in comps]
         info = STRATEGY.get(pol, {"title": pol, "problem": "", "hypothesis": "", "variables": [], "human": ""})
         good = [c for c in comps if _sig_better(c["effects"][KEY])]
         bad = [c for c in comps if _sig_worse(c["effects"][KEY])]
@@ -136,6 +142,9 @@ def discover_from_group(group: str) -> list[dict]:
                         f"system time at {best['adoption']:.0%} adoption (95% CI {-hi * 100:+.2f} … {-lo * 100:+.2f}). "
                         f"Status: {status}."),
             "provenance": "computed from stored SUMO runs; demand and behaviour synthetic",
+            "noise_floor": noise and {"placebo_rel_change": noise["mean_rel_change"], "ci": noise["ci95_rel"],
+                                      "note": "placebo = identical conventional traffic, different SUMO seed"},
+            "effect_basis": "vs mean(P0, P0-placebo)" if has_placebo else "vs P0 (single realisation)",
         }
         (DISCOVERIES / f"{did}.json").write_text(json.dumps(rec, indent=1, default=float))
         (DISCOVERIES / f"{did}.md").write_text(_md(rec))

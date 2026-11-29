@@ -1,11 +1,30 @@
 {
   "group": "bench_l1_r2",
   "description": "Level-1 (HEFT Kendall slice) benchmark, aggregate demand 2 veh/s (synthetic), P1-P4 vs P0 at 10/25/50% adoption, validation seeds",
-  "base": {"network": "heft_l1", "duration_s": 1200, "cooldown_s": 900, "demand": {"rate_veh_s": 2.0}},
-  "policies": ["P1", "P2", "P3", "P4"],
-  "adoptions": [0.1, 0.25, 0.5],
-  "acceptances": [1.0],
+  "base": {
+    "network": "heft_l1",
+    "duration_s": 1200,
+    "cooldown_s": 900,
+    "demand": {
+      "rate_veh_s": 2.0
+    }
+  },
+  "policies": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "adoptions": [
+    0.1,
+    0.25,
+    0.5
+  ],
+  "acceptances": [
+    1.0
+  ],
   "split": "validation",
   "n_seeds": 5,
-  "workers": 3
+  "workers": 1,
+  "placebo": true
 }
