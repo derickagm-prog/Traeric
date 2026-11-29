@@ -11,7 +11,9 @@ OpenStreetMap geometry, simulates every vehicle in **Eclipse SUMO**, tests coope
 against conventional traffic on *identical* populations, and reports effects with confidence
 intervals — including negative results.
 
-**Status: research prototype, simulation only.** Demand and driver behaviour are synthetic
+**Status: research prototype, simulation only.** First results: [`reports/FIRST_RESULTS.md`](reports/FIRST_RESULTS.md)
+— no strategy is validated yet; the only test-split confirmation attempted was a null result.
+ Demand and driver behaviour are synthetic
 (see `KNOWN_LIMITATIONS.md`). No real-world results, partners, clients or patents exist.
 
 ## What is real and what is not

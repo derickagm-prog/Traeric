@@ -1,0 +1,88 @@
+{
+ "experiment": "bench_l1_r2_test_P3",
+ "label": "P3",
+ "policy": "P3",
+ "seed": 9006,
+ "sumo_seed": null,
+ "network": "heft_l1",
+ "adoption": 0.5,
+ "acceptance": 1.0,
+ "engine_version": 2,
+ "demand_hash": "2b458bce577a",
+ "config_hash": "b2c81c9522d3",
+ "end_t": 2100.0,
+ "provenance": {
+  "geometry": "real (OSM)",
+  "demand": "synthetic",
+  "behaviour": "synthetic",
+  "metrics": "simulated (SUMO)"
+ },
+ "trips": {
+  "requested": 2365,
+  "arrived": 2364,
+  "en_route": 1,
+  "not_inserted": 0,
+  "completion_rate": 0.9995771670190274
+ },
+ "total_system_time_h": 300.06230555555555,
+ "total_person_hours": 393.90463555555556,
+ "mean_system_time_s": 456.7544608879493,
+ "mean_travel_time_arrived_s": 456.2612098138748,
+ "p95_system_time_s": 699.8679999999994,
+ "mean_insertion_wait_s": 0.28828752642706135,
+ "mean_time_loss_arrived_s": 39.41201776649746,
+ "co2_kg": 6837.51061874,
+ "fuel_kg": 2207.82921307,
+ "lane_changes": 17843,
+ "hard_brakes": 7436,
+ "emergency_brakes": 37,
+ "collisions": 0,
+ "teleports": 0,
+ "max_pending": 4,
+ "mean_pending": 0.04880952380952381,
+ "max_active": 924,
+ "congested_km_h": 0.03194444444444444,
+ "mean_speed_mps": 23.33396303715341,
+ "speed_std_mean": 3.8861553000384492,
+ "by_profile": {
+  "aggressive": 418.79,
+  "commercial": 487.71,
+  "distracted": 475.35,
+  "impatient": 427.95,
+  "normal": 450.2,
+  "prudent": 480.22
+ },
+ "by_direction": {
+  "NB": 428.44,
+  "SB": 494.87
+ },
+ "connected_mean_system_time_s": 454.8899088649544,
+ "unconnected_mean_system_time_s": 458.6979101899827,
+ "audit": {
+  "filter_rejections": {
+   "too_close_to_junction": 25,
+   "rate_limited": 6,
+   "below_minimum_speed": 22,
+   "lane_change_too_frequent": 3
+  },
+  "counters": {
+   "recs_issued": 678,
+   "recs_accepted": 549,
+   "recs_rejected_safety": 56,
+   "recs_proposed": 734,
+   "recs_ignored": 129,
+   "recs_maintained": 1549,
+   "recs_executed": 516,
+   "recs_cancelled": 33,
+   "recs_cancelled_context_changed": 20,
+   "recs_cancelled_too_close_to_junction": 13
+  }
+ },
+ "wall_time_s": 50.09,
+ "run_id": "P3_a050_c100_s9006_b2c81c9522d3",
+ "group": "bench_l1_r2_test",
+ "sentinel": {
+  "status": "ok",
+  "issues": []
+ }
+}

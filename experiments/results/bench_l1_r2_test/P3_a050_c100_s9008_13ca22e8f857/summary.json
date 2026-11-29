@@ -1,0 +1,87 @@
+{
+ "experiment": "bench_l1_r2_test_P3",
+ "label": "P3",
+ "policy": "P3",
+ "seed": 9008,
+ "sumo_seed": null,
+ "network": "heft_l1",
+ "adoption": 0.5,
+ "acceptance": 1.0,
+ "engine_version": 2,
+ "demand_hash": "6dcdf30c1afb",
+ "config_hash": "13ca22e8f857",
+ "end_t": 1915.5,
+ "provenance": {
+  "geometry": "real (OSM)",
+  "demand": "synthetic",
+  "behaviour": "synthetic",
+  "metrics": "simulated (SUMO)"
+ },
+ "trips": {
+  "requested": 2341,
+  "arrived": 2341,
+  "en_route": 0,
+  "not_inserted": 0,
+  "completion_rate": 1.0
+ },
+ "total_system_time_h": 294.1152083333333,
+ "total_person_hours": 387.08832083333334,
+ "mean_system_time_s": 452.29164886800515,
+ "mean_travel_time_arrived_s": 451.9935924818454,
+ "p95_system_time_s": 692.75,
+ "mean_insertion_wait_s": 0.2980563861597606,
+ "mean_time_loss_arrived_s": 36.156262281076465,
+ "co2_kg": 6667.5536842599995,
+ "fuel_kg": 2153.15951125,
+ "lane_changes": 16242,
+ "hard_brakes": 6968,
+ "emergency_brakes": 38,
+ "collisions": 0,
+ "teleports": 0,
+ "max_pending": 3,
+ "mean_pending": 0.06917253980683895,
+ "max_active": 936,
+ "congested_km_h": 0.0275,
+ "mean_speed_mps": 24.4655515190147,
+ "speed_std_mean": 3.9310695016242954,
+ "by_profile": {
+  "aggressive": 414.06,
+  "commercial": 463.56,
+  "distracted": 468.37,
+  "impatient": 414.05,
+  "normal": 456.24,
+  "prudent": 472.87
+ },
+ "by_direction": {
+  "NB": 434.48,
+  "SB": 479.66
+ },
+ "connected_mean_system_time_s": 443.1925129533679,
+ "unconnected_mean_system_time_s": 461.198495350803,
+ "audit": {
+  "filter_rejections": {
+   "below_minimum_speed": 24,
+   "too_close_to_junction": 31,
+   "rate_limited": 1
+  },
+  "counters": {
+   "recs_issued": 567,
+   "recs_accepted": 469,
+   "recs_rejected_safety": 56,
+   "recs_proposed": 623,
+   "recs_maintained": 1481,
+   "recs_executed": 446,
+   "recs_ignored": 98,
+   "recs_cancelled": 23,
+   "recs_cancelled_too_close_to_junction": 8,
+   "recs_cancelled_context_changed": 15
+  }
+ },
+ "wall_time_s": 44.49,
+ "run_id": "P3_a050_c100_s9008_13ca22e8f857",
+ "group": "bench_l1_r2_test",
+ "sentinel": {
+  "status": "ok",
+  "issues": []
+ }
+}

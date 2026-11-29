@@ -8,6 +8,7 @@ twelve discovery questions with numbers from that report. Status:
   preliminary  CI excludes zero at one level only, or training-split evidence
   negative     the strategy significantly worsened the objective (published like any other)
   null         no distinguishable effect at any tested adoption level
+  not replicated  was supported/preliminary on validation seeds but failed on the held-out test split
   vetoed       SENTINEL veto: safety indicators significantly worse than conventional traffic
 Causal attribution relies on single-component policies (P1, P2, P3) as ablations of P4: all
 other inputs (trips, seeds, network) are held identical.
@@ -149,6 +150,8 @@ def discover_from_group(group: str) -> list[dict]:
                                       "note": "placebo = identical conventional traffic, different SUMO seed"},
             "effect_basis": "vs mean(P0, P0-placebo)" if has_placebo else "vs P0 (single realisation)",
         }
+        if split == "test":
+            _link_replication(rec, base)
         (DISCOVERIES / f"{did}.json").write_text(json.dumps(rec, indent=1, default=float))
         (DISCOVERIES / f"{did}.md").write_text(_md(rec))
         out.append(rec)
@@ -158,6 +161,31 @@ def discover_from_group(group: str) -> list[dict]:
         except Exception:
             pass
     return out
+
+
+def _link_replication(test_rec: dict, base: dict) -> None:
+    """A held-out test result settles earlier validation-split findings for the same policy, network and demand."""
+    rate = base.get("demand", {}).get("rate_veh_s", 2.0)
+    for p in DISCOVERIES.glob("D-*.json"):
+        d = json.loads(p.read_text())
+        if d["id"] == test_rec["id"] or d.get("policy") != test_rec["policy"]:
+            continue
+        try:
+            rep = json.loads((REPORTS / f"{d['group']}.json").read_text())
+        except FileNotFoundError:
+            continue
+        b = (rep.get("payload") or {}).get("base", {})
+        if (rep.get("payload") or {}).get("split") != "validation" or b.get("network") != base.get("network") \
+                or b.get("demand", {}).get("rate_veh_s", 2.0) != rate:
+            continue
+        confirmed = test_rec["status"] == "validated"
+        d["replication"] = {"test_discovery": test_rec["id"], "test_group": test_rec["group"],
+                            "confirmed": confirmed, "test_status": test_rec["status"]}
+        if d["status"] in ("supported", "preliminary"):
+            d["status"] = "validated" if confirmed else "not replicated"
+        p.write_text(json.dumps(d, indent=1, default=float))
+        p.with_suffix(".md").write_text(_md(d))
+        test_rec["replicates"] = d["id"]
 
 
 def _md(r: dict) -> str:
@@ -180,6 +208,10 @@ def _md(r: dict) -> str:
           f"**Minimum adoption with a significant effect.** {r['min_adoption'] if r['min_adoption'] is not None else 'none'}",
           f"**Stops working at.** {'; '.join(r['stops_working'])}", f"**Transferability.** {r['transferable']}",
           f"**Human translation.** {r['human_translation']}"]
+    if r.get("replication"):
+        rp = r["replication"]
+        L += ["", f"**Held-out test replication:** {'confirmed' if rp['confirmed'] else 'NOT confirmed'} "
+                  f"({rp['test_discovery']}, group `{rp['test_group']}`, status {rp['test_status']})."]
     if r.get("ablation"):
         L += ["", "**Ablation (single components vs combined, Δ system time):**", "```",
               json.dumps(r["ablation"], indent=1), "```"]

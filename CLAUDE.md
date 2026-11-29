@@ -33,7 +33,11 @@ reversible architectural choice, `DECISIONS.md`, in the same commit as the chang
 6. Report negative and null results. Report confidence intervals, not just means.
 7. No decorative metrics, no fake buttons. A UI control either works end to end or is visibly
    disabled with the reason.
-8. An LLM never decides per-vehicle, per-second actions. Control is numeric (heuristics,
+8. Every benchmark includes a **P0-placebo** arm (same trips, different SUMO seed); effects are judged against the
+   mean of ≥ 2 conventional realisations. Only the **test** split can make a finding "validated"; validation-split
+   findings are "supported" until replicated (the discovery engine links replications automatically).
+9. Do not change engine/policy behaviour while a benchmark is running; bump `ENGINE_VERSION` and re-run affected arms.
+10. An LLM never decides per-vehicle, per-second actions. Control is numeric (heuristics,
    optimisation, RL). LLMs may only interpret stored evidence.
 
 ## Safety rules (SENTINEL has veto)

@@ -2,7 +2,7 @@
  "id": "D-0003",
  "group": "bench_l1_r2",
  "policy": "P3",
- "status": "supported",
+ "status": "not replicated",
  "title": "Merge Cooperation",
  "problem": "On-ramp vehicles cannot find gaps; queues form on ramps and merges brake the mainline.",
  "where": "network heft_l1 (HEFT SR 821), all monitored segments",
@@ -390,5 +390,11 @@
   ],
   "note": "placebo = identical conventional traffic, different SUMO seed"
  },
- "effect_basis": "vs mean(P0, P0-placebo)"
+ "effect_basis": "vs mean(P0, P0-placebo)",
+ "replication": {
+  "test_discovery": "D-0011",
+  "test_group": "bench_l1_r2_test",
+  "confirmed": false,
+  "test_status": "null"
+ }
 }
