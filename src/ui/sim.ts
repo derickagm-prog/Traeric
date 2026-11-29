@@ -85,6 +85,7 @@ class Sim {
   private frameListeners = new Set<FrameListener>();
   private pending = new Map<number, (s: Snapshot) => void>();
   private reqId = 0;
+  private selectEpoch = 0;
   private autosaveTimer: ReturnType<typeof setInterval> | null = null;
 
   constructor() {
@@ -141,14 +142,21 @@ class Sim {
         running: f.running,
         tps: f.tps,
         stats: f.stats,
-        selected: f.selected,
-        selectedId: f.selected ? f.selected.id : s.selectedId !== null && f.reset ? null : s.selectedId,
         config: f.config,
         interventionLevel: f.interventionLevel,
       };
+      // A frame that predates the latest select/pick must not undo it.
+      if (f.reset) {
+        this.selectEpoch = 0;
+        patch.selected = null;
+        patch.selectedId = null;
+      } else if (f.selectEpoch >= this.selectEpoch) {
+        patch.selected = f.selected;
+        patch.selectedId = f.selectedId;
+        if (f.selectedId === null && s.follow) patch.follow = false;
+      }
       if (f.reset) {
         patch.events = f.events;
-        patch.selectedId = null;
         patch.observerLock = f.interventionLevel === 'observer' ? true : s.observerLock;
       } else if (f.events.length) {
         const merged = s.events.concat(f.events);
@@ -233,13 +241,13 @@ class Sim {
   // --------------------------------------------------------------- observation
 
   select(id: number | null): void {
-    this.send({ type: 'select', id });
+    this.send({ type: 'select', id, epoch: ++this.selectEpoch });
     this.set({ selectedId: id, selected: id === null ? null : this.state.selected, follow: id === null ? false : this.state.follow });
   }
 
   /** Selects the organism at, or next to, a node. */
   pick(x: number, y: number): void {
-    this.send({ type: 'pick', x: Math.floor(x), y: Math.floor(y) });
+    this.send({ type: 'pick', x: Math.floor(x), y: Math.floor(y), epoch: ++this.selectEpoch });
   }
 
   setFollow(follow: boolean): void {

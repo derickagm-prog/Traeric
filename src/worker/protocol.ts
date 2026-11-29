@@ -32,9 +32,9 @@ export type ToWorker =
   /** Cycles per second; 0 means as fast as the host allows. */
   | { type: 'speed'; tps: number }
   | { type: 'step'; count: number }
-  | { type: 'select'; id: number | null }
+  | { type: 'select'; id: number | null; epoch: number }
   /** Select whatever organism is at, or right next to, this node. */
-  | { type: 'pick'; x: number; y: number }
+  | { type: 'pick'; x: number; y: number; epoch: number }
   | { type: 'intervene'; action: Intervention }
   | { type: 'snapshot'; reqId: number }
   | { type: 'destroy' };
@@ -94,6 +94,9 @@ export interface Frame {
   pulses: Int16Array;
   stats: LiveStats;
   selected: SelectedOrganism | null;
+  /** Id the worker currently has selected, and the selection request it answers. */
+  selectedId: number | null;
+  selectEpoch: number;
   /** Events since the previous frame; the full log if `reset`. */
   events: UEvent[];
   /** Present only when it changed. */

@@ -15,6 +15,7 @@ let acc = 0;
 let last = performance.now();
 let lastFrame = 0;
 let selectedId: number | null = null;
+let selectEpoch = 0;
 let fossil: SelectedOrganism | null = null;
 let reset = true;
 let sentEventSeq = 0;
@@ -33,6 +34,7 @@ function adopt(next: Universe): void {
     if (o.id === selectedId && u) fossil = { ...u.detailOf(o), alive: false, deathCause: cause, deathTick: u.tick };
   };
   selectedId = null;
+  selectEpoch = 0;
   fossil = null;
   reset = true;
   sentEventSeq = 0;
@@ -135,6 +137,8 @@ function buildFrame(now: number): void {
       branchedAt: u.branchedAt,
     },
     selected,
+    selectedId,
+    selectEpoch,
     events,
     reset,
     config: u.config,
@@ -277,6 +281,7 @@ ctx.onmessage = (ev: MessageEvent<ToWorker>) => {
       break;
     case 'select':
       selectedId = msg.id;
+      selectEpoch = msg.epoch;
       fossil = null;
       lastFrame = 0;
       break;
@@ -289,6 +294,7 @@ ctx.onmessage = (ev: MessageEvent<ToWorker>) => {
         }
       }
       selectedId = found ? found.id : null;
+      selectEpoch = msg.epoch;
       fossil = null;
       lastFrame = 0;
       break;
