@@ -1,0 +1,2192 @@
+{
+  "source": "OpenStreetMap API 0.6 (api.openstreetmap.org)",
+  "license": "ODbL 1.0, (c) OpenStreetMap contributors",
+  "retrieved_utc": "2026-11-29T08:47:09+00:00",
+  "method": "relation/full + node/ways at mainline endpoints + map?bbox per interchange",
+  "relations": [
+    "188063",
+    "20814077"
+  ],
+  "requests_this_run": 27,
+  "interchange_boxes": 50,
+  "extra_mainline_ways_by_name": [
+    "1022513189",
+    "1022513190",
+    "982035489",
+    "1140708011",
+    "1022513192",
+    "1022513195",
+    "1022513196",
+    "1022513198",
+    "1022513201",
+    "1022513203",
+    "1022513200",
+    "1022513202",
+    "1022513204",
+    "1022513205",
+    "1022513206",
+    "1022513207",
+    "1022513197",
+    "1022513199",
+    "1022513194",
+    "1022513193",
+    "982035488",
+    "1022513184",
+    "1022513185",
+    "1022513191",
+    "1022513186",
+    "1022513187",
+    "1022513188"
+  ],
+  "counts": {
+    "nodes": 9214,
+    "ways": 1054,
+    "mainline_ways": 488,
+    "ramp_ways": 566
+  },
+  "ramp_terminals": {
+    "4187054491": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Northwest 12th Street"
+      ]
+    },
+    "2912192948": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Northwest 12th Street"
+      ]
+    },
+    "2912192958": {
+      "highway": [
+        "secondary",
+        "secondary_link"
+      ],
+      "names": [
+        "Northwest 12th Street"
+      ]
+    },
+    "12043328327": {
+      "highway": [
+        "motorway"
+      ],
+      "names": [
+        "Dolphin Expressway"
+      ]
+    },
+    "459164813": {
+      "highway": [
+        "motorway"
+      ],
+      "names": [
+        "Dolphin Expressway"
+      ]
+    },
+    "7903825244": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "4187054494": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "2912192957": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "4187054501": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "99011654": {
+      "highway": [
+        "motorway"
+      ],
+      "names": [
+        "Dolphin Expressway"
+      ]
+    },
+    "550058946": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Okeechobee Road"
+      ]
+    },
+    "14300628676": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Okeechobee Road"
+      ]
+    },
+    "550056519": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Okeechobee Road"
+      ]
+    },
+    "99287792": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Okeechobee Road"
+      ]
+    },
+    "2004969730": {
+      "highway": [
+        "trunk",
+        "construction"
+      ],
+      "names": [
+        "Okeechobee Road"
+      ]
+    },
+    "550058875": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Okeechobee Road"
+      ]
+    },
+    "13132128914": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Okeechobee Road"
+      ]
+    },
+    "2004969766": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Okeechobee Road"
+      ]
+    },
+    "2059376658": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Okeechobee Road"
+      ]
+    },
+    "2059376654": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Okeechobee Road"
+      ]
+    },
+    "7165217236": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "98982316": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "98986897": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "6564982090": {
+      "highway": [
+        "services"
+      ],
+      "names": [
+        "Snapper Creek Service Plaza"
+      ]
+    },
+    "7903730196": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "454474635": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Dixie Highway",
+        "South Dixie Highway"
+      ]
+    },
+    "454474638": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "South Dixie Highway"
+      ]
+    },
+    "454474574": {
+      "highway": [
+        "trunk",
+        "tertiary"
+      ],
+      "names": [
+        "South Dixie Highway",
+        "Southwest 336th Street"
+      ]
+    },
+    "2092972283": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "South Dixie Highway"
+      ]
+    },
+    "8332755545": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "South Dixie Highway"
+      ]
+    },
+    "5342638148": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "South Dixie Highway",
+        "Dixie Highway"
+      ]
+    },
+    "2092972282": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "98995289": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "East Frontage Road"
+      ]
+    },
+    "455584384": {
+      "highway": [
+        "primary"
+      ],
+      "names": []
+    },
+    "98995297": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "East Frontage Road"
+      ]
+    },
+    "530846887": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "South Dixie Highway"
+      ]
+    },
+    "99020682": {
+      "highway": [
+        "primary"
+      ],
+      "names": []
+    },
+    "99013439": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Caribbean Boulevard"
+      ]
+    },
+    "9273133291": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "9273133292": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "530846989": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "5347145833": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Caribbean Boulevard"
+      ]
+    },
+    "457603609": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Red Road"
+      ]
+    },
+    "1772543223": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Red Road"
+      ]
+    },
+    "1772543203": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Northwest 57th Avenue"
+      ]
+    },
+    "1772543195": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Northwest 57th Avenue"
+      ]
+    },
+    "1772543167": {
+      "highway": [
+        "trunk",
+        "primary"
+      ],
+      "names": [
+        "Northwest 57th Avenue"
+      ]
+    },
+    "1772543202": {
+      "highway": [
+        "primary",
+        "trunk"
+      ],
+      "names": [
+        "Red Road"
+      ]
+    },
+    "1772543193": {
+      "highway": [
+        "trunk",
+        "primary"
+      ],
+      "names": [
+        "Northwest 57th Avenue"
+      ]
+    },
+    "1772543165": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Northwest 57th Avenue"
+      ]
+    },
+    "1795221980": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Red Road"
+      ]
+    },
+    "5057857132": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "5057857173": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "1772543187": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Red Road"
+      ]
+    },
+    "1772543192": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Northwest 57th Avenue"
+      ]
+    },
+    "98984628": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Southwest 88th Street"
+      ]
+    },
+    "1557173649": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "98994878": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Southwest 88th Street"
+      ]
+    },
+    "456388554": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Southwest 88th Street"
+      ]
+    },
+    "1785618633": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Southwest 88th Street"
+      ]
+    },
+    "1785618621": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Southwest 88th Street"
+      ]
+    },
+    "6895889182": {
+      "highway": [
+        "primary_link"
+      ],
+      "names": []
+    },
+    "1785618636": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Southwest 88th Street"
+      ]
+    },
+    "9413441969": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "9413441973": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "9567919110": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "9413441995": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "1785618637": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Southwest 88th Street"
+      ]
+    },
+    "10755160339": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "1825016124": {
+      "highway": [
+        "primary",
+        "tertiary"
+      ],
+      "names": [
+        "Northwest 106th Street",
+        "Northwest 112th Avenue"
+      ]
+    },
+    "4567536340": {
+      "highway": [
+        "tertiary",
+        "unclassified",
+        "primary"
+      ],
+      "names": [
+        "Northwest 112th Avenue",
+        "Northwest 106th Street"
+      ]
+    },
+    "8899639326": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Southwest 8th Street"
+      ]
+    },
+    "99051623": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Southwest 8th Street"
+      ]
+    },
+    "2004969349": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Southwest 8th Street"
+      ]
+    },
+    "544788862": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Southwest 8th Street"
+      ]
+    },
+    "544791372": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Southwest 8th Street"
+      ]
+    },
+    "544791583": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Southwest 8th Street"
+      ]
+    },
+    "544788885": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Southwest 8th Street"
+      ]
+    },
+    "9515311342": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "5022591217": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "4012469689": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 112th Avenue"
+      ]
+    },
+    "306636277": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 112th Avenue"
+      ]
+    },
+    "4012469696": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "South Allapattah Road"
+      ]
+    },
+    "13520915055": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "South Allapattah Road"
+      ]
+    },
+    "99029094": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "South Allapattah Road",
+        "Southwest 112th Avenue"
+      ]
+    },
+    "11867921946": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "99009327": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "South Allapattah Road"
+      ]
+    },
+    "306636013": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "South Allapattah Road"
+      ]
+    },
+    "99023770": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "South Allapattah Road"
+      ]
+    },
+    "10926291479": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "4012469691": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 112th Avenue",
+        "South Allapattah Road"
+      ]
+    },
+    "457564913": {
+      "highway": [
+        "motorway"
+      ],
+      "names": [
+        "I 75"
+      ]
+    },
+    "5262211566": {
+      "highway": [
+        "motorway"
+      ],
+      "names": [
+        "I 75 EXPR"
+      ]
+    },
+    "480156904": {
+      "highway": [
+        "motorway"
+      ],
+      "names": [
+        "I 75"
+      ]
+    },
+    "6473689077": {
+      "highway": [
+        "primary_link",
+        "unclassified",
+        "primary"
+      ],
+      "names": [
+        "Northwest 186th Street"
+      ]
+    },
+    "6473689937": {
+      "highway": [
+        "motorway"
+      ],
+      "names": [
+        "I 75 EXPR"
+      ]
+    },
+    "480297102": {
+      "highway": [
+        "motorway"
+      ],
+      "names": [
+        "I 75"
+      ]
+    },
+    "6937663016": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Northwest 186th Street"
+      ]
+    },
+    "6937663046": {
+      "highway": [
+        "primary_link",
+        "primary"
+      ],
+      "names": [
+        "Northwest 186th Street"
+      ]
+    },
+    "5058416230": {
+      "highway": [
+        "motorway"
+      ],
+      "names": [
+        "I 75"
+      ]
+    },
+    "98988535": {
+      "highway": [
+        "residential",
+        "primary",
+        "tertiary"
+      ],
+      "names": [
+        "Southwest 117th Avenue"
+      ]
+    },
+    "99054520": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Southwest 40th Street"
+      ]
+    },
+    "99054681": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Southwest 40th Street"
+      ]
+    },
+    "4515303586": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Southwest 40th Street"
+      ]
+    },
+    "1828212437": {
+      "highway": [
+        "primary",
+        "service"
+      ],
+      "names": [
+        "Southwest 40th Street"
+      ]
+    },
+    "9980469303": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "9980469302": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "9980469306": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "1684140735": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Northwest 215th Street"
+      ]
+    },
+    "6564978783": {
+      "highway": [
+        "service"
+      ],
+      "names": [
+        "Southwest Turnpike Highway"
+      ]
+    },
+    "2898463311": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 120th Street"
+      ]
+    },
+    "8930936696": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "99004842": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 120th Street"
+      ]
+    },
+    "99433956": {
+      "highway": [
+        "motorway"
+      ],
+      "names": [
+        "Don Shula Expressway"
+      ]
+    },
+    "12505490454": {
+      "highway": [
+        "motorway"
+      ],
+      "names": [
+        "Don Shula Expressway"
+      ]
+    },
+    "8348473524": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "9408371355": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "9408371358": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "9408371482": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "9408371523": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "99010300": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 120th Street"
+      ]
+    },
+    "2898463306": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 120th Street"
+      ]
+    },
+    "457858557": {
+      "highway": [
+        "motorway"
+      ],
+      "names": [
+        "Don Shula Expressway"
+      ]
+    },
+    "11497460046": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "1682767975": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Northwest 27th Avenue",
+        "Northwest 215th Street",
+        "South University Drive"
+      ]
+    },
+    "1684140722": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Northwest 27th Avenue",
+        "Northwest 215th Street"
+      ]
+    },
+    "1682767977": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Riviero Boulevard",
+        "South University Drive"
+      ]
+    },
+    "5056286992": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Riviero Boulevard",
+        "South University Drive"
+      ]
+    },
+    "5056286971": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Northwest 27th Avenue"
+      ]
+    },
+    "5479007572": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "10029295078": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "South University Drive"
+      ]
+    },
+    "5056286999": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "South University Drive"
+      ]
+    },
+    "4517724214": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "South University Drive"
+      ]
+    },
+    "5056286973": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "5056286969": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "13799285472": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "5056287001": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "5056286997": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "5056286996": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "5056286970": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "99011414": {
+      "highway": [
+        "primary",
+        "unclassified"
+      ],
+      "names": [
+        "Northwest 41st Street"
+      ]
+    },
+    "619613053": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Northwest 41st Street"
+      ]
+    },
+    "1823650713": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Northwest 41st Street"
+      ]
+    },
+    "11016691798": {
+      "highway": [
+        "primary",
+        "unclassified"
+      ],
+      "names": [
+        "Northwest 41st Street"
+      ]
+    },
+    "13132062035": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "99016506": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Northwest 41st Street"
+      ]
+    },
+    "99119292": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Northwest 41st Street"
+      ]
+    },
+    "10694230758": {
+      "highway": [
+        "tertiary"
+      ],
+      "names": [
+        "Northwest 117th Avenue"
+      ]
+    },
+    "1823650715": {
+      "highway": [
+        "unclassified"
+      ],
+      "names": [
+        "Northwest 41st Street"
+      ]
+    },
+    "3696183748": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "4178728133": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "3696183751": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "3922247344": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "1823650707": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Northwest 41st Street"
+      ]
+    },
+    "8123722960": {
+      "highway": [
+        "primary",
+        "secondary"
+      ],
+      "names": [
+        "Southwest 117th Avenue"
+      ]
+    },
+    "8123722959": {
+      "highway": [
+        "secondary",
+        "primary"
+      ],
+      "names": [
+        "Southwest 117th Avenue"
+      ]
+    },
+    "11499272251": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 117th Avenue"
+      ]
+    },
+    "11499272249": {
+      "highway": [
+        "cycleway"
+      ],
+      "names": [
+        "Snapper Creek Trail"
+      ]
+    },
+    "3908766019": {
+      "highway": [
+        "cycleway"
+      ],
+      "names": [
+        "Snapper Creek Trail"
+      ]
+    },
+    "9647731703": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "9647731700": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "9647731704": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "9647731695": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "99005713": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 184th Street"
+      ]
+    },
+    "3696177377": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 184th Street"
+      ]
+    },
+    "99010770": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 184th Street"
+      ]
+    },
+    "3696177355": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 184th Street"
+      ]
+    },
+    "5615086539": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "5615086537": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "9699338077": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "4513395575": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Quail Roost Drive"
+      ]
+    },
+    "3696177360": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Quail Roost Drive"
+      ]
+    },
+    "4513395571": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Quail Roost Drive"
+      ]
+    },
+    "4513395578": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Quail Roost Drive"
+      ]
+    },
+    "3696177353": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "99005725": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "99010742": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "11005308736": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 216th Street"
+      ]
+    },
+    "2031041539": {
+      "highway": [
+        "secondary",
+        "primary"
+      ],
+      "names": [
+        "Southwest 216th Street",
+        "East Frontage Road"
+      ]
+    },
+    "2031041541": {
+      "highway": [
+        "primary",
+        "secondary"
+      ],
+      "names": [
+        "Southwest 216th Street"
+      ]
+    },
+    "3462770360": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 216th Street"
+      ]
+    },
+    "6621358260": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "3462770363": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "3900639898": {
+      "highway": [
+        "cycleway"
+      ],
+      "names": [
+        "Black Creek Trail"
+      ]
+    },
+    "6621360432": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "99136613": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 137th Avenue"
+      ]
+    },
+    "3696172626": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 288th Street"
+      ]
+    },
+    "2898453321": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 288th Street"
+      ]
+    },
+    "2898453320": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 288th Street"
+      ]
+    },
+    "2898453323": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 288th Street"
+      ]
+    },
+    "7826116282": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "14363945346": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 137th Avenue"
+      ]
+    },
+    "2011969648": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 137th Avenue"
+      ]
+    },
+    "3696172513": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 137th Avenue"
+      ]
+    },
+    "9328313626": {
+      "highway": [
+        "secondary_link"
+      ],
+      "names": []
+    },
+    "99029682": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 288th Street"
+      ]
+    },
+    "3696172634": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 288th Street"
+      ]
+    },
+    "2898453325": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 288th Street"
+      ]
+    },
+    "99055161": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 288th Street"
+      ]
+    },
+    "454625120": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 288th Street"
+      ]
+    },
+    "3696172625": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 137th Avenue"
+      ]
+    },
+    "454625203": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "3901563227": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "4178884533": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "10829809631": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "10829809630": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "4178884534": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "4178884536": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "4178884535": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "2011969549": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 137th Avenue"
+      ]
+    },
+    "99048264": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 312th Street",
+        "Southwest 157th Avenue"
+      ]
+    },
+    "4012427846": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 312th Street",
+        "Southwest 157th Avenue"
+      ]
+    },
+    "99049938": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 312th Street"
+      ]
+    },
+    "4511893924": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 312th Street"
+      ]
+    },
+    "99014171": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 312th Street"
+      ]
+    },
+    "4511893920": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 312th Street"
+      ]
+    },
+    "10011765651": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "4012427840": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "4012427842": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "4012427843": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "10018732611": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "10018732614": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "10032323520": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 312th Street"
+      ]
+    },
+    "6473689029": {
+      "highway": [
+        "motorway"
+      ],
+      "names": [
+        "I 75"
+      ]
+    },
+    "6473689079": {
+      "highway": [
+        "motorway"
+      ],
+      "names": [
+        "I 75"
+      ]
+    },
+    "9555394745": {
+      "highway": [
+        "motorway"
+      ],
+      "names": [
+        "I 75 EXPR"
+      ]
+    },
+    "5183518465": {
+      "highway": [
+        "tertiary",
+        "primary"
+      ],
+      "names": [
+        "Northwest 114th Avenue",
+        "Northwest 74th Street"
+      ]
+    },
+    "8986017347": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "8986017346": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "5183518466": {
+      "highway": [
+        "primary",
+        "tertiary"
+      ],
+      "names": [
+        "Northwest 74th Street",
+        "Northwest 114th Avenue"
+      ]
+    },
+    "99433948": {
+      "highway": [
+        "motorway"
+      ],
+      "names": [
+        "Don Shula Expressway"
+      ]
+    },
+    "471527635": {
+      "highway": [
+        "motorway"
+      ],
+      "names": [
+        "Florida's Turnpike"
+      ]
+    },
+    "99030373": {
+      "highway": [
+        "motorway"
+      ],
+      "names": [
+        "Florida's Turnpike"
+      ]
+    },
+    "544788900": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Southwest 8th Street"
+      ]
+    },
+    "544788890": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Southwest 8th Street"
+      ]
+    },
+    "5022591218": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "5022591219": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "8899639360": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "11478096847": {
+      "highway": [
+        "motorway"
+      ],
+      "names": [
+        "Dolphin Expressway"
+      ]
+    },
+    "2645165000": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "4187054490": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Northwest 12th Street"
+      ]
+    },
+    "99047474": {
+      "highway": [
+        "secondary",
+        "secondary_link"
+      ],
+      "names": [
+        "Northwest 12th Street"
+      ]
+    },
+    "7509146756": {
+      "highway": [
+        "service",
+        "tertiary"
+      ],
+      "names": [
+        "Northwest 121st Avenue"
+      ]
+    },
+    "7552763632": {
+      "highway": [
+        "secondary",
+        "secondary_link"
+      ],
+      "names": [
+        "Northwest 12th Street"
+      ]
+    },
+    "4187051585": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Northwest 12th Street"
+      ]
+    },
+    "7552763627": {
+      "highway": [
+        "secondary",
+        "secondary_link"
+      ],
+      "names": [
+        "Northwest 12th Street"
+      ]
+    },
+    "4187054506": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "4187054504": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "4187054503": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "4187054505": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "4187054499": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "13131867205": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "7552503874": {
+      "highway": [
+        "tertiary"
+      ],
+      "names": [
+        "Northwest 121st Avenue"
+      ]
+    },
+    "544789703": {
+      "highway": [
+        "trunk"
+      ],
+      "names": [
+        "Southwest 8th Street"
+      ]
+    },
+    "5057959467": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "9515311759": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "12793491308": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Southwest 152nd Street"
+      ]
+    },
+    "2446694128": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Southwest 152nd Street"
+      ]
+    },
+    "2446694130": {
+      "highway": [
+        "primary",
+        "secondary"
+      ],
+      "names": [
+        "Southwest 152nd Street",
+        "State Road 821 Access Road"
+      ]
+    },
+    "99012361": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Southwest 152nd Street"
+      ]
+    },
+    "2446694132": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Southwest 152nd Street"
+      ]
+    },
+    "8826487538": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "8826487559": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "8826681479": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "8826689687": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "8826681491": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "8826689651": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "2446694127": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Southwest 152nd Street"
+      ]
+    },
+    "3696183749": {
+      "highway": [
+        "unclassified"
+      ],
+      "names": [
+        "Northwest 41st Street"
+      ]
+    },
+    "8899639345": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "99043579": {
+      "highway": [
+        "primary_link",
+        "primary"
+      ],
+      "names": [
+        "Northwest 107th Avenue"
+      ]
+    },
+    "2909598731": {
+      "highway": [
+        "primary"
+      ],
+      "names": [
+        "Northwest 107th Avenue"
+      ]
+    },
+    "6473689081": {
+      "highway": [
+        "motorway"
+      ],
+      "names": [
+        "I 75 EXPR"
+      ]
+    },
+    "3696178532": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 117th Avenue"
+      ]
+    },
+    "99012369": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 117th Avenue"
+      ]
+    },
+    "2696150868": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 117th Avenue"
+      ]
+    },
+    "2913116066": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 117th Avenue"
+      ]
+    },
+    "2913116065": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 117th Avenue"
+      ]
+    },
+    "2913116064": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "Southwest 117th Avenue"
+      ]
+    },
+    "98982160": {
+      "highway": [
+        "secondary"
+      ],
+      "names": [
+        "State Road 821 Access Road",
+        "Southwest 117th Avenue"
+      ]
+    },
+    "8829117154": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "8829117160": {
+      "highway": [
+        "footway"
+      ],
+      "names": []
+    },
+    "12043328326": {
+      "highway": [
+        "motorway"
+      ],
+      "names": [
+        "Dolphin Expressway"
+      ]
+    },
+    "99020225": {
+      "highway": [
+        "secondary_link"
+      ],
+      "names": []
+    },
+    "99020233": {
+      "highway": [
+        "secondary_link",
+        "tertiary"
+      ],
+      "names": []
+    },
+    "99040034": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "5269708625": {
+      "highway": [
+        "service"
+      ],
+      "names": []
+    },
+    "99040042": {
+      "highway": [
+        "secondary",
+        "primary"
+      ],
+      "names": [
+        "Northwest 107th Avenue"
+      ]
+    }
+  },
+  "output": "geography/raw/heft_sr821.osm"
+}

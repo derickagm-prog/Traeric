@@ -1,0 +1,667 @@
+{
+  "network": "heft_l1",
+  "edges": 146,
+  "nodes": 140,
+  "km": {
+    "motorway": 56.3,
+    "motorway_link": 20.06
+  },
+  "lane_count_histogram": {
+    "1": 39,
+    "2": 26,
+    "3": 32,
+    "4": 27,
+    "5": 19,
+    "6": 3
+  },
+  "sources": 16,
+  "sinks": 18,
+  "defaulted_lane_counts": [
+    {
+      "edge": "1135413099",
+      "osm_way": "1135413099",
+      "type": "motorway_link",
+      "lanes_used": 1
+    },
+    {
+      "edge": "842438039",
+      "osm_way": "842438039",
+      "type": "motorway_link",
+      "lanes_used": 1
+    }
+  ],
+  "defaulted_speed_limits": [
+    {
+      "edge": "1001023005",
+      "osm_way": "1001023005",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1001023006",
+      "osm_way": "1001023006",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1001026537",
+      "osm_way": "1001026537",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1001026537",
+      "osm_way": "1549912370",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1015333319",
+      "osm_way": "1015333319",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1020626418#0",
+      "osm_way": "1020626418",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1021566954",
+      "osm_way": "1021566954",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1021566954",
+      "osm_way": "1482678741",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1021566954",
+      "osm_way": "1482678742",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1021566955",
+      "osm_way": "1021566955",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1038993429",
+      "osm_way": "1038993429",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1049837831",
+      "osm_way": "1049837831",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1059847938",
+      "osm_way": "1059847938",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1059847939",
+      "osm_way": "1059847939",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "107384203",
+      "osm_way": "107384203",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "107384208",
+      "osm_way": "107384208",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1095049002",
+      "osm_way": "1095049002",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1095049002",
+      "osm_way": "11107061",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1100782639#0",
+      "osm_way": "1100782639",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "11104031",
+      "osm_way": "11104031",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "11104034#0",
+      "osm_way": "11104034",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "11104034#0",
+      "osm_way": "905692686",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "11104440",
+      "osm_way": "11104440",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "11104440",
+      "osm_way": "38585300",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "11104440",
+      "osm_way": "38585302",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "11104721",
+      "osm_way": "11104721",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "11105120",
+      "osm_way": "11105120",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "11106155",
+      "osm_way": "11106155",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "11106404",
+      "osm_way": "11106404",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "11107323#1",
+      "osm_way": "11107323",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "11107323#1",
+      "osm_way": "1237149095",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "11107323#1",
+      "osm_way": "1237149096",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "11112580",
+      "osm_way": "11112580",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "11113060",
+      "osm_way": "11113060",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "11114830#2",
+      "osm_way": "11114830",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "11114855",
+      "osm_way": "11114855",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1118580430",
+      "osm_way": "1118580430",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1125289616",
+      "osm_way": "1125289616",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1125289616",
+      "osm_way": "455044762",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1125289616",
+      "osm_way": "842438042",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1135413099",
+      "osm_way": "1135413099",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1151977233",
+      "osm_way": "1151977233",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1151977233",
+      "osm_way": "1237941670",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1237648398",
+      "osm_way": "1237648398",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1237803429#0",
+      "osm_way": "1237803429",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1237803431",
+      "osm_way": "1237803431",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1237941662",
+      "osm_way": "1237941662",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1237941663",
+      "osm_way": "1237941663",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1237965576",
+      "osm_way": "1237965576",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1237965576",
+      "osm_way": "1237965577",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1343831287",
+      "osm_way": "11104157",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1343831287",
+      "osm_way": "1343831287",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1343831287",
+      "osm_way": "38553081",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1343831287",
+      "osm_way": "38553082",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "1549912371",
+      "osm_way": "1549912371",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "160436152",
+      "osm_way": "160436152",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "167158248",
+      "osm_way": "167158248",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "167158251",
+      "osm_way": "167158251",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "263931432",
+      "osm_way": "263931432",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "365613258",
+      "osm_way": "365613258",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "365613260",
+      "osm_way": "365613260",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "365613262",
+      "osm_way": "365613262",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "38549809",
+      "osm_way": "38549809",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "38549809",
+      "osm_way": "38549810",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "38549809",
+      "osm_way": "691328779",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "38549833",
+      "osm_way": "38549833",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "454845698",
+      "osm_way": "454845698",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "455078406",
+      "osm_way": "1237965570",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "455078406",
+      "osm_way": "455078406",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "455078408#0",
+      "osm_way": "455078408",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "455078409",
+      "osm_way": "455078409",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "518535305",
+      "osm_way": "518535305",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "518535305",
+      "osm_way": "518535310",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "518535316",
+      "osm_way": "518535316",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "539461512#0",
+      "osm_way": "539461512",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "539465268#0",
+      "osm_way": "1476980762",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "539465268#0",
+      "osm_way": "539465268",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "608199003#0",
+      "osm_way": "11107323",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "608199003#0",
+      "osm_way": "608199003",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "608199003#0",
+      "osm_way": "714402642",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "816913736",
+      "osm_way": "11114830",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "816913736",
+      "osm_way": "816913736",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "816913737",
+      "osm_way": "816913737",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "842438039",
+      "osm_way": "842438039",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "842438040#0",
+      "osm_way": "842438040",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "842438041",
+      "osm_way": "842438041",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "872204101",
+      "osm_way": "872204101",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "872204101",
+      "osm_way": "911681209",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "872204102#0",
+      "osm_way": "872204102",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "872204104#0",
+      "osm_way": "872204104",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "872204107",
+      "osm_way": "872204107",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "87471066",
+      "osm_way": "1237648389",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "87471066",
+      "osm_way": "38549808",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "87471066",
+      "osm_way": "87471066",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "911681210",
+      "osm_way": "911681210",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "982035490",
+      "osm_way": "1237803411",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "982035490",
+      "osm_way": "1237803412",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "982035490",
+      "osm_way": "690043264",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    },
+    {
+      "edge": "982035490",
+      "osm_way": "982035490",
+      "type": "motorway_link",
+      "speed_used_mps": 22.22
+    }
+  ],
+  "issues": [],
+  "netconvert_warnings": [
+    "Warning: Ignoring unsupported placement value 'transition' for edge '87471038'.",
+    "Warning: Ignoring unsupported placement value 'transition' for edge '87471065'.",
+    "Warning: Ignoring unsupported placement value 'transition' for edge '423866112'.",
+    "Warning: Ignoring unsupported placement value 'transition' for edge '513984580'.",
+    "Warning: Ignoring unsupported placement value 'transition' for edge '545019160'.",
+    "Warning: Shape for junction '11497460069' has distance 38.62 to its given position.",
+    "Warning: Shape for junction '456357793' has distance 26.47 to its given position.",
+    "Warning: Shape for junction '456387581' has distance 31.96 to its given position.",
+    "Warning: Shape for junction '457046340' has distance 24.90 to its given position.",
+    "Warning: Shape for junction '9647731699' has distance 21.97 to its given position.",
+    "Warning: Could not set connection from '1001023006_3' to '518535305_6'.",
+    "Warning: Could not set connection from '1001023006_4' to '518535305_7'.",
+    "Warning: Ignoring changeLeft prohibition for '1237803429#0_0' to avoid dead-end",
+    "Warning: Ignoring changeLeft prohibition for '1237803429#0_1' to avoid dead-end",
+    "Warning: Speed of straight connection '167158251_0->1280748836_0' reduced by 11.18 due to turning radius of 32.36 (length=9.19, angle=31.69).",
+    "Warning: Speed of straight connection '167158251_1->1280748836_1' reduced by 9.98 due to turning radius of 38.41 (length=10.96, angle=31.69).",
+    "Warning: Speed of straight connection '455078408#0_1->1135413099_0' reduced by 10.47 due to turning radius of 25.09 (length=8.36, angle=34.71).",
+    "Warning: Speed of straight connection '263931432_0->38549774_0' reduced by 11.18 due to turning radius of 18.13 (length=8.53, angle=43.21).",
+    "Warning: Speed of straight connection '365613260_0->439693075_0' reduced by 8.88 due to turning radius of 27.45 (length=14.55, angle=46.28).",
+    "Warning: 10 total messages of type: Ignoring unsupported placement value '%' for edge '%'.",
+    "Warning: 6 total messages of type: Shape for junction '%' has distance % to its given position.",
+    "Warning: 9 total messages of type: Speed of % connection '%' reduced by % due to turning radius of % (length=%, angle=%)."
+  ],
+  "provenance": {
+    "geometry": "real (OpenStreetMap)",
+    "lanes": "real where tagged, otherwise estimated (netconvert type-map default)",
+    "speed_limits": "real where tagged (maxspeed), otherwise estimated (type-map default); mainline edges without maxspeed inherit the nearest tagged mainline value"
+  },
+  "mainline_speed_inherited": [],
+  "description": "Level 1: HEFT slice SW 152 St .. SW 40 St (Kendall), incl. SR 874 interchange",
+  "bbox": [
+    -80.41,
+    25.615,
+    -80.355,
+    25.745
+  ]
+}

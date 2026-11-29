@@ -1,0 +1,2457 @@
+{
+ "network": "heft_l1",
+ "reference_line_km": 16.778,
+ "nb_path": [
+  "1022513190",
+  "1029509825",
+  "1237648390",
+  "691328778",
+  "1237648396",
+  "1238232497",
+  "11106404",
+  "1118580430",
+  "842438040#0",
+  "842438039",
+  "1100782639#0",
+  "1237648398",
+  "38549833",
+  "1342384227",
+  "1237648399",
+  "1237941659",
+  "1237941660",
+  "38549867",
+  "997356079",
+  "1237965580"
+ ],
+ "sb_path": [
+  "1237941679",
+  "38552991",
+  "997119630",
+  "11113060",
+  "1549912371",
+  "1001026537",
+  "1237803429#0",
+  "1095049002",
+  "1237803428",
+  "982035490",
+  "982035489"
+ ],
+ "entries": [
+  {
+   "id": "in_1022513190",
+   "edge": "1022513190",
+   "lon": -80.378378,
+   "lat": 25.612896,
+   "kind": "boundary",
+   "connection": "external",
+   "dir": "NB",
+   "km": 0.0,
+   "name": "Mainline boundary (NB)"
+  },
+  {
+   "id": "in_38549758",
+   "edge": "38549758",
+   "lon": -80.378262,
+   "lat": 25.612897,
+   "kind": "boundary",
+   "connection": "external",
+   "dir": "NB",
+   "km": 0.0,
+   "name": "Mainline boundary (NB)"
+  },
+  {
+   "id": "in_263931432",
+   "edge": "263931432",
+   "lon": -80.382559,
+   "lat": 25.631564,
+   "kind": "ramp",
+   "connection": "local",
+   "dir": "NB",
+   "km": 4.828,
+   "name": "Southwest 117th Avenue",
+   "merge_km": 4.828,
+   "merge_edge": "1342312296"
+  },
+  {
+   "id": "in_712339104",
+   "edge": "712339104",
+   "lon": -80.382332,
+   "lat": 25.630663,
+   "kind": "ramp",
+   "connection": "local",
+   "dir": "NB",
+   "km": 4.828,
+   "name": "State Road 821 Access Road, Southwest 117th Avenue",
+   "merge_km": 4.828,
+   "merge_edge": "1342312296"
+  },
+  {
+   "id": "in_107384208",
+   "edge": "107384208",
+   "lon": -80.387007,
+   "lat": 25.665502,
+   "kind": "ramp",
+   "connection": "local",
+   "dir": "NB",
+   "km": 6.374,
+   "name": "ramp node 98986897",
+   "merge_km": 6.374,
+   "merge_edge": "1237941660"
+  },
+  {
+   "id": "in_539465268#0",
+   "edge": "539465268#0",
+   "lon": -80.392922,
+   "lat": 25.686004,
+   "kind": "ramp",
+   "connection": "local",
+   "dir": "NB",
+   "km": 8.334,
+   "name": "Southwest 88th Street",
+   "merge_km": 8.334,
+   "merge_edge": "1280748836"
+  },
+  {
+   "id": "in_1038993429",
+   "edge": "1038993429",
+   "lon": -80.387522,
+   "lat": 25.686365,
+   "kind": "ramp",
+   "connection": "local",
+   "dir": "NB",
+   "km": 9.008,
+   "name": "Southwest 88th Street",
+   "merge_km": 9.008,
+   "merge_edge": "1237965575"
+  },
+  {
+   "id": "in_11104440",
+   "edge": "11104440",
+   "lon": -80.383466,
+   "lat": 25.73484,
+   "kind": "ramp",
+   "connection": "local",
+   "dir": "NB",
+   "km": 14.819,
+   "name": "Southwest 117th Avenue",
+   "merge_km": 14.819,
+   "merge_edge": "1514092962"
+  },
+  {
+   "id": "in_1125289616",
+   "edge": "1125289616",
+   "lon": -80.383541,
+   "lat": 25.651602,
+   "kind": "ramp",
+   "connection": "motorway",
+   "dir": "SB",
+   "km": 1.151,
+   "name": "Don Shula Expressway",
+   "merge_km": 1.151,
+   "merge_edge": "1237149091"
+  },
+  {
+   "id": "in_365613260",
+   "edge": "365613260",
+   "lon": -80.382299,
+   "lat": 25.628958,
+   "kind": "ramp",
+   "connection": "local",
+   "dir": "SB",
+   "km": 1.151,
+   "name": "Southwest 117th Avenue",
+   "merge_km": 1.151,
+   "merge_edge": "1237149091"
+  },
+  {
+   "id": "in_365613262",
+   "edge": "365613262",
+   "lon": -80.380521,
+   "lat": 25.627248,
+   "kind": "ramp",
+   "connection": "local",
+   "dir": "SB",
+   "km": 1.151,
+   "name": "Southwest 152nd Street",
+   "merge_km": 1.151,
+   "merge_edge": "1237149091"
+  },
+  {
+   "id": "in_1021566955",
+   "edge": "1021566955",
+   "lon": -80.384199,
+   "lat": 25.650866,
+   "kind": "ramp",
+   "connection": "motorway",
+   "dir": "SB",
+   "km": 3.787,
+   "name": "Don Shula Expressway",
+   "merge_km": 3.787,
+   "merge_edge": "982035489"
+  },
+  {
+   "id": "in_107384203",
+   "edge": "107384203",
+   "lon": -80.387687,
+   "lat": 25.660622,
+   "kind": "ramp",
+   "connection": "local",
+   "dir": "SB",
+   "km": 4.773,
+   "name": "ramp node 8930936696",
+   "merge_km": 4.773,
+   "merge_edge": "1237803428"
+  },
+  {
+   "id": "in_455078409",
+   "edge": "455078409",
+   "lon": -80.385348,
+   "lat": 25.73212,
+   "kind": "ramp",
+   "connection": "local",
+   "dir": "SB",
+   "km": 13.641,
+   "name": "Southwest 40th Street",
+   "merge_km": 13.641,
+   "merge_edge": "38585180"
+  },
+  {
+   "id": "in_912711061",
+   "edge": "912711061",
+   "lon": -80.385111,
+   "lat": 25.750067,
+   "kind": "boundary",
+   "connection": "external",
+   "dir": "SB",
+   "km": 15.6069,
+   "name": "Mainline boundary (SB)"
+  },
+  {
+   "id": "in_1237941679",
+   "edge": "1237941679",
+   "lon": -80.385418,
+   "lat": 25.760646,
+   "kind": "boundary",
+   "connection": "external",
+   "dir": "SB",
+   "km": 16.7784,
+   "name": "Mainline boundary (SB)"
+  }
+ ],
+ "exits": [
+  {
+   "id": "out_365613261",
+   "edge": "365613261",
+   "lon": -80.378526,
+   "lat": 25.627385,
+   "kind": "ramp",
+   "connection": "local",
+   "dir": "NB",
+   "km": 0.972,
+   "name": "Southwest 152nd Street",
+   "diverge_km": 0.972,
+   "diverge_edge": "38549758",
+   "first_ramp_edge": "798541554"
+  },
+  {
+   "id": "out_798541553#0",
+   "edge": "798541553#0",
+   "lon": -80.379031,
+   "lat": 25.627342,
+   "kind": "ramp",
+   "connection": "local",
+   "dir": "NB",
+   "km": 0.972,
+   "name": "Southwest 152nd Street, State Road 821 Access Road",
+   "diverge_km": 0.972,
+   "diverge_edge": "38549758",
+   "first_ramp_edge": "798541554"
+  },
+  {
+   "id": "out_1021566954",
+   "edge": "1021566954",
+   "lon": -80.384231,
+   "lat": 25.650369,
+   "kind": "ramp",
+   "connection": "motorway",
+   "dir": "NB",
+   "km": 3.848,
+   "name": "Don Shula Expressway",
+   "diverge_km": 3.848,
+   "diverge_edge": "1022513190",
+   "first_ramp_edge": "1021566954"
+  },
+  {
+   "id": "out_842438041",
+   "edge": "842438041",
+   "lon": -80.384293,
+   "lat": 25.650298,
+   "kind": "ramp",
+   "connection": "motorway",
+   "dir": "NB",
+   "km": 4.3444,
+   "name": "Don Shula Expressway",
+   "diverge_km": null,
+   "diverge_edge": null
+  },
+  {
+   "id": "out_1549523810",
+   "edge": "1549523810",
+   "lon": -80.385945,
+   "lat": 25.658179,
+   "kind": "ramp",
+   "connection": "local",
+   "dir": "NB",
+   "km": 4.701,
+   "name": "Southwest Turnpike Highway",
+   "diverge_km": 4.701,
+   "diverge_edge": "1238232497",
+   "first_ramp_edge": "11106404"
+  },
+  {
+   "id": "out_1020626418#0",
+   "edge": "1020626418#0",
+   "lon": -80.386801,
+   "lat": 25.686216,
+   "kind": "ramp",
+   "connection": "local",
+   "dir": "NB",
+   "km": 7.698,
+   "name": "Southwest 88th Street",
+   "diverge_km": 7.698,
+   "diverge_edge": "997356080",
+   "first_ramp_edge": "11105120"
+  },
+  {
+   "id": "out_1135413099",
+   "edge": "1135413099",
+   "lon": -80.387277,
+   "lat": 25.686306,
+   "kind": "ramp",
+   "connection": "local",
+   "dir": "NB",
+   "km": 7.698,
+   "name": "ramp node 6895889182",
+   "diverge_km": 7.698,
+   "diverge_edge": "997356080",
+   "first_ramp_edge": "11105120"
+  },
+  {
+   "id": "out_1237965576",
+   "edge": "1237965576",
+   "lon": -80.383011,
+   "lat": 25.723496,
+   "kind": "ramp",
+   "connection": "local",
+   "dir": "NB",
+   "km": 12.345,
+   "name": "Southwest 117th Avenue",
+   "diverge_km": 12.345,
+   "diverge_edge": "997096672",
+   "first_ramp_edge": "911681210"
+  },
+  {
+   "id": "out_872204107",
+   "edge": "872204107",
+   "lon": -80.382887,
+   "lat": 25.723933,
+   "kind": "ramp",
+   "connection": "local",
+   "dir": "NB",
+   "km": 12.345,
+   "name": "Southwest 117th Avenue",
+   "diverge_km": 12.345,
+   "diverge_edge": "997096672",
+   "first_ramp_edge": "911681210"
+  },
+  {
+   "id": "out_1514092962",
+   "edge": "1514092962",
+   "lon": -80.384543,
+   "lat": 25.745164,
+   "kind": "boundary",
+   "connection": "external",
+   "dir": "NB",
+   "km": 15.0623,
+   "name": "Mainline boundary (NB)"
+  },
+  {
+   "id": "out_1237965580",
+   "edge": "1237965580",
+   "lon": -80.385261,
+   "lat": 25.760647,
+   "kind": "boundary",
+   "connection": "external",
+   "dir": "NB",
+   "km": 16.7784,
+   "name": "Mainline boundary (NB)"
+  },
+  {
+   "id": "out_38549756",
+   "edge": "38549756",
+   "lon": -80.378609,
+   "lat": 25.612887,
+   "kind": "boundary",
+   "connection": "external",
+   "dir": "SB",
+   "km": 0.0,
+   "name": "Mainline boundary (SB)"
+  },
+  {
+   "id": "out_982035489",
+   "edge": "982035489",
+   "lon": -80.378494,
+   "lat": 25.61289,
+   "kind": "boundary",
+   "connection": "external",
+   "dir": "SB",
+   "km": 0.0,
+   "name": "Mainline boundary (SB)"
+  },
+  {
+   "id": "out_1015333319",
+   "edge": "1015333319",
+   "lon": -80.382432,
+   "lat": 25.629062,
+   "kind": "ramp",
+   "connection": "local",
+   "dir": "SB",
+   "km": 4.003,
+   "name": "Southwest 117th Avenue",
+   "diverge_km": 4.003,
+   "diverge_edge": "1341231673",
+   "first_ramp_edge": "798545267"
+  },
+  {
+   "id": "out_365613258",
+   "edge": "365613258",
+   "lon": -80.380688,
+   "lat": 25.627444,
+   "kind": "ramp",
+   "connection": "local",
+   "dir": "SB",
+   "km": 4.003,
+   "name": "Southwest 152nd Street",
+   "diverge_km": 4.003,
+   "diverge_edge": "1341231673",
+   "first_ramp_edge": "798545267"
+  },
+  {
+   "id": "out_1237803431",
+   "edge": "1237803431",
+   "lon": -80.388571,
+   "lat": 25.665871,
+   "kind": "ramp",
+   "connection": "local",
+   "dir": "SB",
+   "km": 6.487,
+   "name": "ramp node 98982316",
+   "diverge_km": 6.487,
+   "diverge_edge": "38552991",
+   "first_ramp_edge": "11112580"
+  },
+  {
+   "id": "out_11104034#0",
+   "edge": "11104034#0",
+   "lon": -80.39086,
+   "lat": 25.6861,
+   "kind": "ramp",
+   "connection": "local",
+   "dir": "SB",
+   "km": 8.891,
+   "name": "Southwest 88th Street",
+   "diverge_km": 8.891,
+   "diverge_edge": "455078407",
+   "first_ramp_edge": "11104031"
+  },
+  {
+   "id": "out_539461512#0",
+   "edge": "539461512#0",
+   "lon": -80.391679,
+   "lat": 25.686223,
+   "kind": "ramp",
+   "connection": "local",
+   "dir": "SB",
+   "km": 8.891,
+   "name": "Southwest 88th Street",
+   "diverge_km": 8.891,
+   "diverge_edge": "455078407",
+   "first_ramp_edge": "11104031"
+  }
+ ],
+ "od_pairs": [
+  {
+   "from": "in_1021566955",
+   "to": "out_982035489",
+   "km": 4.447,
+   "edges": 2
+  },
+  {
+   "from": "in_1022513190",
+   "to": "out_1020626418#0",
+   "km": 8.26,
+   "edges": 23
+  },
+  {
+   "from": "in_1022513190",
+   "to": "out_1021566954",
+   "km": 4.403,
+   "edges": 2
+  },
+  {
+   "from": "in_1022513190",
+   "to": "out_1135413099",
+   "km": 8.261,
+   "edges": 24
+  },
+  {
+   "from": "in_1022513190",
+   "to": "out_1237965576",
+   "km": 12.41,
+   "edges": 32
+  },
+  {
+   "from": "in_1022513190",
+   "to": "out_1237965580",
+   "km": 16.62,
+   "edges": 20
+  },
+  {
+   "from": "in_1022513190",
+   "to": "out_1514092962",
+   "km": 14.743,
+   "edges": 31
+  },
+  {
+   "from": "in_1022513190",
+   "to": "out_1549523810",
+   "km": 5.147,
+   "edges": 12
+  },
+  {
+   "from": "in_1022513190",
+   "to": "out_872204107",
+   "km": 12.422,
+   "edges": 34
+  },
+  {
+   "from": "in_1038993429",
+   "to": "out_1015333319",
+   "km": 6.982,
+   "edges": 23
+  },
+  {
+   "from": "in_1038993429",
+   "to": "out_1237803431",
+   "km": 2.881,
+   "edges": 9
+  },
+  {
+   "from": "in_1038993429",
+   "to": "out_1237965576",
+   "km": 4.241,
+   "edges": 11
+  },
+  {
+   "from": "in_1038993429",
+   "to": "out_1514092962",
+   "km": 6.575,
+   "edges": 10
+  },
+  {
+   "from": "in_1038993429",
+   "to": "out_365613258",
+   "km": 7.245,
+   "edges": 26
+  },
+  {
+   "from": "in_1038993429",
+   "to": "out_38549756",
+   "km": 8.837,
+   "edges": 30
+  },
+  {
+   "from": "in_1038993429",
+   "to": "out_872204107",
+   "km": 4.254,
+   "edges": 13
+  },
+  {
+   "from": "in_1038993429",
+   "to": "out_982035489",
+   "km": 8.935,
+   "edges": 16
+  },
+  {
+   "from": "in_107384203",
+   "to": "out_1015333319",
+   "km": 3.515,
+   "edges": 14
+  },
+  {
+   "from": "in_107384203",
+   "to": "out_365613258",
+   "km": 3.778,
+   "edges": 17
+  },
+  {
+   "from": "in_107384203",
+   "to": "out_38549756",
+   "km": 5.371,
+   "edges": 21
+  },
+  {
+   "from": "in_107384203",
+   "to": "out_982035489",
+   "km": 5.468,
+   "edges": 7
+  },
+  {
+   "from": "in_107384208",
+   "to": "out_1020626418#0",
+   "km": 2.296,
+   "edges": 9
+  },
+  {
+   "from": "in_107384208",
+   "to": "out_1135413099",
+   "km": 2.297,
+   "edges": 10
+  },
+  {
+   "from": "in_107384208",
+   "to": "out_1237803431",
+   "km": 0.387,
+   "edges": 3
+  },
+  {
+   "from": "in_107384208",
+   "to": "out_1237965576",
+   "km": 6.446,
+   "edges": 18
+  },
+  {
+   "from": "in_107384208",
+   "to": "out_1237965580",
+   "km": 10.656,
+   "edges": 6
+  },
+  {
+   "from": "in_107384208",
+   "to": "out_1514092962",
+   "km": 8.779,
+   "edges": 17
+  },
+  {
+   "from": "in_107384208",
+   "to": "out_872204107",
+   "km": 6.458,
+   "edges": 20
+  },
+  {
+   "from": "in_11104440",
+   "to": "out_1514092962",
+   "km": 1.119,
+   "edges": 2
+  },
+  {
+   "from": "in_1125289616",
+   "to": "out_1015333319",
+   "km": 2.677,
+   "edges": 7
+  },
+  {
+   "from": "in_1125289616",
+   "to": "out_365613258",
+   "km": 2.94,
+   "edges": 10
+  },
+  {
+   "from": "in_1125289616",
+   "to": "out_38549756",
+   "km": 4.532,
+   "edges": 14
+  },
+  {
+   "from": "in_1237941679",
+   "to": "out_1015333319",
+   "km": 14.711,
+   "edges": 18
+  },
+  {
+   "from": "in_1237941679",
+   "to": "out_1237803431",
+   "km": 10.609,
+   "edges": 4
+  },
+  {
+   "from": "in_1237941679",
+   "to": "out_365613258",
+   "km": 14.974,
+   "edges": 21
+  },
+  {
+   "from": "in_1237941679",
+   "to": "out_38549756",
+   "km": 16.566,
+   "edges": 25
+  },
+  {
+   "from": "in_1237941679",
+   "to": "out_982035489",
+   "km": 16.664,
+   "edges": 11
+  },
+  {
+   "from": "in_263931432",
+   "to": "out_1020626418#0",
+   "km": 6.181,
+   "edges": 18
+  },
+  {
+   "from": "in_263931432",
+   "to": "out_1135413099",
+   "km": 6.182,
+   "edges": 19
+  },
+  {
+   "from": "in_263931432",
+   "to": "out_1237965576",
+   "km": 10.331,
+   "edges": 27
+  },
+  {
+   "from": "in_263931432",
+   "to": "out_1237965580",
+   "km": 14.541,
+   "edges": 15
+  },
+  {
+   "from": "in_263931432",
+   "to": "out_1514092962",
+   "km": 12.664,
+   "edges": 26
+  },
+  {
+   "from": "in_263931432",
+   "to": "out_842438041",
+   "km": 2.189,
+   "edges": 4
+  },
+  {
+   "from": "in_263931432",
+   "to": "out_872204107",
+   "km": 10.343,
+   "edges": 29
+  },
+  {
+   "from": "in_365613260",
+   "to": "out_365613258",
+   "km": 0.276,
+   "edges": 3
+  },
+  {
+   "from": "in_365613260",
+   "to": "out_38549756",
+   "km": 1.868,
+   "edges": 7
+  },
+  {
+   "from": "in_365613262",
+   "to": "out_38549756",
+   "km": 1.595,
+   "edges": 5
+  },
+  {
+   "from": "in_38549758",
+   "to": "out_1020626418#0",
+   "km": 8.24,
+   "edges": 24
+  },
+  {
+   "from": "in_38549758",
+   "to": "out_1135413099",
+   "km": 8.241,
+   "edges": 25
+  },
+  {
+   "from": "in_38549758",
+   "to": "out_1237965576",
+   "km": 12.389,
+   "edges": 33
+  },
+  {
+   "from": "in_38549758",
+   "to": "out_1237965580",
+   "km": 16.6,
+   "edges": 21
+  },
+  {
+   "from": "in_38549758",
+   "to": "out_1514092962",
+   "km": 14.723,
+   "edges": 32
+  },
+  {
+   "from": "in_38549758",
+   "to": "out_1549523810",
+   "km": 5.127,
+   "edges": 13
+  },
+  {
+   "from": "in_38549758",
+   "to": "out_365613261",
+   "km": 1.579,
+   "edges": 5
+  },
+  {
+   "from": "in_38549758",
+   "to": "out_798541553#0",
+   "km": 1.563,
+   "edges": 5
+  },
+  {
+   "from": "in_38549758",
+   "to": "out_872204107",
+   "km": 12.402,
+   "edges": 35
+  },
+  {
+   "from": "in_455078409",
+   "to": "out_1015333319",
+   "km": 11.779,
+   "edges": 30
+  },
+  {
+   "from": "in_455078409",
+   "to": "out_11104034#0",
+   "km": 5.539,
+   "edges": 14
+  },
+  {
+   "from": "in_455078409",
+   "to": "out_1237803431",
+   "km": 7.678,
+   "edges": 16
+  },
+  {
+   "from": "in_455078409",
+   "to": "out_365613258",
+   "km": 12.042,
+   "edges": 33
+  },
+  {
+   "from": "in_455078409",
+   "to": "out_38549756",
+   "km": 13.634,
+   "edges": 37
+  },
+  {
+   "from": "in_455078409",
+   "to": "out_539461512#0",
+   "km": 5.533,
+   "edges": 14
+  },
+  {
+   "from": "in_455078409",
+   "to": "out_982035489",
+   "km": 13.732,
+   "edges": 23
+  },
+  {
+   "from": "in_539465268#0",
+   "to": "out_1015333319",
+   "km": 6.534,
+   "edges": 23
+  },
+  {
+   "from": "in_539465268#0",
+   "to": "out_1237803431",
+   "km": 2.432,
+   "edges": 9
+  },
+  {
+   "from": "in_539465268#0",
+   "to": "out_1237965576",
+   "km": 5.123,
+   "edges": 13
+  },
+  {
+   "from": "in_539465268#0",
+   "to": "out_1514092962",
+   "km": 7.456,
+   "edges": 12
+  },
+  {
+   "from": "in_539465268#0",
+   "to": "out_365613258",
+   "km": 6.797,
+   "edges": 26
+  },
+  {
+   "from": "in_539465268#0",
+   "to": "out_38549756",
+   "km": 8.389,
+   "edges": 30
+  },
+  {
+   "from": "in_539465268#0",
+   "to": "out_872204107",
+   "km": 5.135,
+   "edges": 15
+  },
+  {
+   "from": "in_539465268#0",
+   "to": "out_982035489",
+   "km": 8.487,
+   "edges": 16
+  },
+  {
+   "from": "in_712339104",
+   "to": "out_1020626418#0",
+   "km": 6.211,
+   "edges": 19
+  },
+  {
+   "from": "in_712339104",
+   "to": "out_1135413099",
+   "km": 6.212,
+   "edges": 20
+  },
+  {
+   "from": "in_712339104",
+   "to": "out_1237965576",
+   "km": 10.36,
+   "edges": 28
+  },
+  {
+   "from": "in_712339104",
+   "to": "out_1237965580",
+   "km": 14.571,
+   "edges": 16
+  },
+  {
+   "from": "in_712339104",
+   "to": "out_1514092962",
+   "km": 12.694,
+   "edges": 27
+  },
+  {
+   "from": "in_712339104",
+   "to": "out_842438041",
+   "km": 2.218,
+   "edges": 5
+  },
+  {
+   "from": "in_712339104",
+   "to": "out_872204107",
+   "km": 10.373,
+   "edges": 30
+  },
+  {
+   "from": "in_912711061",
+   "to": "out_1015333319",
+   "km": 13.369,
+   "edges": 30
+  },
+  {
+   "from": "in_912711061",
+   "to": "out_11104034#0",
+   "km": 7.129,
+   "edges": 14
+  },
+  {
+   "from": "in_912711061",
+   "to": "out_1237803431",
+   "km": 9.268,
+   "edges": 16
+  },
+  {
+   "from": "in_912711061",
+   "to": "out_365613258",
+   "km": 13.632,
+   "edges": 33
+  },
+  {
+   "from": "in_912711061",
+   "to": "out_38549756",
+   "km": 15.225,
+   "edges": 37
+  },
+  {
+   "from": "in_912711061",
+   "to": "out_539461512#0",
+   "km": 7.123,
+   "edges": 14
+  },
+  {
+   "from": "in_912711061",
+   "to": "out_982035489",
+   "km": 15.322,
+   "edges": 23
+  }
+ ],
+ "edges": {
+  "1001023005": {
+   "dir": "SB",
+   "km_start": 13.7569,
+   "km_end": 13.7488,
+   "main": false,
+   "lanes": 4,
+   "speed": 22.22,
+   "length": 10.88,
+   "name": ""
+  },
+  "1001023006": {
+   "dir": "SB",
+   "km_start": 13.7413,
+   "km_end": 13.7306,
+   "main": false,
+   "lanes": 5,
+   "speed": 22.22,
+   "length": 12.91,
+   "name": ""
+  },
+  "1001026537": {
+   "dir": "SB",
+   "km_start": 5.3579,
+   "km_end": 5.1931,
+   "main": false,
+   "lanes": 3,
+   "speed": 22.22,
+   "length": 164.81,
+   "name": ""
+  },
+  "1015333318#0": {
+   "dir": "SB",
+   "km_start": 2.0215,
+   "km_end": 1.9936,
+   "main": false,
+   "lanes": 3,
+   "speed": 20.12,
+   "length": 28.08,
+   "name": "State Road 821 Access Road"
+  },
+  "1015333319": {
+   "dir": "SB",
+   "km_start": 2.021,
+   "km_end": 1.9622,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 64.69,
+   "name": ""
+  },
+  "1020626418#0": {
+   "dir": "NB",
+   "km_start": 8.36,
+   "km_end": 8.3844,
+   "main": false,
+   "lanes": 2,
+   "speed": 22.22,
+   "length": 35.62,
+   "name": ""
+  },
+  "1021566954": {
+   "dir": "NB",
+   "km_start": 3.8484,
+   "km_end": 4.3514,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 565.36,
+   "name": ""
+  },
+  "1021566955": {
+   "dir": "SB",
+   "km_start": 4.4,
+   "km_end": 3.7874,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 681.86,
+   "name": ""
+  },
+  "1022513190": {
+   "dir": "NB",
+   "km_start": 0.0,
+   "km_end": 3.838,
+   "main": true,
+   "lanes": 1,
+   "speed": 26.82,
+   "length": 3838.03,
+   "name": "Florida&apos;s Turnpike Thru Lane"
+  },
+  "1029509825": {
+   "dir": "NB",
+   "km_start": 3.8491,
+   "km_end": 4.0868,
+   "main": false,
+   "lanes": 1,
+   "speed": 26.82,
+   "length": 237.8,
+   "name": ""
+  },
+  "1038993429": {
+   "dir": "NB",
+   "km_start": 8.4039,
+   "km_end": 8.4119,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 36.26,
+   "name": ""
+  },
+  "1049837831": {
+   "dir": "SB",
+   "km_start": 13.1204,
+   "km_end": 12.3965,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 726.28,
+   "name": ""
+  },
+  "1049837835": {
+   "dir": "SB",
+   "km_start": 12.3894,
+   "km_end": 11.9983,
+   "main": true,
+   "lanes": 4,
+   "speed": 26.82,
+   "length": 390.47,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "1049837836": {
+   "dir": "SB",
+   "km_start": 11.9904,
+   "km_end": 9.7853,
+   "main": true,
+   "lanes": 3,
+   "speed": 26.82,
+   "length": 2190.81,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "1051271961": {
+   "dir": "NB",
+   "km_start": 8.6365,
+   "km_end": 9.0085,
+   "main": true,
+   "lanes": 4,
+   "speed": 26.82,
+   "length": 367.63,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "1051271962": {
+   "dir": "NB",
+   "km_start": 9.24,
+   "km_end": 9.5097,
+   "main": true,
+   "lanes": 4,
+   "speed": 26.82,
+   "length": 269.69,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "1051754123": {
+   "dir": "SB",
+   "km_start": 7.7643,
+   "km_end": 7.5551,
+   "main": true,
+   "lanes": 4,
+   "speed": 26.82,
+   "length": 210.13,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "1059847938": {
+   "dir": "SB",
+   "km_start": 8.5634,
+   "km_end": 8.5505,
+   "main": false,
+   "lanes": 3,
+   "speed": 22.22,
+   "length": 14.42,
+   "name": ""
+  },
+  "1059847939": {
+   "dir": "SB",
+   "km_start": 8.5434,
+   "km_end": 8.4964,
+   "main": false,
+   "lanes": 6,
+   "speed": 22.22,
+   "length": 49.31,
+   "name": ""
+  },
+  "107384203": {
+   "dir": "SB",
+   "km_start": 5.524,
+   "km_end": 5.3735,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 134.63,
+   "name": ""
+  },
+  "107384208": {
+   "dir": "NB",
+   "km_start": 6.0828,
+   "km_end": 6.247,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 164.62,
+   "name": ""
+  },
+  "1095049002": {
+   "dir": "SB",
+   "km_start": 5.1393,
+   "km_end": 4.7732,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 366.76,
+   "name": ""
+  },
+  "1100782639#0": {
+   "dir": "NB",
+   "km_start": 5.1522,
+   "km_end": 5.2131,
+   "main": false,
+   "lanes": 2,
+   "speed": 22.22,
+   "length": 60.86,
+   "name": ""
+  },
+  "11103832": {
+   "dir": "NB",
+   "km_start": 1.409,
+   "km_end": 1.5513,
+   "main": false,
+   "lanes": 4,
+   "speed": 17.88,
+   "length": 155.98,
+   "name": ""
+  },
+  "11104031": {
+   "dir": "SB",
+   "km_start": 8.891,
+   "km_end": 8.5698,
+   "main": false,
+   "lanes": 2,
+   "speed": 22.22,
+   "length": 379.78,
+   "name": ""
+  },
+  "11104034#0": {
+   "dir": "SB",
+   "km_start": 8.4901,
+   "km_end": 8.3878,
+   "main": false,
+   "lanes": 3,
+   "speed": 22.22,
+   "length": 114.4,
+   "name": ""
+  },
+  "11104440": {
+   "dir": "NB",
+   "km_start": 13.916,
+   "km_end": 14.8187,
+   "main": false,
+   "lanes": 2,
+   "speed": 22.22,
+   "length": 923.67,
+   "name": ""
+  },
+  "11104721": {
+   "dir": "SB",
+   "km_start": 8.3678,
+   "km_end": 8.1765,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 249.94,
+   "name": ""
+  },
+  "11105120": {
+   "dir": "NB",
+   "km_start": 7.6984,
+   "km_end": 8.0722,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 384.16,
+   "name": ""
+  },
+  "11106155": {
+   "dir": "NB",
+   "km_start": 6.258,
+   "km_end": 6.3741,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 116.82,
+   "name": ""
+  },
+  "11106404": {
+   "dir": "NB",
+   "km_start": 4.7006,
+   "km_end": 4.9774,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 276.74,
+   "name": ""
+  },
+  "11107323#1": {
+   "dir": "SB",
+   "km_start": 1.5909,
+   "km_end": 1.3212,
+   "main": false,
+   "lanes": 2,
+   "speed": 22.22,
+   "length": 245.46,
+   "name": ""
+  },
+  "11112580": {
+   "dir": "SB",
+   "km_start": 6.4875,
+   "km_end": 6.269,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 236.18,
+   "name": ""
+  },
+  "11113059": {
+   "dir": "NB",
+   "km_start": 4.6935,
+   "km_end": 4.828,
+   "main": true,
+   "lanes": 4,
+   "speed": 26.82,
+   "length": 124.81,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "11113060": {
+   "dir": "SB",
+   "km_start": 5.7816,
+   "km_end": 5.6068,
+   "main": false,
+   "lanes": 2,
+   "speed": 22.22,
+   "length": 134.13,
+   "name": ""
+  },
+  "11114830#2": {
+   "dir": "NB",
+   "km_start": 13.6721,
+   "km_end": 13.7482,
+   "main": false,
+   "lanes": 2,
+   "speed": 22.22,
+   "length": 97.38,
+   "name": ""
+  },
+  "11114855": {
+   "dir": "SB",
+   "km_start": 14.3488,
+   "km_end": 13.7947,
+   "main": false,
+   "lanes": 2,
+   "speed": 22.22,
+   "length": 580.51,
+   "name": ""
+  },
+  "1118580430": {
+   "dir": "NB",
+   "km_start": 4.9853,
+   "km_end": 5.0221,
+   "main": false,
+   "lanes": 2,
+   "speed": 22.22,
+   "length": 36.71,
+   "name": ""
+  },
+  "1125289616": {
+   "dir": "SB",
+   "km_start": 4.4651,
+   "km_end": 3.8203,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 798.69,
+   "name": ""
+  },
+  "1135413099": {
+   "dir": "NB",
+   "km_start": 8.3911,
+   "km_end": 8.3964,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 11.71,
+   "name": ""
+  },
+  "1151977233": {
+   "dir": "SB",
+   "km_start": 13.75,
+   "km_end": 13.6405,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 165.18,
+   "name": ""
+  },
+  "1237149091": {
+   "dir": "SB",
+   "km_start": 1.1445,
+   "km_end": 0.9461,
+   "main": true,
+   "lanes": 6,
+   "speed": 26.82,
+   "length": 198.43,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "1237149092": {
+   "dir": "NB",
+   "km_start": 1.1704,
+   "km_end": 1.401,
+   "main": false,
+   "lanes": 2,
+   "speed": 17.88,
+   "length": 233.3,
+   "name": ""
+  },
+  "1237455412": {
+   "dir": "NB",
+   "km_start": 2.1046,
+   "km_end": 2.1647,
+   "main": false,
+   "lanes": 3,
+   "speed": 20.12,
+   "length": 58.03,
+   "name": "State Road 821 Access Road"
+  },
+  "1237648390": {
+   "dir": "NB",
+   "km_start": 4.0943,
+   "km_end": 4.5814,
+   "main": true,
+   "lanes": 4,
+   "speed": 26.82,
+   "length": 487.15,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "1237648396": {
+   "dir": "NB",
+   "km_start": 4.6067,
+   "km_end": 4.6183,
+   "main": true,
+   "lanes": 4,
+   "speed": 26.82,
+   "length": 11.67,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "1237648398": {
+   "dir": "NB",
+   "km_start": 5.228,
+   "km_end": 5.2665,
+   "main": false,
+   "lanes": 2,
+   "speed": 22.22,
+   "length": 38.55,
+   "name": ""
+  },
+  "1237648399": {
+   "dir": "NB",
+   "km_start": 5.741,
+   "km_end": 5.9644,
+   "main": true,
+   "lanes": 5,
+   "speed": 26.82,
+   "length": 223.41,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "1237803428": {
+   "dir": "SB",
+   "km_start": 4.7679,
+   "km_end": 4.344,
+   "main": true,
+   "lanes": 5,
+   "speed": 26.82,
+   "length": 431.23,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "1237803429#0": {
+   "dir": "SB",
+   "km_start": 5.1928,
+   "km_end": 5.1473,
+   "main": false,
+   "lanes": 3,
+   "speed": 22.22,
+   "length": 62.73,
+   "name": ""
+  },
+  "1237803431": {
+   "dir": "SB",
+   "km_start": 6.2611,
+   "km_end": 6.174,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 89.8,
+   "name": ""
+  },
+  "1237941659": {
+   "dir": "NB",
+   "km_start": 5.9723,
+   "km_end": 6.3729,
+   "main": true,
+   "lanes": 4,
+   "speed": 26.82,
+   "length": 400.56,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "1237941660": {
+   "dir": "NB",
+   "km_start": 6.3793,
+   "km_end": 6.6405,
+   "main": true,
+   "lanes": 5,
+   "speed": 26.82,
+   "length": 261.17,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "1237941661": {
+   "dir": "SB",
+   "km_start": 7.5471,
+   "km_end": 7.4507,
+   "main": true,
+   "lanes": 3,
+   "speed": 26.82,
+   "length": 95.04,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "1237941662": {
+   "dir": "SB",
+   "km_start": 8.0214,
+   "km_end": 7.7852,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 236.54,
+   "name": ""
+  },
+  "1237941663": {
+   "dir": "SB",
+   "km_start": 8.1724,
+   "km_end": 8.0293,
+   "main": false,
+   "lanes": 2,
+   "speed": 22.22,
+   "length": 143.43,
+   "name": ""
+  },
+  "1237941679": {
+   "dir": "SB",
+   "km_start": 16.7784,
+   "km_end": 7.4507,
+   "main": true,
+   "lanes": 2,
+   "speed": 26.82,
+   "length": 9327.82,
+   "name": "Florida&apos;s Turnpike Thru Lanes"
+  },
+  "1237965575": {
+   "dir": "NB",
+   "km_start": 9.0281,
+   "km_end": 9.232,
+   "main": true,
+   "lanes": 5,
+   "speed": 26.82,
+   "length": 202.39,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "1237965576": {
+   "dir": "SB",
+   "km_start": 12.6674,
+   "km_end": 12.6598,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 16.57,
+   "name": ""
+  },
+  "1237965580": {
+   "dir": "NB",
+   "km_start": 7.4637,
+   "km_end": 16.7784,
+   "main": true,
+   "lanes": 2,
+   "speed": 26.82,
+   "length": 9314.62,
+   "name": "Florida&apos;s Turnpike Thru Lanes"
+  },
+  "1238232497": {
+   "dir": "NB",
+   "km_start": 4.6263,
+   "km_end": 4.6915,
+   "main": true,
+   "lanes": 5,
+   "speed": 26.82,
+   "length": 65.16,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "1280748836": {
+   "dir": "NB",
+   "km_start": 8.3434,
+   "km_end": 8.6285,
+   "main": true,
+   "lanes": 5,
+   "speed": 26.82,
+   "length": 285.09,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "1341231673": {
+   "dir": "SB",
+   "km_start": 4.1482,
+   "km_end": 4.0264,
+   "main": true,
+   "lanes": 4,
+   "speed": 26.82,
+   "length": 115.82,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "1341248570": {
+   "dir": "SB",
+   "km_start": 14.5531,
+   "km_end": 14.3995,
+   "main": true,
+   "lanes": 4,
+   "speed": 26.82,
+   "length": 153.54,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "1341263411": {
+   "dir": "SB",
+   "km_start": 2.0707,
+   "km_end": 2.025,
+   "main": false,
+   "lanes": 4,
+   "speed": 20.12,
+   "length": 45.83,
+   "name": "State Road 821 Access Road"
+  },
+  "1342312296": {
+   "dir": "NB",
+   "km_start": 4.8404,
+   "km_end": 4.8833,
+   "main": true,
+   "lanes": 5,
+   "speed": 26.82,
+   "length": 42.26,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "1342312297": {
+   "dir": "NB",
+   "km_start": 4.9439,
+   "km_end": 5.6394,
+   "main": true,
+   "lanes": 4,
+   "speed": 26.82,
+   "length": 693.61,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "1342384227": {
+   "dir": "NB",
+   "km_start": 5.6469,
+   "km_end": 5.7407,
+   "main": true,
+   "lanes": 5,
+   "speed": 26.82,
+   "length": 93.72,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "1342404640": {
+   "dir": "NB",
+   "km_start": 4.8836,
+   "km_end": 4.9359,
+   "main": true,
+   "lanes": 5,
+   "speed": 26.82,
+   "length": 52.3,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "1343831287": {
+   "dir": "SB",
+   "km_start": 8.4124,
+   "km_end": 8.1759,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 877.65,
+   "name": ""
+  },
+  "1492820084": {
+   "dir": "SB",
+   "km_start": 3.8118,
+   "km_end": 3.6623,
+   "main": false,
+   "lanes": 3,
+   "speed": 20.12,
+   "length": 151.08,
+   "name": "State Road 821 Access Road"
+  },
+  "1514092962": {
+   "dir": "NB",
+   "km_start": 14.8666,
+   "km_end": 15.0623,
+   "main": true,
+   "lanes": 4,
+   "speed": 26.82,
+   "length": 195.69,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "1549523810": {
+   "dir": "NB",
+   "km_start": 5.2269,
+   "km_end": 5.2437,
+   "main": false,
+   "lanes": 1,
+   "speed": 6.71,
+   "length": 17.41,
+   "name": ""
+  },
+  "1549912371": {
+   "dir": "SB",
+   "km_start": 5.6068,
+   "km_end": 5.3722,
+   "main": false,
+   "lanes": 2,
+   "speed": 22.22,
+   "length": 208.39,
+   "name": ""
+  },
+  "160436152": {
+   "dir": "NB",
+   "km_start": 6.2575,
+   "km_end": 6.2666,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 132.09,
+   "name": ""
+  },
+  "167158248": {
+   "dir": "NB",
+   "km_start": 8.4159,
+   "km_end": 9.0085,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 608.48,
+   "name": ""
+  },
+  "167158251": {
+   "dir": "SB",
+   "km_start": 8.3732,
+   "km_end": 8.3342,
+   "main": false,
+   "lanes": 2,
+   "speed": 22.22,
+   "length": 657.88,
+   "name": ""
+  },
+  "263931432": {
+   "dir": "NB",
+   "km_start": 2.1628,
+   "km_end": 2.1659,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 52.34,
+   "name": ""
+  },
+  "365613258": {
+   "dir": "SB",
+   "km_start": 1.6974,
+   "km_end": 1.686,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 36.87,
+   "name": ""
+  },
+  "365613260": {
+   "dir": "SB",
+   "km_start": 1.9446,
+   "km_end": 1.9397,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 29.39,
+   "name": ""
+  },
+  "365613261": {
+   "dir": "NB",
+   "km_start": 1.5575,
+   "km_end": 1.5755,
+   "main": false,
+   "lanes": 1,
+   "speed": 17.88,
+   "length": 48.63,
+   "name": ""
+  },
+  "365613262": {
+   "dir": "SB",
+   "km_start": 1.6519,
+   "km_end": 1.6034,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 49.2,
+   "name": ""
+  },
+  "38549756": {
+   "dir": "SB",
+   "km_start": 0.9381,
+   "km_end": 0.0,
+   "main": true,
+   "lanes": 5,
+   "speed": 26.82,
+   "length": 938.03,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "38549758": {
+   "dir": "NB",
+   "km_start": 0.0,
+   "km_end": 0.95,
+   "main": true,
+   "lanes": 5,
+   "speed": 26.82,
+   "length": 950.32,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "38549774": {
+   "dir": "NB",
+   "km_start": 2.1758,
+   "km_end": 2.2498,
+   "main": false,
+   "lanes": 3,
+   "speed": 20.12,
+   "length": 70.67,
+   "name": "State Road 821 Access Road"
+  },
+  "38549809": {
+   "dir": "NB",
+   "km_start": 4.4303,
+   "km_end": 4.8282,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 391.25,
+   "name": ""
+  },
+  "38549821": {
+   "dir": "SB",
+   "km_start": 4.0029,
+   "km_end": 3.3558,
+   "main": true,
+   "lanes": 3,
+   "speed": 26.82,
+   "length": 653.11,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "38549833": {
+   "dir": "NB",
+   "km_start": 5.2745,
+   "km_end": 5.634,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 359.5,
+   "name": ""
+  },
+  "38549838": {
+   "dir": "SB",
+   "km_start": 5.1654,
+   "km_end": 4.7732,
+   "main": true,
+   "lanes": 4,
+   "speed": 26.82,
+   "length": 394.4,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "38549867": {
+   "dir": "NB",
+   "km_start": 6.6485,
+   "km_end": 7.2143,
+   "main": true,
+   "lanes": 4,
+   "speed": 26.82,
+   "length": 565.85,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "38552991": {
+   "dir": "SB",
+   "km_start": 7.4448,
+   "km_end": 6.5014,
+   "main": true,
+   "lanes": 5,
+   "speed": 26.82,
+   "length": 955.58,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "38583593": {
+   "dir": "SB",
+   "km_start": 9.7774,
+   "km_end": 9.2377,
+   "main": true,
+   "lanes": 4,
+   "speed": 26.82,
+   "length": 537.73,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "38583813": {
+   "dir": "NB",
+   "km_start": 9.5177,
+   "km_end": 10.1089,
+   "main": true,
+   "lanes": 3,
+   "speed": 26.82,
+   "length": 595.19,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "38583917": {
+   "dir": "NB",
+   "km_start": 10.1167,
+   "km_end": 10.1839,
+   "main": true,
+   "lanes": 2,
+   "speed": 26.82,
+   "length": 68.01,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "38584252": {
+   "dir": "NB",
+   "km_start": 10.1918,
+   "km_end": 11.848,
+   "main": true,
+   "lanes": 3,
+   "speed": 26.82,
+   "length": 1657.35,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "38584768": {
+   "dir": "NB",
+   "km_start": 12.3464,
+   "km_end": 14.8181,
+   "main": true,
+   "lanes": 3,
+   "speed": 26.82,
+   "length": 2471.28,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "38584992": {
+   "dir": "SB",
+   "km_start": 13.3534,
+   "km_end": 13.149,
+   "main": true,
+   "lanes": 3,
+   "speed": 26.82,
+   "length": 203.87,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "38585180": {
+   "dir": "SB",
+   "km_start": 13.6307,
+   "km_end": 13.3613,
+   "main": true,
+   "lanes": 4,
+   "speed": 26.82,
+   "length": 269.19,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "38659773": {
+   "dir": "NB",
+   "km_start": 3.4905,
+   "km_end": 4.092,
+   "main": true,
+   "lanes": 3,
+   "speed": 26.82,
+   "length": 595.33,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "439693075": {
+   "dir": "SB",
+   "km_start": 1.9271,
+   "km_end": 1.7026,
+   "main": false,
+   "lanes": 3,
+   "speed": 20.12,
+   "length": 209.73,
+   "name": ""
+  },
+  "454845698": {
+   "dir": "SB",
+   "km_start": 1.3134,
+   "km_end": 1.151,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 163.77,
+   "name": ""
+  },
+  "455078406": {
+   "dir": "NB",
+   "km_start": 8.0783,
+   "km_end": 8.3567,
+   "main": false,
+   "lanes": 4,
+   "speed": 22.22,
+   "length": 313.72,
+   "name": ""
+  },
+  "455078407": {
+   "dir": "SB",
+   "km_start": 9.2297,
+   "km_end": 8.8986,
+   "main": true,
+   "lanes": 5,
+   "speed": 26.82,
+   "length": 339.46,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "455078408#0": {
+   "dir": "NB",
+   "km_start": 8.3601,
+   "km_end": 8.3828,
+   "main": false,
+   "lanes": 2,
+   "speed": 22.22,
+   "length": 24.94,
+   "name": ""
+  },
+  "455078409": {
+   "dir": "NB",
+   "km_start": 13.6218,
+   "km_end": 13.6566,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 61.89,
+   "name": ""
+  },
+  "518535305": {
+   "dir": "SB",
+   "km_start": 13.7238,
+   "km_end": 13.6274,
+   "main": false,
+   "lanes": 6,
+   "speed": 22.22,
+   "length": 98.42,
+   "name": ""
+  },
+  "518535316": {
+   "dir": "SB",
+   "km_start": 13.6195,
+   "km_end": 13.6182,
+   "main": false,
+   "lanes": 3,
+   "speed": 22.22,
+   "length": 1.35,
+   "name": ""
+  },
+  "539461512#0": {
+   "dir": "SB",
+   "km_start": 8.4897,
+   "km_end": 8.4046,
+   "main": false,
+   "lanes": 3,
+   "speed": 22.22,
+   "length": 109.08,
+   "name": ""
+  },
+  "539465268#0": {
+   "dir": "SB",
+   "km_start": 8.3853,
+   "km_end": 8.3734,
+   "main": false,
+   "lanes": 2,
+   "speed": 22.22,
+   "length": 215.76,
+   "name": ""
+  },
+  "608199003#0": {
+   "dir": "SB",
+   "km_start": 1.6956,
+   "km_end": 1.6035,
+   "main": false,
+   "lanes": 2,
+   "speed": 22.22,
+   "length": 83.55,
+   "name": ""
+  },
+  "691328778": {
+   "dir": "NB",
+   "km_start": 4.5894,
+   "km_end": 4.5987,
+   "main": true,
+   "lanes": 5,
+   "speed": 26.82,
+   "length": 9.32,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "712339104": {
+   "dir": "NB",
+   "km_start": 2.071,
+   "km_end": 2.0966,
+   "main": false,
+   "lanes": 4,
+   "speed": 20.12,
+   "length": 23.91,
+   "name": ""
+  },
+  "712339106": {
+   "dir": "NB",
+   "km_start": 2.2597,
+   "km_end": 3.7919,
+   "main": false,
+   "lanes": 2,
+   "speed": 20.12,
+   "length": 1510.38,
+   "name": "State Road 821 Access Road"
+  },
+  "798541545": {
+   "dir": "SB",
+   "km_start": 1.9936,
+   "km_end": 1.9415,
+   "main": false,
+   "lanes": 3,
+   "speed": 20.12,
+   "length": 52.88,
+   "name": ""
+  },
+  "798541553#0": {
+   "dir": "NB",
+   "km_start": 1.5587,
+   "km_end": 1.5902,
+   "main": false,
+   "lanes": 3,
+   "speed": 17.88,
+   "length": 32.79,
+   "name": ""
+  },
+  "798541554": {
+   "dir": "NB",
+   "km_start": 0.9723,
+   "km_end": 1.1625,
+   "main": false,
+   "lanes": 1,
+   "speed": 17.88,
+   "length": 190.67,
+   "name": ""
+  },
+  "798545265": {
+   "dir": "SB",
+   "km_start": 3.6543,
+   "km_end": 2.5651,
+   "main": false,
+   "lanes": 2,
+   "speed": 20.12,
+   "length": 1098.14,
+   "name": "State Road 821 Access Road"
+  },
+  "798545267": {
+   "dir": "SB",
+   "km_start": 4.0027,
+   "km_end": 3.8204,
+   "main": false,
+   "lanes": 2,
+   "speed": 20.12,
+   "length": 185.84,
+   "name": ""
+  },
+  "816913736": {
+   "dir": "NB",
+   "km_start": 13.6151,
+   "km_end": 13.6558,
+   "main": false,
+   "lanes": 2,
+   "speed": 22.22,
+   "length": 42.6,
+   "name": ""
+  },
+  "816913737": {
+   "dir": "SB",
+   "km_start": 13.7907,
+   "km_end": 13.7625,
+   "main": false,
+   "lanes": 3,
+   "speed": 22.22,
+   "length": 53.14,
+   "name": ""
+  },
+  "842438039": {
+   "dir": "NB",
+   "km_start": 5.1379,
+   "km_end": 5.1442,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 6.34,
+   "name": ""
+  },
+  "842438040#0": {
+   "dir": "NB",
+   "km_start": 5.03,
+   "km_end": 5.1299,
+   "main": false,
+   "lanes": 3,
+   "speed": 22.22,
+   "length": 99.82,
+   "name": ""
+  },
+  "842438041": {
+   "dir": "NB",
+   "km_start": 3.8156,
+   "km_end": 4.3444,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 555.3,
+   "name": ""
+  },
+  "872204101": {
+   "dir": "NB",
+   "km_start": 12.5241,
+   "km_end": 12.663,
+   "main": false,
+   "lanes": 3,
+   "speed": 22.22,
+   "length": 146.01,
+   "name": ""
+  },
+  "872204102#0": {
+   "dir": "NB",
+   "km_start": 12.6773,
+   "km_end": 12.683,
+   "main": false,
+   "lanes": 3,
+   "speed": 22.22,
+   "length": 8.64,
+   "name": ""
+  },
+  "872204104#0": {
+   "dir": "NB",
+   "km_start": 12.6877,
+   "km_end": 12.688,
+   "main": false,
+   "lanes": 4,
+   "speed": 22.22,
+   "length": 0.61,
+   "name": ""
+  },
+  "872204107": {
+   "dir": "NB",
+   "km_start": 12.6924,
+   "km_end": 12.7094,
+   "main": false,
+   "lanes": 3,
+   "speed": 22.22,
+   "length": 19.85,
+   "name": ""
+  },
+  "87471036": {
+   "dir": "SB",
+   "km_start": 3.3478,
+   "km_end": 1.1514,
+   "main": true,
+   "lanes": 5,
+   "speed": 26.82,
+   "length": 2195.2,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "87471061": {
+   "dir": "SB",
+   "km_start": 13.12,
+   "km_end": 12.3967,
+   "main": true,
+   "lanes": 3,
+   "speed": 26.82,
+   "length": 724.76,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "87471066": {
+   "dir": "NB",
+   "km_start": 3.8144,
+   "km_end": 4.4226,
+   "main": false,
+   "lanes": 2,
+   "speed": 22.22,
+   "length": 635.84,
+   "name": ""
+  },
+  "87471072": {
+   "dir": "SB",
+   "km_start": 14.3483,
+   "km_end": 13.6409,
+   "main": true,
+   "lanes": 3,
+   "speed": 26.82,
+   "length": 707.45,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "911681210": {
+   "dir": "NB",
+   "km_start": 12.3451,
+   "km_end": 12.5162,
+   "main": false,
+   "lanes": 2,
+   "speed": 22.22,
+   "length": 170.64,
+   "name": ""
+  },
+  "912646780": {
+   "dir": "NB",
+   "km_start": 0.9729,
+   "km_end": 3.4826,
+   "main": true,
+   "lanes": 5,
+   "speed": 26.82,
+   "length": 2509.67,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "912711061": {
+   "dir": "SB",
+   "km_start": 15.6069,
+   "km_end": 14.5534,
+   "main": true,
+   "lanes": 4,
+   "speed": 26.82,
+   "length": 1053.55,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "913460885": {
+   "dir": "SB",
+   "km_start": 8.8895,
+   "km_end": 7.7856,
+   "main": true,
+   "lanes": 3,
+   "speed": 26.82,
+   "length": 1110.48,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "982035489": {
+   "dir": "SB",
+   "km_start": 3.7663,
+   "km_end": 0.0,
+   "main": true,
+   "lanes": 1,
+   "speed": 26.82,
+   "length": 3765.29,
+   "name": "Florida&apos;s Turnpike Thru Lane"
+  },
+  "982035490": {
+   "dir": "SB",
+   "km_start": 4.3386,
+   "km_end": 3.7874,
+   "main": false,
+   "lanes": 1,
+   "speed": 22.22,
+   "length": 542.99,
+   "name": ""
+  },
+  "995509307": {
+   "dir": "SB",
+   "km_start": 2.2421,
+   "km_end": 2.071,
+   "main": false,
+   "lanes": 4,
+   "speed": 20.12,
+   "length": 185.01,
+   "name": "State Road 821 Access Road"
+  },
+  "995509308": {
+   "dir": "SB",
+   "km_start": 2.5572,
+   "km_end": 2.2492,
+   "main": false,
+   "lanes": 3,
+   "speed": 20.12,
+   "length": 333.56,
+   "name": "State Road 821 Access Road"
+  },
+  "997088345": {
+   "dir": "SB",
+   "km_start": 5.7812,
+   "km_end": 5.1654,
+   "main": true,
+   "lanes": 3,
+   "speed": 26.82,
+   "length": 552.78,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "997096672": {
+   "dir": "NB",
+   "km_start": 11.856,
+   "km_end": 12.3261,
+   "main": true,
+   "lanes": 4,
+   "speed": 26.82,
+   "length": 470.5,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "997119630": {
+   "dir": "SB",
+   "km_start": 6.4906,
+   "km_end": 5.7916,
+   "main": true,
+   "lanes": 5,
+   "speed": 26.82,
+   "length": 704.04,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "997154927": {
+   "dir": "SB",
+   "km_start": 4.3378,
+   "km_end": 4.1482,
+   "main": true,
+   "lanes": 4,
+   "speed": 26.82,
+   "length": 175.22,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "997356078": {
+   "dir": "NB",
+   "km_start": 7.6986,
+   "km_end": 8.3324,
+   "main": true,
+   "lanes": 3,
+   "speed": 26.82,
+   "length": 633.68,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "997356079": {
+   "dir": "NB",
+   "km_start": 7.2223,
+   "km_end": 7.4557,
+   "main": true,
+   "lanes": 5,
+   "speed": 26.82,
+   "length": 233.35,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  },
+  "997356080": {
+   "dir": "NB",
+   "km_start": 7.4637,
+   "km_end": 7.6851,
+   "main": true,
+   "lanes": 4,
+   "speed": 26.82,
+   "length": 221.07,
+   "name": "Homestead Extension of Florida&apos;s Turnpike"
+  }
+ },
+ "provenance": "derived from OpenStreetMap geometry via netconvert; names from OSM tags"
+}

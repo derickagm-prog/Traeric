@@ -1,0 +1,40 @@
+# FLOW — driver behaviour profiles and vehicle classes (HUMAN agent)
+#
+# PROVENANCE: synthetic. These are modelling ASSUMPTIONS chosen to span a plausible range of
+# behaviours. They are NOT a measured distribution of South Florida drivers. Calibration
+# against real observations is future work (see KNOWN_LIMITATIONS.md, L-004).
+#
+# Mapping to SUMO (Krauss car-following, LC2013 lane-change model):
+#   tau            desired time headway [s]            -> following distance
+#   sigma          driver imperfection 0..1            -> distraction / speed noise
+#   speed_factor   desired speed / speed limit         -> desired speed
+#   speed_dev      std-dev of speed_factor across vehicles of the profile
+#   action_step    decision interval [s]               -> reaction time (MUST be <= tau, else SUMO is not collision-free)
+#   lc_assertive   accepts smaller gaps when > 1       -> aggressiveness
+#   lc_speed_gain  eagerness to change lane for speed  -> lane-change tendency
+#   lc_cooperative willingness to yield 0..1           -> patience / cooperation
+#   lc_keep_right  eagerness to return right
+#   impatience     0..1, reduces gap acceptance as waiting grows
+#   accept_prob    probability a CONNECTED driver follows a recommendation (multiplied by
+#                  the experiment's global acceptance rate)
+#   instruction_reaction [s] delay between receiving and acting on a recommendation
+
+profiles:
+  prudent:    {tau: 1.6, sigma: 0.25, speed_factor: 0.95, speed_dev: 0.05, action_step: 1.0, lc_assertive: 0.8, lc_speed_gain: 0.5, lc_cooperative: 1.0, lc_keep_right: 1.5, impatience: 0.0, accept_prob: 0.95, instruction_reaction: 2.0}
+  normal:     {tau: 1.2, sigma: 0.40, speed_factor: 1.05, speed_dev: 0.08, action_step: 1.0, lc_assertive: 1.0, lc_speed_gain: 1.0, lc_cooperative: 0.9, lc_keep_right: 1.0, impatience: 0.2, accept_prob: 0.85, instruction_reaction: 3.0}
+  impatient:  {tau: 1.0, sigma: 0.45, speed_factor: 1.12, speed_dev: 0.08, action_step: 1.0, lc_assertive: 1.3, lc_speed_gain: 2.0, lc_cooperative: 0.6, lc_keep_right: 0.6, impatience: 0.6, accept_prob: 0.60, instruction_reaction: 4.0}
+  aggressive: {tau: 0.8, sigma: 0.50, speed_factor: 1.18, speed_dev: 0.10, action_step: 0.5, lc_assertive: 1.8, lc_speed_gain: 3.0, lc_cooperative: 0.3, lc_keep_right: 0.4, impatience: 0.9, accept_prob: 0.40, instruction_reaction: 4.0}
+  distracted: {tau: 1.5, sigma: 0.75, speed_factor: 1.00, speed_dev: 0.12, action_step: 1.0, lc_assertive: 1.0, lc_speed_gain: 0.8, lc_cooperative: 0.8, lc_keep_right: 0.8, impatience: 0.2, accept_prob: 0.70, instruction_reaction: 6.0}
+  commercial: {tau: 1.8, sigma: 0.30, speed_factor: 0.95, speed_dev: 0.04, action_step: 1.0, lc_assertive: 0.9, lc_speed_gain: 0.3, lc_cooperative: 0.9, lc_keep_right: 2.0, impatience: 0.1, accept_prob: 0.85, instruction_reaction: 3.0}
+
+# Vehicle classes: SUMO vClass + physical parameters (generic textbook-range values, synthetic).
+classes:
+  passenger:  {vclass: passenger,  length: 4.6,  min_gap: 2.5, accel: 2.6, decel: 4.5, emergency_decel: 9.0, max_speed: 50.0, emission: HBEFA4/PC_petrol_Euro-6ab,  persons: 1.3}
+  suv:        {vclass: passenger,  length: 5.1,  min_gap: 2.5, accel: 2.3, decel: 4.5, emergency_decel: 8.5, max_speed: 50.0, emission: HBEFA4/PC_petrol_Euro-6ab,  persons: 1.5}
+  motorcycle: {vclass: motorcycle, length: 2.2,  min_gap: 2.0, accel: 4.0, decel: 6.0, emergency_decel: 9.0, max_speed: 55.0, emission: HBEFA4/MC_4S_gt250cc_Euro-5, persons: 1.1}
+  truck:      {vclass: truck,      length: 16.5, min_gap: 3.0, accel: 1.1, decel: 4.0, emergency_decel: 7.0, max_speed: 33.0, emission: HBEFA4/RT_gt32t_Euro-VI_A-C, persons: 1.0}
+
+# Default mixes (synthetic, configurable per experiment)
+default_class_mix:   {passenger: 0.62, suv: 0.25, motorcycle: 0.03, truck: 0.10}
+default_profile_mix: {prudent: 0.20, normal: 0.45, impatient: 0.15, aggressive: 0.08, distracted: 0.12}
+# trucks always use the `commercial` profile

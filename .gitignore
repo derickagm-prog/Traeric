@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+frontend/dist/
+.env
+# generated, reproducible from code + seed
+simulation/scenarios/
+experiments/results/**/*.parquet
+intelligence/checkpoints/*/
+!intelligence/checkpoints/README.md
+knowledge_base/*.sqlite
+*.log
+*.egg-info/
+experiments/jobs/
+.claude/settings.local.json
+intelligence/checkpoints/*/optuna.db

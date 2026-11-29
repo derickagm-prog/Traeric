@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flow-traffic"
+version = "0.1.0"
+description = "FLOW — Autonomous Traffic Intelligence Research Laboratory (SUMO-based research simulator)"
+requires-python = ">=3.11"
+dependencies = [
+  "eclipse-sumo>=1.20", "libsumo>=1.20", "traci>=1.20", "sumolib>=1.20",
+  "numpy", "pandas", "pyarrow", "scipy", "pyyaml", "pydantic>=2", "pyproj",
+  "fastapi", "uvicorn[standard]", "websockets", "psutil",
+  "gymnasium", "optuna",
+]
+
+[project.optional-dependencies]
+rl = ["torch", "stable-baselines3"]
+dev = ["pytest", "httpx"]
+
+[tool.setuptools.packages.find]
+include = ["flow*", "backend*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
