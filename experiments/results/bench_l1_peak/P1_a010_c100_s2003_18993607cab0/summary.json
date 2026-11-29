@@ -1,0 +1,82 @@
+{
+ "experiment": "bench_l1_peak_P1",
+ "label": "P1",
+ "policy": "P1",
+ "seed": 2003,
+ "sumo_seed": null,
+ "network": "heft_l1",
+ "adoption": 0.1,
+ "acceptance": 1.0,
+ "engine_version": 2,
+ "demand_hash": "80a28327a90d",
+ "config_hash": "18993607cab0",
+ "end_t": 1800.0,
+ "provenance": {
+  "geometry": "real (OSM)",
+  "demand": "synthetic",
+  "behaviour": "synthetic",
+  "metrics": "simulated (SUMO)"
+ },
+ "trips": {
+  "requested": 6917,
+  "arrived": 4177,
+  "en_route": 2126,
+  "not_inserted": 614,
+  "completion_rate": 0.6038745120717074
+ },
+ "total_system_time_h": 1638.9376444444442,
+ "total_person_hours": 2152.093538611111,
+ "mean_system_time_s": 852.9963163221049,
+ "mean_travel_time_arrived_s": 576.0070624850371,
+ "p95_system_time_s": 1470.792,
+ "mean_insertion_wait_s": 234.70529420268903,
+ "mean_time_loss_arrived_s": 200.26818530045486,
+ "co2_kg": 18870.407002810003,
+ "fuel_kg": 6092.392577310001,
+ "lane_changes": 35462,
+ "hard_brakes": 42525,
+ "emergency_brakes": 349,
+ "collisions": 0,
+ "teleports": 6,
+ "max_pending": 1716,
+ "mean_pending": 900.9777777777778,
+ "max_active": 3367,
+ "congested_km_h": 2.5391666666666666,
+ "mean_speed_mps": 13.81320026869642,
+ "speed_std_mean": 8.97653681463092,
+ "by_profile": {
+  "aggressive": 798.74,
+  "commercial": 895.42,
+  "distracted": 854.58,
+  "impatient": 851.27,
+  "normal": 840.98,
+  "prudent": 878.62
+ },
+ "by_direction": {
+  "NB": 879.4,
+  "SB": 807.5
+ },
+ "connected_mean_system_time_s": 851.7993504531721,
+ "unconnected_mean_system_time_s": 853.1229976019184,
+ "audit": {
+  "filter_rejections": {},
+  "counters": {
+   "recs_issued": 1164,
+   "recs_accepted": 916,
+   "recs_rejected_safety": 0,
+   "recs_proposed": 1164,
+   "recs_executed": 916,
+   "recs_ignored": 248,
+   "recs_maintained": 6773
+  }
+ },
+ "wall_time_s": 265.99,
+ "run_id": "P1_a010_c100_s2003_18993607cab0",
+ "group": "bench_l1_peak",
+ "sentinel": {
+  "status": "flagged",
+  "issues": [
+   "H-3 teleports=6"
+  ]
+ }
+}

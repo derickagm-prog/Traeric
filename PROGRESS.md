@@ -2,6 +2,34 @@
 
 Updated by ATLAS at the end of every work block. Latest first.
 
+## 2026-11-29 — Session 1, block 2 (validation, real data, frontend)
+
+* **Frontend (VISION) ✅** React 18 + TS + Vite + Tailwind + MapLibre 4 + deck.gl 9: control room with synchronised
+  dual reality, vehicle inspector, A/B metrics with Δ, space-time heatmap, Research Lab (config form, saved
+  experiments, replay, benchmark launcher, jobs, results with CIs/equity/SENTINEL, export), AI Training,
+  Discoveries, Knowledge Base, FLOW Drive emulator with fault injection, FLOW Research public site.
+  typecheck + build pass; Playwright e2e against the live backend verified start/pause/resume/reset/save/replay.
+* **Backend fixes from VISION's report:** NaN/Inf → null in REST + WebSocket, 404 for unknown networks,
+  unescaped OSM names, documented segment-bin semantics.
+* **Real data ✅** FDOT TDA 2025 AADT/K/D/T for HEFT (20 mainline segments, 119 features) → calibration v0:
+  peak-hour aggregate ≈ 7.7 veh/s (L1), ≈ 15.3 veh/s (L2). Base 2 veh/s = off-peak.
+* **Engine v2 (D-018):** found and fixed a libsumo segfault whose root cause was stale lane advice executed on
+  the next edge 2.9 m before a junction; advice is now re-validated at actuation (cancellation conditions).
+  Process-isolated runner (D-017) records native crashes instead of hanging.
+* **Methodology:** placebo control, robust effects vs two baseline realisations, CIs only with n ≥ 3,
+  discovery statuses supported (validation) vs validated (test) vs null/negative/vetoed.
+* **Results so far** (see EXPERIMENT_LOG): 2 veh/s — P3 merge cooperation *supported* (≈ −0.8 %), P1/P4 vetoed
+  for emergency braking, P2 null; 4 veh/s — all null, noise floor ±3.5 %.
+* Tests: 24 passing.
+
+### In progress
+* bench_l1_peak (calibrated peak, P1/P3 @ 10/25 %), bench_l1_r2_test (test-split confirmation of P3),
+  Learning Lab run `lab1_l1_r2_a10` (queued).
+
+### Next
+* Power analysis → replications per scenario; OD-structure calibration (IPF to all FDOT segments);
+  L2 benchmarks; acceptance/comms-fault robustness; PPO training at scale (GPU optional).
+
 ## 2026-11-29 — Session 1 (Phases 0–4 bootstrap)
 
 ### Phase 0 — Environment audit ✅

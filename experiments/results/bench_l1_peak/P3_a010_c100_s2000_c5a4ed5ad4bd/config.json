@@ -1,0 +1,38 @@
+{
+ "name": "bench_l1_peak_P3",
+ "network": "heft_l1",
+ "seed": 2000,
+ "step_length": 0.5,
+ "duration_s": 900.0,
+ "cooldown_s": 900.0,
+ "demand": {
+  "rate_veh_s": 7.73,
+  "arrival": "poisson",
+  "time_profile": "flat",
+  "custom_profile": null,
+  "start_hour": 7.0,
+  "origin_weights": {},
+  "destination_weights": {},
+  "direction_multipliers": {
+   "NB": 1.07,
+   "SB": 0.93
+  },
+  "boundary_weight": 4.0,
+  "distance_decay_km": 25.0,
+  "min_trip_km": 2.0
+ },
+ "class_mix": null,
+ "profile_mix": null,
+ "adoption": 0.1,
+ "acceptance": 1.0,
+ "policy": "P3",
+ "policy_params": {},
+ "control_interval_s": 2.0,
+ "incidents": [],
+ "comms": {
+  "latency_s": 0.0,
+  "loss_prob": 0.0,
+  "gps_error_m": 0.0
+ },
+ "sumo_seed": null
+}

@@ -1,0 +1,82 @@
+{
+ "experiment": "bench_l1_peak_P1",
+ "label": "P1",
+ "policy": "P1",
+ "seed": 2004,
+ "sumo_seed": null,
+ "network": "heft_l1",
+ "adoption": 0.1,
+ "acceptance": 1.0,
+ "engine_version": 2,
+ "demand_hash": "33ba3adb5598",
+ "config_hash": "6caa114faa65",
+ "end_t": 1800.0,
+ "provenance": {
+  "geometry": "real (OSM)",
+  "demand": "synthetic",
+  "behaviour": "synthetic",
+  "metrics": "simulated (SUMO)"
+ },
+ "trips": {
+  "requested": 6956,
+  "arrived": 3969,
+  "en_route": 2362,
+  "not_inserted": 625,
+  "completion_rate": 0.5705865439907993
+ },
+ "total_system_time_h": 1686.183888888889,
+ "total_person_hours": 2211.103397222222,
+ "mean_system_time_s": 872.6656124209316,
+ "mean_travel_time_arrived_s": 581.5983875031494,
+ "p95_system_time_s": 1480.8374999999999,
+ "mean_insertion_wait_s": 237.55211328349625,
+ "mean_time_loss_arrived_s": 207.73131267321745,
+ "co2_kg": 18910.80705054,
+ "fuel_kg": 6105.40079927,
+ "lane_changes": 36029,
+ "hard_brakes": 41370,
+ "emergency_brakes": 341,
+ "collisions": 0,
+ "teleports": 0,
+ "max_pending": 1713,
+ "mean_pending": 917.0508333333333,
+ "max_active": 3459,
+ "congested_km_h": 2.6505555555555556,
+ "mean_speed_mps": 13.582034749623258,
+ "speed_std_mean": 8.920326484698748,
+ "by_profile": {
+  "aggressive": 878.17,
+  "commercial": 900.06,
+  "distracted": 882.02,
+  "impatient": 849.06,
+  "normal": 864.77,
+  "prudent": 884.19
+ },
+ "by_direction": {
+  "NB": 904.84,
+  "SB": 819.52
+ },
+ "connected_mean_system_time_s": 879.6920689655171,
+ "unconnected_mean_system_time_s": 871.8843961661343,
+ "audit": {
+  "filter_rejections": {},
+  "counters": {
+   "recs_issued": 1214,
+   "recs_accepted": 943,
+   "recs_rejected_safety": 0,
+   "recs_proposed": 1214,
+   "recs_maintained": 7242,
+   "recs_executed": 942,
+   "recs_ignored": 271,
+   "recs_cancelled": 1,
+   "recs_cancelled_above_limit_of_current_edge": 1
+  }
+ },
+ "wall_time_s": 257.46,
+ "run_id": "P1_a010_c100_s2004_6caa114faa65",
+ "group": "bench_l1_peak",
+ "sentinel": {
+  "status": "ok",
+  "issues": []
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "experiment": "bench_l1_peak_P1",
+ "label": "P1",
+ "policy": "P1",
+ "seed": 2002,
+ "sumo_seed": null,
+ "network": "heft_l1",
+ "adoption": 0.25,
+ "acceptance": 1.0,
+ "engine_version": 2,
+ "demand_hash": "8be7aff71e90",
+ "config_hash": "14d9c4fe8e08",
+ "end_t": 1800.0,
+ "provenance": {
+  "geometry": "real (OSM)",
+  "demand": "synthetic",
+  "behaviour": "synthetic",
+  "metrics": "simulated (SUMO)"
+ },
+ "trips": {
+  "requested": 6996,
+  "arrived": 4135,
+  "en_route": 2242,
+  "not_inserted": 619,
+  "completion_rate": 0.591052029731275
+ },
+ "total_system_time_h": 1676.3571222222224,
+ "total_person_hours": 2202.7242811111114,
+ "mean_system_time_s": 862.61944539737,
+ "mean_travel_time_arrived_s": 582.3773881499395,
+ "p95_system_time_s": 1466.0974999999999,
+ "mean_insertion_wait_s": 241.11501429388224,
+ "mean_time_loss_arrived_s": 206.23740991535672,
+ "co2_kg": 19179.149611060002,
+ "fuel_kg": 6191.9508564,
+ "lane_changes": 34516,
+ "hard_brakes": 43848,
+ "emergency_brakes": 314,
+ "collisions": 0,
+ "teleports": 1,
+ "max_pending": 1685,
+ "mean_pending": 936.1763888888889,
+ "max_active": 3402,
+ "congested_km_h": 2.5966666666666667,
+ "mean_speed_mps": 13.544785231450925,
+ "speed_std_mean": 8.991913964810708,
+ "by_profile": {
+  "aggressive": 834.01,
+  "commercial": 895.93,
+  "distracted": 859.47,
+  "impatient": 848.45,
+  "normal": 871.05,
+  "prudent": 849.39
+ },
+ "by_direction": {
+  "NB": 911.01,
+  "SB": 780.66
+ },
+ "connected_mean_system_time_s": 869.0894840579709,
+ "unconnected_mean_system_time_s": 860.5020451527226,
+ "audit": {
+  "filter_rejections": {},
+  "counters": {
+   "recs_issued": 2796,
+   "recs_accepted": 2201,
+   "recs_rejected_safety": 0,
+   "recs_proposed": 2796,
+   "recs_ignored": 595,
+   "recs_maintained": 15180,
+   "recs_executed": 2200,
+   "recs_cancelled": 1,
+   "recs_cancelled_above_limit_of_current_edge": 1
+  }
+ },
+ "wall_time_s": 266.34,
+ "run_id": "P1_a025_c100_s2002_14d9c4fe8e08",
+ "group": "bench_l1_peak",
+ "sentinel": {
+  "status": "flagged",
+  "issues": [
+   "H-3 teleports=1"
+  ]
+ }
+}

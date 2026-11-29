@@ -1,0 +1,7 @@
+{
+  "run": "lab1_l1_r2_a10",
+  "description": "First Learning Lab run: constrained Bayesian optimisation of the cooperative policy on L1 at the base demand (2 veh/s) and 10% adoption. Train seeds 1000-1002, validation seeds 2010-2014 (disjoint from benchmark seeds 2000-2004).",
+  "base": {"network": "heft_l1", "duration_s": 1200, "cooldown_s": 900, "demand": {"rate_veh_s": 2.0}},
+  "adoption": 0.1, "n_trials": 12, "train_seeds": 3, "val_seeds": 5, "val_offset": 10, "top_k": 2,
+  "workers": 3, "max_minutes": 60
+}

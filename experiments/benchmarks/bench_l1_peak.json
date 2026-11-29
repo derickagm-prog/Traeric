@@ -1,6 +1,6 @@
 {
   "group": "bench_l1_peak",
-  "description": "Level-1 at FDOT-calibrated (v0) peak-hour demand: P1-P4 vs P0 at 10/25% adoption, placebo, validation seeds",
+  "description": "Level-1 at FDOT-calibrated (v0) peak-hour demand: P1 (wave absorption) and P3 (merge cooperation, best at 2 veh/s) vs P0 at 10/25% adoption, placebo, validation seeds. Scope reduced for CPU budget (P2/P4 null or vetoed at lower demand).",
   "demand_provenance": "calibrated v0 (aggregate level + NB/SB split fitted to FDOT 2025 AADT*K*D); OD structure synthetic",
   "base": {
     "network": "heft_l1",
@@ -16,9 +16,7 @@
   },
   "policies": [
     "P1",
-    "P2",
-    "P3",
-    "P4"
+    "P3"
   ],
   "adoptions": [
     0.1,
