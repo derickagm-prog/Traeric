@@ -334,6 +334,25 @@ describe('D10 genome-length limits are not retroactive', () => {
   });
 });
 
+describe('D11 node energy is a 32-bit integer and creator injections can overflow it', () => {
+  // universe.ts:180 `cells = new Int32Array(n)`; injectEnergy (universe.ts:1011) adds without a bound
+  // other than `amount <= initialEnergy`, and initialEnergy itself is unbounded (energyPerCell is not clamped).
+  const rich = () => Universe.create(cfg({ seed: 'overflow', energyPerCell: 10_000_000, primordialCount: 0 }));
+
+  it.fails('injecting a large amount onto one node keeps the books balanced', () => {
+    const u = rich();
+    expect(u.injectEnergy(0, 0, 0, 2_500_000_000).ok).toBe(true);
+    expect(violations(u)).toEqual([]);
+  });
+
+  it('what actually happens: the node wraps to a negative energy and 2^32 units vanish from the total', () => {
+    const u = rich();
+    u.injectEnergy(0, 0, 0, 2_500_000_000);
+    expect(u.cells[0]).toBeLessThan(0);
+    expect(u.expectedEnergy() - u.totalEnergy()).toBe(2 ** 32);
+  });
+});
+
 describe('notes: behaviour that is consistent but may surprise', () => {
   it('branch() works on an observer universe and is counted there as an intervention', () => {
     const u = Universe.create(cfg({ seed: 'observed', interventionLevel: 'observer' }));

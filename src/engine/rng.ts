@@ -7,7 +7,7 @@ export class RNG {
   s: number;
 
   constructor(seed: number) {
-    this.s = seed >>> 0;
+    this.s = seed | 0;
   }
 
   /** Uniform float in [0, 1). */

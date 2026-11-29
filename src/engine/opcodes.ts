@@ -59,7 +59,7 @@ export const OP_INFO: OpInfo[] = [
   { name: 'SHARE', kind: 'action', desc: 'Give part of own energy to the organism ahead.' },
   { name: 'ATTACK', kind: 'action', desc: 'Take energy from the organism ahead.' },
   { name: 'REPLICATE', kind: 'action', desc: 'Copy own genome (with possible mutations) into a free neighbouring node.' },
-  { name: 'EMIT', kind: 'action', desc: 'Write r0 as a signal on the current node.' },
+  { name: 'EMIT', kind: 'action', desc: 'Write a signal on the current node: (r0 mod 255) + 1, so it is always 1-255.' },
   { name: 'IF_Z', kind: 'control', desc: 'Run the next instruction only if r0 == 0.' },
   { name: 'IF_NZ', kind: 'control', desc: 'Run the next instruction only if r0 != 0.' },
   { name: 'IF_GT', kind: 'control', desc: 'Run the next instruction only if r0 > r1.' },

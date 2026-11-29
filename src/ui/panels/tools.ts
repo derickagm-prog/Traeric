@@ -37,12 +37,12 @@ export const TOOL_LABEL: Record<ToolKind, string> = {
 };
 
 export const TOOL_HINT: Record<ToolKind, string> = {
-  inject: 'Click a node to place the energy.',
-  drain: 'Click a node to empty the area around it.',
-  spawn: 'Click a free node to place the organism.',
-  message: 'Click a node to write the signal around it.',
-  addSource: 'Click a node to place the core.',
-  removeSource: 'Click near a core to remove it.',
+  inject: 'Click or tap a node to place the energy.',
+  drain: 'Click or tap a node to empty the area around it.',
+  spawn: 'Click or tap a free node to place the organism.',
+  message: 'Click or tap a node to write the signal around it.',
+  addSource: 'Click or tap a node to place the core.',
+  removeSource: 'Click or tap near a core to remove it.',
 };
 
 let state: ToolState = {

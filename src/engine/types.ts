@@ -173,6 +173,10 @@ export interface Sample {
 }
 
 export interface Totals {
+  /** Primordial organisms actually placed at the origin. */
+  founders: number;
+  /** Organisms placed later by the creator. */
+  spawned: number;
   births: number;
   deaths: number;
   starved: number;
@@ -213,6 +217,8 @@ export interface Snapshot {
   totals: Totals;
   interval: { births: number; deaths: number; acts: number[] };
   popPeak: number;
+  /** True while the universe has no living organism and has already recorded it. */
+  silent?: boolean;
   /** Tick this universe branched from another one, or -1. */
   branchedAt: number;
 }

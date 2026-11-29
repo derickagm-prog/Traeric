@@ -263,7 +263,11 @@ ctx.onmessage = (ev: MessageEvent<ToWorker>) => {
       lastFrame = 0;
       break;
     case 'restore':
-      adopt(msg.branchSeed ? Universe.branch(msg.snapshot, msg.branchSeed) : Universe.restore(msg.snapshot));
+      try {
+        adopt(msg.branchSeed ? Universe.branch(msg.snapshot, msg.branchSeed) : Universe.restore(msg.snapshot));
+      } catch (err) {
+        post({ type: 'error', message: err instanceof Error ? err.message : 'That universe could not be loaded.' });
+      }
       lastFrame = 0;
       break;
     case 'run':

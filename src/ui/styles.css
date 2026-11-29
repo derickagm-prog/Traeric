@@ -373,13 +373,13 @@ input[type='range'] {
   background: #000;
 }
 .origin-hero {
-  min-height: min(46dvh, 420px);
+  min-height: min(34dvh, 340px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  gap: 44px;
-  padding: 72px 0 52px;
+  gap: 36px;
+  padding: 56px 0 36px;
   text-align: center;
 }
 .origin-point {
@@ -406,7 +406,7 @@ input[type='range'] {
   max-width: 480px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
   animation: fade-up 1.4s ease-out 2.2s both;
 }
 .origin-saved {
@@ -452,21 +452,24 @@ input[type='range'] {
   font-size: 12px;
   min-height: 2.9em;
 }
+.o-slider input {
+  min-height: 22px;
+}
 .o-hint.center {
   min-height: 0;
 }
 .origin .seg button,
-.origin input,
+.origin input:not([type='range']),
 .origin select,
 .origin .btn {
-  min-height: 42px;
+  min-height: 40px;
 }
 .origin .btn.icon-btn {
-  width: 42px;
+  width: 40px;
 }
 .begin {
-  margin-top: 10px;
-  min-height: 54px;
+  margin-top: 4px;
+  min-height: 52px;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.9);
   background: #f4f7fb;
@@ -1052,6 +1055,10 @@ input[type='range'] {
   background: var(--ok);
   color: #04120b;
   flex: none;
+}
+.conserve .conserve-mark {
+  color: #04120b;
+  font-size: 12px;
 }
 .conserve.bad .conserve-mark {
   background: var(--danger);
@@ -2060,6 +2067,9 @@ input[type='range'] {
     padding-left: 2px;
     padding-right: 2px;
   }
+  .lin th {
+    letter-spacing: 0.02em;
+  }
   .lin td {
     height: 44px;
   }
@@ -2088,7 +2098,7 @@ input[type='range'] {
     grid-template-columns: 1fr;
   }
   .origin .seg button,
-  .origin input,
+  .origin input:not([type='range']),
   .origin select,
   .origin .btn {
     min-height: 46px;

@@ -24,6 +24,9 @@ const MAX_HISTORY = 1500;
 const MAX_EXTINCT_SPECIES = 400;
 const MAX_PULSES = 600;
 const PRIMORDIAL_ENERGY = 200;
+const MAX_ENERGY_PER_CELL = 10000;
+/** No node may hold more than this, which keeps node energy far inside 32-bit range. */
+const MAX_CELL_ENERGY = 1_000_000_000;
 /** A species is "established" once this many of its members are alive at once. */
 const ESTABLISHED = 10;
 
@@ -69,6 +72,8 @@ export const LAW_LIMITS: Record<string, [number, number]> = {
 
 function emptyTotals(): Totals {
   return {
+    founders: 0,
+    spawned: 0,
     births: 0,
     deaths: 0,
     starved: 0,
@@ -127,6 +132,7 @@ export class Universe {
   branchedAt = -1;
   private disabled = new Uint8Array(NUM_OPS);
   private anyDead = false;
+  private silent = false;
   /** Flat [kind, x1, y1, x2, y2] records for the renderer. */
   private pulses: number[] = [];
   /** Optional observer hook; must not change the universe. */
@@ -144,7 +150,7 @@ export class Universe {
     u.size = Math.max(8, Math.min(256, Math.floor(config.size)));
     u.n = u.size * u.size;
     u.allocate();
-    u.initialEnergy = Math.max(1, Math.floor(config.energyPerCell)) * u.n;
+    u.initialEnergy = Math.max(1, Math.min(MAX_ENERGY_PER_CELL, Math.floor(config.energyPerCell) || 1)) * u.n;
     u.memoryCapacity = config.memoryCapacity ?? u.n * 4;
     u.maxPopulation = Math.min(config.maxPopulation ?? u.n, u.n);
     u.reservoir = u.initialEnergy;
@@ -165,11 +171,16 @@ export class Universe {
         if (!u.grid[c]) idx = c;
       }
       if (idx < 0) continue;
+      if (u.memUsed + PRIMORDIAL_GENOME.length > u.memoryCapacity) break;
       const energy = Math.min(PRIMORDIAL_ENERGY, u.reservoir);
       if (energy <= 0) break;
       u.reservoir -= energy;
       const o = u.makeOrganism(idx % u.size, Math.floor(idx / u.size), Uint8Array.from(PRIMORDIAL_GENOME), energy, null);
       u.place(o);
+      u.totals.founders++;
+    }
+    if (u.totals.founders < count) {
+      u.event('origin', 'universe', 'Not every primordial organism found room', `${u.totals.founders} of the ${count} requested organisms could be placed.`);
     }
     // First condensation: part of the free energy settles around the cores.
     u.distribute(Math.floor(u.reservoir * 0.3));
@@ -302,11 +313,11 @@ export class Universe {
       }
       this.popPeak = pop;
     }
-    if (pop === 0 && this.totals.births + this.config.primordialCount > 0 && !this.discovered.has('silence')) {
-      this.discovered.add('silence');
+    if (pop === 0 && !this.silent) {
+      this.silent = true;
       this.event('collapse', 'universe', 'The universe fell silent', 'The last organism ceased to exist. Energy keeps circulating with nothing to use it.');
     }
-    if (pop > 0) this.discovered.delete('silence');
+    if (pop > 0) this.silent = false;
 
     if (this.tick % this.sampleEvery === 0) this.sample();
   }
@@ -480,7 +491,7 @@ export class Universe {
           }
           if (!this.pay(o, laws.attackCost)) return;
           const steal = Math.min(laws.attackSteal, t.energy);
-          const gain = Math.min(Math.floor(steal * laws.attackEfficiency), laws.energyCap - o.energy);
+          const gain = Math.max(0, Math.min(Math.floor(steal * laws.attackEfficiency), laws.energyCap - o.energy));
           t.energy -= steal;
           o.energy += gain;
           // What the attacker cannot absorb dissipates.
@@ -490,9 +501,10 @@ export class Universe {
           t.energyLost += steal;
           this.remember(o, 'attacked', t.id);
           this.remember(t, 'attackedBy', o.id);
-          this.act(o, ACT.ATTACK);
           this.pulse(PULSE.ATTACK, o.x, o.y, t.x, t.y);
-          this.discover('predation', 'First predation', 'An organism took energy from another by force.', o);
+          // An attack only counts as one if it took something.
+          if (steal > 0) this.act(o, ACT.ATTACK);
+          if (gain > 0) this.discover('predation', 'First predation', 'An organism took energy from another by force.', o);
           if (t.energy <= 0) {
             o.kills++;
             this.die(t, 'killed');
@@ -707,7 +719,8 @@ export class Universe {
     for (let i = 0; i < src.length; i++) {
       if (rng.next() < mu) {
         if (!out) out = Array.from(src);
-        out[i] = rng.int(NUM_OPS);
+        // Always a different instruction, so a mutation is never silent.
+        out[i] = (src[i] + 1 + rng.int(NUM_OPS - 1)) % NUM_OPS;
         mutations++;
       }
     }
@@ -737,7 +750,10 @@ export class Universe {
       }
     }
     if (!out) return { genome: src.slice(), mutations: 0 };
-    return { genome: Uint8Array.from(out), mutations };
+    // Structural changes can cancel each other out; an identical copy is not a mutant.
+    let same = out.length === src.length;
+    for (let i = 0; same && i < out.length; i++) same = out[i] === src[i];
+    return { genome: Uint8Array.from(out), mutations: same ? 0 : mutations };
   }
 
   // ------------------------------------------------------------------ record
@@ -989,6 +1005,13 @@ export class Universe {
     this.event('intervention', 'creator', title, detail, organismId);
   }
 
+  private static finite(...values: number[]): InterventionResult {
+    for (const v of values) {
+      if (typeof v !== 'number' || !Number.isFinite(v)) return { ok: false, reason: 'That is not a valid number.' };
+    }
+    return { ok: true };
+  }
+
   private disc(x: number, y: number, radius: number): number[] {
     const out: number[] = [];
     const r = Math.max(0, Math.min(Math.floor(radius), this.size));
@@ -1004,12 +1027,19 @@ export class Universe {
   injectEnergy(x: number, y: number, radius: number, amount: number): InterventionResult {
     const a = this.allowed('any');
     if (!a.ok) return a;
+    const f = Universe.finite(x, y, radius, amount);
+    if (!f.ok) return f;
     amount = Math.floor(Math.max(0, Math.min(amount, this.initialEnergy)));
     const cells = this.disc(x, y, radius);
     const each = Math.floor(amount / cells.length);
     if (each <= 0) return { ok: false, reason: 'Amount too small for that area.' };
-    for (const c of cells) this.cells[c] += each;
-    const added = each * cells.length;
+    let added = 0;
+    for (const c of cells) {
+      const room = Math.max(0, Math.min(each, MAX_CELL_ENERGY - this.cells[c]));
+      this.cells[c] += room;
+      added += room;
+    }
+    if (added <= 0) return { ok: false, reason: 'Those nodes cannot hold any more energy.' };
     this.totals.creatorInjected += added;
     this.intervention('Energy introduced', `${added} units of energy were placed around (${Math.floor(x)}, ${Math.floor(y)}), radius ${Math.floor(radius)}.`);
     return { ok: true };
@@ -1019,6 +1049,8 @@ export class Universe {
   drainEnergy(x: number, y: number, radius: number): InterventionResult {
     const a = this.allowed('any');
     if (!a.ok) return a;
+    const f = Universe.finite(x, y, radius);
+    if (!f.ok) return f;
     let removed = 0;
     for (const c of this.disc(x, y, radius)) {
       removed += this.cells[c];
@@ -1032,6 +1064,8 @@ export class Universe {
   spawn(x: number, y: number, genome: number[] | null, energy: number): InterventionResult & { id?: number } {
     const a = this.allowed('any');
     if (!a.ok) return a;
+    const f = Universe.finite(x, y, energy, ...(genome ?? []));
+    if (!f.ok) return f;
     const g = (genome && genome.length ? genome : PRIMORDIAL_GENOME).map((v) => ((Math.floor(v) % NUM_OPS) + NUM_OPS) % NUM_OPS);
     if (g.length < this.laws.minGenome || g.length > this.laws.maxGenome) return { ok: false, reason: `A genome must have ${this.laws.minGenome} to ${this.laws.maxGenome} instructions.` };
     if (this.orgs.length >= this.maxPopulation) return { ok: false, reason: 'The universe is at its population limit.' };
@@ -1042,6 +1076,7 @@ export class Universe {
     energy = Math.floor(Math.max(1, Math.min(energy, this.laws.energyCap)));
     const o = this.makeOrganism(x, y, Uint8Array.from(g), energy, null);
     this.place(o);
+    this.totals.spawned++;
     this.totals.creatorInjected += energy;
     this.intervention('Organism created', `Organism #${o.id} (${g.length} instructions, ${energy} energy) was placed at (${x}, ${y}).`, o.id);
     return { ok: true, id: o.id };
@@ -1050,6 +1085,8 @@ export class Universe {
   smite(id: number): InterventionResult {
     const a = this.allowed('any');
     if (!a.ok) return a;
+    const f = Universe.finite(id);
+    if (!f.ok) return f;
     const o = this.byId.get(id);
     if (!o) return { ok: false, reason: 'That organism no longer exists.' };
     this.die(o, 'smitten');
@@ -1063,6 +1100,8 @@ export class Universe {
   sendMessage(value: number, x: number, y: number, radius: number): InterventionResult {
     const a = this.allowed('message');
     if (!a.ok) return a;
+    const f = Universe.finite(value, x, y, radius);
+    if (!f.ok) return f;
     const v = Math.max(1, Math.min(255, Math.floor(value)));
     const cells = radius < 0 ? null : this.disc(x, y, radius);
     const write = (c: number) => {
@@ -1080,6 +1119,8 @@ export class Universe {
   addSource(x: number, y: number): InterventionResult {
     const a = this.allowed('any');
     if (!a.ok) return a;
+    const f = Universe.finite(x, y);
+    if (!f.ok) return f;
     const idx = this.wrap(Math.floor(y)) * this.size + this.wrap(Math.floor(x));
     if (this.sources.includes(idx)) return { ok: false, reason: 'There is already a core there.' };
     if (this.sources.length >= 512) return { ok: false, reason: 'Too many cores.' };
@@ -1091,6 +1132,8 @@ export class Universe {
   removeSource(x: number, y: number): InterventionResult {
     const a = this.allowed('any');
     if (!a.ok) return a;
+    const f = Universe.finite(x, y);
+    if (!f.ok) return f;
     if (this.sources.length === 0) return { ok: false, reason: 'There are no cores.' };
     let best = 0;
     let bestD = Infinity;
@@ -1111,7 +1154,7 @@ export class Universe {
   setLaw(key: string, value: number): InterventionResult {
     const a = this.allowed('any');
     if (!a.ok) return a;
-    const limits = LAW_LIMITS[key];
+    const limits = Object.prototype.hasOwnProperty.call(LAW_LIMITS, key) ? LAW_LIMITS[key] : undefined;
     if (!limits || typeof value !== 'number' || !Number.isFinite(value)) return { ok: false, reason: 'Unknown law.' };
     const laws = this.laws as unknown as Record<string, number>;
     const before = laws[key];
@@ -1120,7 +1163,8 @@ export class Universe {
     if (key === 'maxGenome') v = Math.max(v, this.laws.minGenome);
     if (key === 'minGenome') v = Math.min(v, this.laws.maxGenome);
     laws[key] = v;
-    this.intervention('A universal law was changed', `${key}: ${before} → ${v}.`);
+    const note = key === 'maxGenome' || key === 'minGenome' ? ' Existing genomes keep their length; the limit applies to new copies.' : '';
+    this.intervention('A universal law was changed', `${key}: ${before} → ${v}.${note}`);
     return { ok: true };
   }
 
@@ -1179,6 +1223,7 @@ export class Universe {
       totals: { ...this.totals, acts: this.totals.acts.slice() },
       interval: { ...this.interval, acts: this.interval.acts.slice() },
       popPeak: this.popPeak,
+      silent: this.silent,
       branchedAt: this.branchedAt,
     };
   }
@@ -1229,6 +1274,7 @@ export class Universe {
     u.totals = { ...emptyTotals(), ...s.totals, acts: s.totals.acts.slice() };
     u.interval = { ...s.interval, acts: s.interval.acts.slice() };
     u.popPeak = s.popPeak;
+    u.silent = s.silent ?? false;
     u.branchedAt = s.branchedAt ?? -1;
     return u;
   }
@@ -1239,6 +1285,8 @@ export class Universe {
    */
   static branch(s: Snapshot, newSeed: string): Universe {
     const u = Universe.restore(s);
+    // Branching replaces chance itself, so a universe sworn to observation only refuses it.
+    if (u.config.interventionLevel === 'observer') throw new Error('This universe was created in strict observation mode and cannot be branched.');
     u.rng = new RNG(hashString(`${newSeed}@${s.tick}`));
     u.config.seed = newSeed;
     u.branchedAt = s.tick;

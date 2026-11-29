@@ -172,6 +172,9 @@ class Sim {
       const resolve = this.pending.get(msg.reqId);
       this.pending.delete(msg.reqId);
       resolve?.(msg.snapshot);
+    } else if (msg.type === 'error') {
+      this.toast(false, msg.message);
+      if (!this.state.ready) this.set({ ...initial, saves: this.state.saves, lastResult: this.state.lastResult });
     } else if (msg.type === 'result') {
       this.toast(msg.ok, msg.ok ? describe(msg.action) : (msg.reason ?? 'The universe refused.'));
       if (msg.ok && msg.action.kind === 'spawn' && msg.id) this.select(msg.id);

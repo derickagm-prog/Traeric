@@ -115,9 +115,10 @@ export function useRate(): RateInfo {
 
 function Rate() {
   const r = useRate();
+  const running = useSim((s) => s.running);
   return (
     <div className={`rate ${r.behind ? 'rate-behind' : ''}`} title={r.text}>
-      <span className="rate-label">{r.behind ? 'host can’t keep up' : 'measured'}</span>
+      <span className="rate-label">{r.behind ? 'host can’t keep up' : running ? 'measured' : 'time'}</span>
       <span className="rate-value">{r.short}</span>
     </div>
   );

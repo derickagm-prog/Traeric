@@ -89,7 +89,7 @@ export function Lineages() {
                 <th title="Time since this species first appeared">Age</th>
                 <th title="Mean energy of living members">Energy</th>
                 <th title="Genome length in instructions">Len</th>
-                <th className="l" title="Share of each action among living members">Behaviour</th>
+                <th className="l" title="Share of each action among living members">Acts</th>
               </tr>
             </thead>
             <tbody>

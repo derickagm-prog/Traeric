@@ -113,7 +113,8 @@ export interface Frame {
 export type FromWorker =
   | { type: 'frame'; frame: Frame }
   | { type: 'snapshot'; reqId: number; snapshot: Snapshot }
-  | { type: 'result'; ok: boolean; reason?: string; action: Intervention; id?: number };
+  | { type: 'result'; ok: boolean; reason?: string; action: Intervention; id?: number }
+  | { type: 'error'; message: string };
 
 export interface SpeedPreset {
   key: string;

@@ -87,7 +87,7 @@ export function Origin() {
 
         <div className="o-grid">
           <NumField label="Primordial organisms" value={cfg.primordialCount} min={1} max={Math.min(1000, nodes)} onChange={(v) => patch({ primordialCount: Math.floor(v) })} />
-          <NumField label="Mutation probability" suffix="per instruction copied" value={cfg.mutationRate} min={0} max={mutMax} step={0.001} onChange={(v) => patch({ mutationRate: v })} />
+          <NumField label="Mutation probability" suffix="per copy" value={cfg.mutationRate} min={0} max={mutMax} step={0.001} onChange={(v) => patch({ mutationRate: v })} />
         </div>
 
         <div className="o-grid">
