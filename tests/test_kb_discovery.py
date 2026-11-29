@@ -48,7 +48,7 @@ def env(tmp_path, monkeypatch):
 def test_discovery_statuses(env):
     de, _ = env
     out = {d["policy"]: d for d in de.discover_from_group("g1")}
-    assert out["P1"]["status"] == "validated"      # significant at 2 levels on validation seeds
+    assert out["P1"]["status"] == "supported"      # significant at 2 levels on validation seeds (not test)
     assert out["P2"]["status"] == "null"
     assert out["P3"]["status"] == "vetoed"         # faster but emergency braking significantly worse
     again = {d["policy"]: d["id"] for d in de.discover_from_group("g1")}

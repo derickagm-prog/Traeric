@@ -2,8 +2,9 @@
 
 A finding is created only from a report in reports/<group>.json. It answers the project's
 twelve discovery questions with numbers from that report. Status:
-  validated    effect CI excludes zero on validation/test seeds, SENTINEL ok, no significant
-               safety regression, AND consistent sign across ≥ 2 adoption levels
+  validated    effect CI excludes zero on held-out TEST seeds at ≥ 2 adoption levels, SENTINEL ok,
+               no significant safety regression
+  supported    same criteria on VALIDATION seeds (must still be confirmed on the test split)
   preliminary  CI excludes zero at one level only, or training-split evidence
   negative     the strategy significantly worsened the objective (published like any other)
   null         no distinguishable effect at any tested adoption level
@@ -91,8 +92,10 @@ def discover_from_group(group: str) -> list[dict]:
         safety_worse = [c for c in comps if _sig_worse(c["effects"]["emergency_brakes"]) or c["sentinel"]["rejected"]]
         if safety_worse and good:
             status = "vetoed"
-        elif len(good) >= 2 and split in ("validation", "test"):
-            status = "validated"
+        elif len(good) >= 2 and split == "test":
+            status = "validated"            # confirmed on held-out test scenarios
+        elif len(good) >= 2 and split == "validation":
+            status = "supported"            # consistent on validation scenarios; needs test-split confirmation
         elif good:
             status = "preliminary"
         elif bad:

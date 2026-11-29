@@ -81,7 +81,9 @@ function Evidence({ ev }: { ev: unknown }) {
 
 function Card({ d }: { d: Discovery }) {
   const status = str(d.status) || "preliminary";
-  const tone = status === "validated" ? "green" : status === "rejected" || status === "vetoed" ? "red" : "amber";
+  // validated = held-out test split; supported = validation split only; null/negative are published results too
+  const tone = status === "validated" ? "green" : status === "rejected" || status === "vetoed" || status === "negative"
+    ? "red" : "amber";
   const ci = Array.isArray(d.best_improvement_ci_pct) ? (d.best_improvement_ci_pct as number[]) : null;
   const stops = Array.isArray(d.stops_working) ? (d.stops_working as string[]) : d.stops_working ? [str(d.stops_working)] : [];
   const nf = d.noise_floor as { placebo_rel_change?: number; ci?: [number, number]; note?: string } | null | undefined;
@@ -171,7 +173,8 @@ export function DiscoveriesView() {
             <h1 className="text-lg font-semibold text-slate-100">Discoveries</h1>
             <p className="max-w-2xl text-xs text-slate-500">
               Hypotheses distilled from stored benchmark evidence. A discovery is <b>validated</b> only when its effect holds on held-out test seeds with a CI excluding
-              zero; otherwise it stays preliminary or is rejected. All evidence is simulated.
+              zero. <b>Supported</b> = consistent on validation seeds, awaiting test confirmation; <b>null</b>/<b>negative</b> and
+              SENTINEL-<b>vetoed</b> findings are published too. All evidence is simulated.
             </p>
           </div>
           <Provenance compact />

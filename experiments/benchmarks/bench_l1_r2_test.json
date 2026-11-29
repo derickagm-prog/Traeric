@@ -1,0 +1,7 @@
+{
+  "group": "bench_l1_r2_test",
+  "description": "Held-out TEST-split confirmation of the best candidate from bench_l1_r2 (P3 merge cooperation at 10% and 50%), 10 unseen seeds, placebo",
+  "base": {"network": "heft_l1", "duration_s": 1200, "cooldown_s": 900, "demand": {"rate_veh_s": 2.0}},
+  "policies": ["P3"], "adoptions": [0.1, 0.5], "acceptances": [1.0],
+  "split": "test", "n_seeds": 10, "placebo": true, "workers": 3
+}

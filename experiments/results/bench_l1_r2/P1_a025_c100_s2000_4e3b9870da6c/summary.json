@@ -3,9 +3,11 @@
  "label": "P1",
  "policy": "P1",
  "seed": 2000,
+ "sumo_seed": null,
  "network": "heft_l1",
  "adoption": 0.25,
  "acceptance": 1.0,
+ "engine_version": 2,
  "demand_hash": "b199e8507d3e",
  "config_hash": "4e3b9870da6c",
  "end_t": 1955.0,
@@ -68,7 +70,7 @@
    "recs_maintained": 884
   }
  },
- "wall_time_s": 45.86,
+ "wall_time_s": 37.57,
  "run_id": "P1_a025_c100_s2000_4e3b9870da6c",
  "group": "bench_l1_r2",
  "sentinel": {

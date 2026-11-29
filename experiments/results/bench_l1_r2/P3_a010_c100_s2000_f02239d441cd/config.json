@@ -30,5 +30,6 @@
   "latency_s": 0.0,
   "loss_prob": 0.0,
   "gps_error_m": 0.0
- }
+ },
+ "sumo_seed": null
 }

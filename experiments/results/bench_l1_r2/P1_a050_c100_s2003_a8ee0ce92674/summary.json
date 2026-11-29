@@ -3,9 +3,11 @@
  "label": "P1",
  "policy": "P1",
  "seed": 2003,
+ "sumo_seed": null,
  "network": "heft_l1",
  "adoption": 0.5,
  "acceptance": 1.0,
+ "engine_version": 2,
  "demand_hash": "3eae393f6703",
  "config_hash": "a8ee0ce92674",
  "end_t": 1979.5,
@@ -63,12 +65,14 @@
    "recs_accepted": 478,
    "recs_rejected_safety": 0,
    "recs_proposed": 601,
-   "recs_executed": 478,
+   "recs_executed": 477,
    "recs_maintained": 2760,
-   "recs_ignored": 123
+   "recs_ignored": 123,
+   "recs_cancelled": 1,
+   "recs_cancelled_above_limit_of_current_edge": 1
   }
  },
- "wall_time_s": 42.36,
+ "wall_time_s": 39.02,
  "run_id": "P1_a050_c100_s2003_a8ee0ce92674",
  "group": "bench_l1_r2",
  "sentinel": {
